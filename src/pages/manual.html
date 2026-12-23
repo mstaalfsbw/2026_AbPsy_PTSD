@@ -4,14 +4,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>助人自助手册 · 走出回声</title>
 <!--@shared-css@-->
-</head>
+<style>
+.listening{--seam:clamp(30px,4vw,68px);--pad:clamp(34px,5vw,78px);max-width:1160px;display:block;overflow:hidden;border-radius:24px;background:#152c20;box-shadow:var(--shadow)}
+.listening .manual-box{
+  --fg:#f2f6de;--hint:#c8d6bf;--rule:#40583d;--paper:#152c20;--spot:#bdd990;
+  display:grid;grid-template-columns:54% 46%;border:0;padding:0;border-radius:0;background:var(--paper);box-shadow:none;color:var(--fg);
+  position:relative;overflow:hidden
+}
+.listening .support{padding-bottom:var(--seam)}
+.listening .avoid{--fg:#213420;--hint:#53614b;--rule:#dce2cf;--paper:#fdfdf4;--spot:#4f7435;
+  grid-template-columns:46% 54%;margin-top:calc(-1 * var(--seam));padding-top:var(--seam);
+  clip-path:polygon(0 0,43% 0,57% var(--seam),100% var(--seam),100% 100%,0 100%)}
+html[data-theme=dark] .listening .avoid{--paper:#e2e8cf;--rule:#bcc5ad;--hint:#43513a}
+html[data-theme=dark] .listening .support{--paper:#0c1c15}
+html[data-theme=dark] .listening{outline:1px solid var(--line)}
+.listening .portrait{position:absolute;overflow:hidden;inset:0 0 0 53%;mask-image:linear-gradient(to right,transparent,#000 20%);background:#b8c49d}
+.listening .avoid .portrait{inset:0 53% 0 0;mask-image:linear-gradient(to left,transparent,#000 20%);background:#273927}
+.listening .portrait img{display:block;position:absolute;width:200.7%;height:100%;max-width:none;inset:0 auto 0 0;object-fit:cover;object-position:left 39%}
+.listening .avoid img{inset:0 0 0 auto;object-position:right 40%}
+.listening .guidance{position:relative;grid-column:1;padding:clamp(42px,4vw,68px) var(--pad);padding-right:clamp(30px,3.5vw,56px)}
+.listening .avoid .guidance{grid-column:2;padding:clamp(42px,4vw,68px) var(--pad) clamp(42px,4vw,68px) clamp(30px,3.5vw,56px)}
+.listening h3{font:600 clamp(26px,2.75vw,39px)/1.3 var(--serif);letter-spacing:.045em;text-wrap:balance}
+.listening .sub{color:var(--hint);font-size:14px;line-height:1.85;margin:10px 0 26px}
+.listening details{border-top:1px solid var(--rule)}
+.listening details:last-child{border-bottom:1px solid var(--rule)}
+.listening summary{
+  display:flex;gap:15px;align-items:center;position:relative;padding:14px 26px 14px 0;font-size:16px;
+  font-weight:500;line-height:1.6;letter-spacing:.022em;list-style:none;cursor:pointer;transition:color .18s
+}
+.listening summary::-webkit-details-marker{display:none}
+.listening summary::before,.listening summary::after{content:"";position:absolute;top:50%;right:1px;width:13px;height:1.5px;background:currentColor}
+.listening summary::after{transform:rotate(90deg);transition:transform .24s}
+.listening details[open] summary::after{transform:rotate(0)}
+.listening summary:is(:hover,:focus-visible),.listening details[open] summary,.listening .line-icon{color:var(--spot)}
+.listening summary:focus-visible{outline:2px solid var(--spot);outline-offset:1px}
+.listening details[open] p{font-size:14px;line-height:1.85;color:var(--hint);padding:0 12px 18px 36px;animation:phraseIn .32s ease-out}
+@keyframes phraseIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:761px) and (max-width:1030px){
+ .listening .guidance,.listening .avoid .guidance{padding:36px 28px}
+ .listening summary{font-size:14px;padding-block:11px;gap:10px}
+ .listening details[open] p{padding-left:31px}
+ .listening .portrait img{object-position:18% center}
+ .listening .avoid img{object-position:82% center}
+}
+@media(max-width:760px){
+ #help-others{padding-inline:4vw}
+ .listening{border-radius:18px}
+ .listening .manual-box{display:block}
+ .listening .portrait,.listening .avoid .portrait{position:relative;inset:auto;width:100%;height:clamp(178px,53vw,305px);mask-image:linear-gradient(#000 76%,transparent)}
+ .listening .portrait img{object-position:left 29%}
+ .listening .avoid img{object-position:right 39%}
+ .listening .guidance,.listening .avoid .guidance{padding:12px 6vw 29px}
+ .listening .avoid{padding-top:0}
+ .listening .support{padding-bottom:calc(var(--seam) + 5px)}
+ .listening h3{font-size:clamp(22px,6vw,30px)}
+ .listening .sub{font-size:13px;margin:7px 0 18px}
+ .listening summary{font-size:14px;gap:10px;letter-spacing:0;padding:13px 19px 13px 0}
+ .listening .line-icon{width:18px;height:18px}
+ .listening details[open] p{padding-left:28px;padding-right:0;font-size:13px}
+}
+
+</style></head>
 <body>
 
-<nav class="top">
-  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
-  <a class="link homebtn" href="index.html">⌂ 主页</a>
+<nav class="top" aria-label="网站导航">
+  <a class="logo" href="index.html"><svg viewBox="-40 -40 80 80" class="brand-flower" aria-hidden="true"><path fill="var(--petal)" d="M-8-24Q-5-37 12-34C29-36 27-22 34-16S33-3 36 6Q36 21 14 24C8 24 3 37-7 34Q-29 34-30 20C-40 15-36-1-36-8Q-33-23-20-22Q-15-27-8-24"/><g transform="rotate(0)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(24)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(48)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(72)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(96)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(120)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(144)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(168)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(192)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(216)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(240)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(264)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(288)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(312)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(336)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><ellipse rx="8.6" ry="7.6" fill="#201b17"/><circle r="3" fill="var(--stem)"/></svg><strong>走出回声</strong><small>PTSD 互动科普</small></a>
+  <a class="link homebtn" href="index.html">首页</a>
   <a class="link" href="science.html">回声图鉴</a>
-  <a class="link active" href="manual.html">助人自助手册</a>
+  <a class="link active" aria-current="page" href="manual.html">助人自助手册</a>
   <a class="link hot" href="game.html">闯关体验</a>
 </nav>
 
@@ -45,47 +105,34 @@
     <div class="divider"></div>
   </div>
 
-  <div class="manual-cols">
-    <div class="manual-box reveal">
-      <h3>✓ 可以这样做</h3>
-      <p class="sub">每一条都不难，难的是稳住自己。</p>
-      <ul class="do-list yes">
-        <li><span class="mark">✓</span><div><b>先稳定，再对话</b><span>保持平静的语气和节奏。你的镇定本身，就在向 TA 的神经系统传递"现在是安全的"。</span></div></li>
-        <li><span class="mark">✓</span><div><b>倾听，不评判、不追问细节</b><span>"我在，你想说的时候我随时都在"比任何技巧都有效。</span></div></li>
-        <li><span class="mark">✓</span><div><b>尊重 TA 的节奏</b><span>允许 TA 暂时回避、允许 TA 沉默。恢复不是直线，反复是常态。</span></div></li>
-        <li><span class="mark">✓</span><div><b>帮 TA 重建日常的锚点</b><span>一起吃饭、散步、维持规律作息——平凡的日常是安全感最可靠的来源。</span></div></li>
-        <li><span class="mark">✓</span><div><b>温和地鼓励专业帮助</b><span>"要不要我陪你查一下心理中心？"把选择权交给 TA，并提供具体协助。</span></div></li>
-        <li><span class="mark">✓</span><div><b>照顾好你自己</b><span>陪伴者也会疲惫（照护者耗竭）。你的稳定同样需要支持——自助篇的工具对你同样有用。</span></div></li>
-      </ul>
-    </div>
-
-    <div class="manual-box reveal">
-      <h3>✗ 这些话，请尽量不说</h3>
-      <p class="sub">它们大多出于好心，却会否定痛苦、加重羞耻。</p>
-      <ul class="do-list no">
-        <li><span class="mark">✗</span><div><b>"想开点，都过去了"</b><span>对大脑来说，创伤记忆并不真的"过去"。这句话否定了 TA 的痛苦。</span></div></li>
-        <li><span class="mark">✗</span><div><b>"别人比你惨多了"</b><span>痛苦无法比较，比较只会加重自责与羞耻。</span></div></li>
-        <li><span class="mark">✗</span><div><b>"你到底什么时候能好？"</b><span>恢复没有截止日期，催促会让 TA 隐藏症状、回避求助。</span></div></li>
-        <li><span class="mark">✗</span><div><b>未经同意替 TA 告诉别人</b><span>披露创伤经历必须由本人决定，否则可能造成二次创伤。</span></div></li>
-        <li><span class="mark">✗</span><div><b>强行追问事件细节</b><span>好奇是本能，但细节会触发闪回。让 TA 决定说什么、说多少。</span></div></li>
-        <li><span class="mark">✗</span><div><b>逼 TA 复盘整个过程</b><span>单次、强制性的心理 debriefing 可能有害；让 TA 自己决定是否、何时、讲多少。</span></div></li>
-      </ul>
-    </div>
-  </div>
+  <div class="manual-cols listening"><article class="manual-box support"><div class="portrait" aria-hidden="true"><img loading="lazy" alt="" src="media/listening.png" width="1536" height="1024"></div><div class="guidance"><h3>可以这样做</h3><p class="sub">每一条都不难，难的是稳住自己。</p><div class="phrases"><details name="support" open><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 12h5l2-7 5 14 2-7h6M4 7h2m12 10h2"/></svg><span>先稳定，再对话</span></summary><p>保持平静的语气和节奏。先确认周围安全，再问问 TA 当下最需要什么。</p></details>
+<details name="support"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 10a7 7 0 1 1 13 3c-2 3-3.5 3-4 5a4 4 0 0 1-8 0M9 10a3 3 0 1 1 5 2c-1 1-3 1-3 4"/></svg><span>倾听，不评判、不追问细节</span></summary><p>“我在，你想说的时候可以来找我”比任何技巧都有效。</p></details>
+<details name="support"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l4 2"/></svg><span>尊重 TA 的节奏</span></summary><p>允许 TA 暂时回避、允许 TA 沉默。恢复不是直线，反复是常态。</p></details>
+<details name="support"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 11 12 3l9 8M6 9v11h12V9M10 20v-6h4v6"/></svg><span>帮 TA 重建日常的锚点</span></summary><p>一起吃饭、散步、维持规律作息——平凡的日常是安全感最可靠的来源。</p></details>
+<details name="support"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3l8 3v5q0 6-8 10-8-4-8-10V6ZM8 12l3 3 5-6"/></svg><span>温和地鼓励专业帮助</span></summary><p>“要不要我陪你查一下心理中心？”把选择权交给 TA，并提供具体协助。</p></details>
+<details name="support"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 20S1 13 3 7q3-7 9-1 6-6 9 1 2 6-9 13ZM12 11v5m-2-3h4"/></svg><span>照顾好你自己</span></summary><p>陪伴者也会疲惫（照护者耗竭）。你的稳定同样需要支持——自助篇的工具对你同样有用。</p></details>
+</div></div></article>
+<article class="manual-box avoid"><div class="portrait" aria-hidden="true"><img loading="lazy" alt="" src="media/listening.png" width="1536" height="1024"></div><div class="guidance"><h3>这些话，请尽量不说</h3><p class="sub">它们大多出于好心，却会否定痛苦、加重羞耻。</p><div class="phrases"><details name="avoid" open><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 4h16v13H9l-5 4V4Zm4 6h8"/></svg><span>“想开点，都过去了”</span></summary><p>对大脑来说，创伤记忆并不真的“过去”。这句话否定了 TA 的痛苦。</p></details>
+<details name="avoid"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v17M7 20h10M3 7l18-2M6 7l-4 8h8Zm12-1-4 8h8Z"/></svg><span>“别人比你惨多了”</span></summary><p>痛苦无法比较，比较只会加重自责与羞耻。</p></details>
+<details name="avoid"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 4h16M4 20h16M6 4c0 5 1 6 6 8s6 3 6 8M18 4c0 5-1 6-6 8s-6 3-6 8"/></svg><span>“你到底什么时候能好？”</span></summary><p>恢复没有截止日期，催促会让 TA 隐藏症状、回避求助。</p></details>
+<details name="avoid"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M4 10h16v11H4ZM12 14v3"/></svg><span>未经同意替 TA 告诉别人</span></summary><p>通常先征得本人同意。若面临紧急危险，优先联系专业人员或紧急服务。</p></details>
+<details name="avoid"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 8a3.2 3.2 0 1 1 5.5 2C13 11 12 11 12 14M12 17v.1M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Z"/></svg><span>强行追问事件细节</span></summary><p>好奇是本能，但细节会触发闪回。让 TA 决定说什么、说多少。</p></details>
+<details name="avoid"><summary><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14-3l2 3M20 4v5h-5M20 15a8 8 0 0 1-14 3l-2-3m0 5v-5h5"/></svg><span>逼 TA 复盘整个过程</span></summary><p>单次、强制性的心理 debriefing 可能有害；让 TA 自己决定是否、何时、讲多少。</p></details>
+</div></div></article></div>
 </section>
 
 <!-- ============ 自助篇 ============ -->
 <section id="self-help" class="manual-panel">
   <div class="sec-head reveal">
     <h2>照顾自己的工具箱</h2>
-    <p>当警报拉响时，这些小工具可以帮你把注意力拉回"现在"。亲手练一遍，比读十遍更有用。</p>
+    <p>当警报拉响时，这些小工具可以帮你把注意力拉回"现在"。选择让你感到舒服的练习即可。</p>
     <div class="divider"></div>
   </div>
 
   <div class="tool-wrap">
     <div class="tool-panel reveal">
       <h3>🧭 着陆练习 5-4-3-2-1（互动版）</h3>
-      <p class="sub">把"此刻看到的、听到的"亲手写下来——写下来的那一刻，你就回到了现在。</p>
+      <p class="sub">把"此刻看到的、听到的"亲手写下来——试着把注意力带回此刻。</p>
       <div class="ground-dots" id="gDots"></div>
       <div id="gStepArea"></div>
     </div>
@@ -116,7 +163,7 @@
     <div class="tool reveal">
       <span class="tool-no">02</span>
       <h4>重建微小日常</h4>
-      <p>先不求"恢复正常"，只保留三件小事：<span class="step">固定起床时间、一顿认真吃的饭、一次出门走动</span>。结构感就是安全感。</p>
+      <p>先不求"恢复正常"，只保留三件小事：<span class="step">固定起床时间、一顿认真吃的饭、一次出门走动</span>。可以从其中一件试起。</p>
     </div>
     <div class="tool reveal">
       <span class="tool-no">03</span>
@@ -172,7 +219,7 @@
           <li>💬 哪些话千万别说、哪些话有用？</li>
           <li>🕊️ 什么时候该建议 TA 求助？</li>
         </ul>
-        <p class="disclaim">* 回声同伴是课程作品中的规则式演示程序，不能替代真实的心理咨询与精神科诊疗。你的输入只在本页匹配预设回复，不会上传或保存。如你或你的朋友正处于危机中，请立即拨打 <b style="color:var(--danger)">120 / 110</b> 或前往急诊；<b style="color:var(--danger)">12356</b> 心理援助热线（24 小时）可提供支持。</p>
+        <p class="disclaim">* 回声同伴是课程作品中的规则式演示程序，不能替代真实的心理咨询与精神科诊疗。你的输入只在本页匹配预设回复，不会上传或保存。如你或你的朋友正处于危机中，请立即拨打 <b style="color:var(--danger)">120 / 110</b> 或前往急诊；<b style="color:var(--danger)">12356</b> 心理援助热线（接听时间以当地为准）可提供支持。</p>
       </div>
     </div>
   </div>
@@ -182,48 +229,53 @@
   <div class="help-banner reveal">
     <div class="big">何时必须求助？</div>
     <p>• 出现明显痛苦就可以求助，不必等满 1 个月；若症状持续超过 1 个月并影响工作/学习/人际，更应尽快评估。<br>• 创伤聚焦 CBT、EMDR 等有明确疗效；中重度或伴抑郁、失眠时，精神科医生可能建议 SSRIs 等药物，需个体化评估，不是"意志力不够"。<br>• 自助技巧（呼吸、接地、规律作息）能缓解当下的不适，但不能替代创伤聚焦心理治疗或药物治疗；症状持续或加重时请及时就诊。</p>
-    <p>• 精神科医生负责诊断与处方，心理咨询师提供心理治疗，两者可以并行。<br>• 学校/单位的心理中心可作为一个低门槛起点，但保密有边界（涉及自伤、伤人、虐待风险时可能需紧急介入）。</p>
+    <p>• 在中国大陆，精神障碍由精神科执业医师诊断。心理咨询人员可提供心理咨询，不得从事心理治疗或精神障碍的诊断、治疗。<br>• 学校/单位的心理中心可作为一个低门槛起点，但保密有边界（涉及自伤、伤人、虐待风险时可能需紧急介入）。</p>
     <p>• 如果出现伤害自己或自杀的念头、计划或行为：立即拨打 <b>120 / 110</b> 或前往最近医院急诊；不要独处，先远离可能伤害自己的物品，并告诉一位可信的人。12356 可提供支持，但紧急危险时请优先联系急救/警察。</p>
   </div>
-</section><section class="sm-sec">
-  <div class="sm-head">
-    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
-    <span class="sm-hint">点击站点进入</span>
-  </div>
+</section><section class="sm-sec" data-next="game.html" aria-label="站点地图">
+  <div class="sm-head"><h2>站点地图<span class="map-tagline"> · 从看懂，到陪伴，再到复原</span></h2><span class="map-sources"></span></div>
   <div class="map">
-    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <span class="map-stamp" aria-hidden="true">ECHO / 00—03</span>
     <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
-      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
-      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
-      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
-      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
-      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+      <path class="contour" d="M-20 60C80 30 108 87 200 54S248 24 308 26"/>
+      <path class="contour" d="M-20 96C90 68 126 115 219 81S266 57 314 63"/>
+      <path class="contour" d="M905 383C1010 343 1090 394 1220 330"/>
+      <path class="contour" d="M887 418C1034 365 1120 425 1220 365"/>
+      <path class="route" d="M25 201Q80 214 150 214C275 214 321 177 450 177S614 223 750 223S926 186 1050 186Q1125 186 1175 201"/>
+      <path class="route-end" d="M1168 192l12 10-15 5z"/>
     </svg>
-    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+    <div class="spot" style="--x:12.5%;--y:53.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">01</span>
+      <div class="spot-card">
+        <span class="no">PART 00</span>
+        <span class="name">出发 · 互动小测</span>
+        <ul class="items"><li>把自己放进四个情境</li><li>试试会怎样回应朋友</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:37.5%;--y:44.25%">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="spot-card">
+        <span class="no">PART 01</span>
         <span class="name">看懂 · 回声图鉴</span>
-        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
-      </span>
-    </a>
-    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+        <ul class="items"><li>诊断标准与时间轴</li><li>常见误解与真实影响</li></ul>
+      </div>
+    </div>
+    <div aria-current="step" class="spot here" style="--x:62.5%;--y:55.75%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">02</span>
+      <div class="spot-card">
+        <span class="no">PART 02<em>你在这里</em></span>
         <span class="name">陪伴 · 助人自助手册</span>
-        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
-      </span>
-    </a>
-    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+        <ul class="items"><li>如何陪伴身边的人</li><li>安抚自己的小技巧</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:87.5%;--y:46.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">03</span>
-        <span class="name">复原 · 像素闯关</span>
-        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
-      </span>
-    </a>
+      <div class="spot-card">
+        <span class="no">PART 03</span>
+        <span class="name">复原 · 闯关体验</span>
+        <ul class="items"><li>选择故事，走过五关</li><li>练习不同的应对方法</li></ul>
+      </div>
+    </div>
     <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
       <circle cx="20" cy="19" r="14"/>
       <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
@@ -231,19 +283,16 @@
     </svg>
     <span class="map-legend" aria-hidden="true"><span class="lg-route"></span>路线<span class="lg-pin"></span>站点</span>
   </div>
+  <div class="down-route" role="status" aria-atomic="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 6 6 6-6m-12 7 6 6 6-6"/></svg>
+    <div><strong>Part 03 · 闯关体验</strong><span>下滑到底，自动进入下一站</span></div>
+    <i aria-hidden="true"></i>
+  </div>
 </section>
 
 <a class="float-home" href="index.html" title="返回主页">⌂</a>
 
-<footer>
-  <div class="inner">
-    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
-    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
-    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
-  
-    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
-  </div>
-</footer>
+
 
 <script>
 /* ================= 滚动浮现 ================= */
@@ -383,27 +432,27 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ chatInput.value=c.
 const RULES = [
   {k:["自杀","不想活","活不下去","结束生命","想死","伤害自己","自残","轻生","消失","活着没意思","没意义","跳楼","割腕","安眠药","结束自己"],
    crisis:true,
-   r:"谢谢你愿意说出来，这需要很大的勇气。你现在的痛苦是真实的，但它不是永久的，你也不必独自扛着。\n\n如果你或你身边的人正处于危险：\n・立即拨打 120 / 110，或前往最近医院急诊\n・不要独处，先远离可能伤害自己的物品\n・告诉一位你信任的人，请 TA 陪着你\n・12356 心理援助热线（24 小时）可提供支持；紧急危险时请优先联系急救/警察\n\n我只是一个演示程序，但热线和急诊那头是真人，他们会接住你。"},
+   r:"谢谢你愿意说出来，这需要很大的勇气。你现在的痛苦是真实的，但它不是永久的，你也不必独自扛着。\n\n如果你或你身边的人正处于危险：\n・立即拨打 120 / 110，或前往最近医院急诊\n・不要独处，先远离可能伤害自己的物品\n・告诉一位你信任的人，请 TA 陪着你\n・12356 心理援助热线（接听时间以当地为准）可提供支持；紧急危险时请优先联系急救/警察\n\n我只是一个演示程序，但热线和急诊那头是真人，他们会接住你。"},
   {k:["噩梦","恶梦","做梦","睡不着","失眠","惊醒","半夜","睡眠"],
-   r:"睡眠被「劫持」是 PTSD 最常见的困扰之一，先说：这不是你的错。\n\n可以试试这几件小事：\n・睡前 1 小时调暗灯光，把手机放远一点\n・床头留一盏暖光小灯——黑暗有时会放大警报\n・惊醒后做一轮「5-4-3-2-1」着陆（本页自助篇可以亲手练一遍）\n・固定起床时间比固定入睡时间更有效\n\n如果噩梦持续超过一个月且影响白天状态，建议跟专业咨询师聊聊，这很值得。"},
+   r:"睡眠被「劫持」是 PTSD 最常见的困扰之一，先说：这不是你的错。\n\n可以试试这几件小事：\n・睡前 1 小时调暗灯光，把手机放远一点\n・床头留一盏暖光小灯——黑暗有时会放大警报\n・惊醒后做一轮「5-4-3-2-1」着陆（本页自助篇可以亲手练一遍）\n・尝试每天在相近的时间起床\n\n如果噩梦让你痛苦或影响白天状态，建议跟专业咨询师聊聊，这很值得。"},
   {k:["巨响","吓到","心慌","惊吓","紧张","发抖","心跳","害怕","恐慌","警觉"],
-   r:"那种「警报突然拉响」的感觉真的很消耗——身体先于大脑做出反应，这本身是神经系统在保护你，不是丢人。\n\n当下可以这样做：\n・在心里对它说一句：「这是警报误响，我现在是安全的」\n・做一轮盒式呼吸（自助篇上方就有动画版，跟一圈）；如果屏息让你更紧张，就跳过屏息、把呼气拉长\n・环顾四周说出 5 样看到的东西，把自己锚定在「现在」\n\n如果某些场景让你反复触发，可以慢慢记录「什么时候容易发生」，这对之后寻求专业帮助也很有用。"},
+   r:"那种「警报突然拉响」的感觉真的很消耗——身体先于大脑做出反应，这本身是神经系统在保护你，不是丢人。\n\n先确认周围是否安全。如果安全，可以试试：\n・在心里对它说一句：「这是警报误响，我现在是安全的」\n・做一轮盒式呼吸（自助篇上方就有动画版，跟一圈）；如果屏息让你更紧张，就跳过屏息、把呼气拉长\n・环顾四周说出 5 样看到的东西，把自己锚定在「现在」\n\n如果某些场景让你反复触发，可以慢慢记录「什么时候容易发生」，这对之后寻求专业帮助也很有用。"},
   {k:["自责","都怪我","内疚","后悔","是我的错","怪我","对不起"],
-   r:"「都怪我」是创伤后最沉重的一块石头。想请你做一个小练习（认知加工治疗里的经典方法）：\n\n把这句话写在纸上，然后逐条问自己：\n・在当时那一刻，我知道的全部信息是什么？\n・我当时真实拥有的选择有哪些？\n・如果是我最好的朋友处在同样的位置，我会这样责备 TA 吗？\n\n多数人写完会发现：能做的，远比想象中少。内疚感说明你在乎，但「在乎」不等于「负责」。如果愿意，可以说说它现在对你的影响，不必讲当时的细节。"},
+   r:"「都怪我」是创伤后最沉重的一块石头。想请你做一个小练习（参考认知加工治疗的思路）：\n\n把这句话写在纸上，然后逐条问自己：\n・在当时那一刻，我知道的全部信息是什么？\n・我当时真实拥有的选择有哪些？\n・如果是我最好的朋友处在同样的位置，我会这样责备 TA 吗？\n\n允许自己慢慢想，不用急着给出答案。内疚感说明你在乎，但「在乎」不等于「负责」。如果愿意，可以说说它现在对你的影响，不必讲当时的细节。"},
   {k:["回避","不敢出门","逃避","不想出门","恐惧","拒绝"],
-   r:"回避就像给伤口贴上「暂时不碰」的标签——短期保护了你，长期却让「危险」的地图越画越大。\n\n不用逼自己「恢复正常」，试试「有边界的参与」：\n・把目标切到最小：不是「去聚会」，而是「去 15 分钟」\n・提前给自己一句话：「我状态不太好，只能待一会儿」\n・每次完成后，记下一笔：「我今天做到了」\n\n小步前进 + 允许退出，是打破回避最温和的路径。"},
+   r:"回避就像给伤口贴上「暂时不碰」的标签——短期保护了你，长期却让「危险」的地图越画越大。\n\n不用逼自己「恢复正常」，试试「有边界的参与」：\n・把目标切到最小：不是「去聚会」，而是「去 15 分钟」\n・提前给自己一句话：「我状态不太好，只能待一会儿」\n・每次完成后，记下一笔：「我今天做到了」\n\n可以根据感受调整步子，需要时请专业人员陪你一起规划。"},
   {k:["朋友","家人","同学","舍友","闺蜜","怎么帮","怎么陪","安慰","陪伴"],
-   r:"你想认真陪着 TA，这份心意本身就是最重要的支持。\n\n几个要点：\n・先稳定再对话：你的平静语气就是在说「现在安全」\n・倾听不追问：让 TA 决定说什么、说多少\n・避免这些话：「想开点」「别人比你惨」「什么时候能好」\n・帮 TA 保留日常锚点：一起吃饭、散步、规律作息\n・温和地把专业帮助递过去：「要不要我陪你查一下心理中心？」\n・也记得照顾自己——长期陪伴者会耗竭，你也可以找我聊聊你的感受"},
+   r:"你想认真陪着 TA，这份心意本身就是最重要的支持。\n\n可以考虑这些做法。\n・先稳定再对话：先确认周围是否安全，用平静的语气交流\n・倾听不追问：让 TA 决定说什么、说多少\n・避免这些话：「想开点」「别人比你惨」「什么时候能好」\n・帮 TA 保留日常锚点：一起吃饭、散步、规律作息\n・温和地把专业帮助递过去：「要不要我陪你查一下心理中心？」\n・也记得照顾自己——长期陪伴者会耗竭，你也可以找我聊聊你的感受"},
   {k:["不肯说","不愿意说","不想说","要不要问","该不该问","问 TA"],
-   r:"TA 不说，通常不是不信任你，而是「还没准备好」——强迫回忆本身就是一次小小的重历创伤。\n\n你可以这样做：\n・把门留开：「我不问，但你想说的时候，我随时都在」\n・用日常代替追问：一起吃饭、散步、聊别的事，关系先稳住\n・留意信号：TA 主动提起时，放下手机认真听\n・如果发现 TA 状态持续变差（不吃饭、不上学、说消极的话），可以温和地建议专业帮助，并主动提出陪同\n\n你不需要「撬开」TA，你只需要一直是那扇没锁的门。"},
+   r:"TA 暂时不想说，可能还没准备好。不要强迫 TA 回忆经过。\n\n你可以这样做：\n・把门留开：「我不问，但你想说的时候，我随时都在」\n・用日常代替追问：一起吃饭、散步、聊别的事，关系先稳住\n・留意信号：TA 主动提起时，放下手机认真听\n・如果发现 TA 状态持续变差（不吃饭、不上学、说消极的话），可以温和地建议专业帮助，并主动提出陪同\n\n你不需要「撬开」TA，你只需要一直是那扇没锁的门。"},
   {k:["求助","咨询","心理医生","治疗","心理咨询","精神科","医院","预约"],
-   r:"迈出这一步真的不容易——很多人把「去求助」当成承认自己「有问题」，但其实它是你能做的最有力量的决定之一。\n\n你可以这样开始：\n・学校/单位的心理中心通常免费，但保密有边界（涉及自伤、伤人、虐待风险时可能需紧急介入）\n・先发一封预约邮件或打一个电话，不需要想好说什么\n・常见有效的治疗：创伤聚焦认知行为治疗（CBT）、EMDR 等\n・第一次咨询你完全可以只聊「最近睡眠不好」这类小事\n\n如果手在抖也没关系——抖着发出那封邮件的人，比你想象的勇敢得多。"},
+   r:"迈出这一步真的不容易——很多人把「去求助」当成承认自己「有问题」，但其实它是你能做的最有力量的决定之一。\n\n你可以这样开始：\n・可先向学校或单位的心理中心了解收费方式和保密边界（涉及自伤、伤人、虐待风险时可能需紧急介入）\n・先发一封预约邮件或打一个电话，不需要想好说什么\n・常见有效的治疗：创伤聚焦认知行为治疗（CBT）、EMDR 等\n・第一次咨询你完全可以只聊「最近睡眠不好」这类小事\n\n如果手在抖也没关系——抖着发出那封邮件的人，比你想象的勇敢得多。"},
   {k:["生气","易怒","暴躁","烦躁","发火"],
-   r:"易怒是长期警觉的一部分——大脑一直开着「战备模式」，油门踩到底，遇到小石子也会猛踩刹车。\n\n这不是脾气差，是系统过载。可以试试：\n・察觉到火气上来时，先离开现场 90 秒\n・做几轮深长的呼气（呼气比吸气长，更能安抚神经）\n・事后记录：刚才是什么触发的？\n\n如果它已经影响到关系和工作，值得跟专业人士聊聊，有很成熟的干预方法。"},
+   r:"易怒是长期警觉的一部分——大脑一直开着「战备模式」，油门踩到底，遇到小石子也会猛踩刹车。\n\n这不是脾气差，是系统过载。可以试试：\n・察觉到火气上来时，如果安全，先离开现场片刻\n・试着轻缓地延长呼气，不舒服就停下\n・事后记录：刚才是什么触发的？\n\n如果它已经影响到关系和工作，值得跟专业人士聊聊，有很成熟的干预方法。"},
   {k:["麻木","没感觉","开心不起来","空洞","疏离","隔离"],
-   r:"「开心不起来」、感觉隔着一层玻璃看世界——麻木常常不是「没有情绪」，而是情绪太多，大脑暂时把音量关小了自保。\n\n试试慢慢把音量调回来：\n・从小而具体的感官开始：热水澡、喜欢的食物的气味、一段熟悉的音乐\n・不用强求「开心」，先找回「舒服」或「平静」\n・和一两个安全的人待在一起，哪怕不说话\n\n如果麻木持续很久，也请考虑专业支持——它是可以被治疗的。"},
+   r:"「开心不起来」、感觉隔着一层玻璃看世界——有时人会感到麻木，很难像过去那样感受到快乐。\n\n试试慢慢把音量调回来：\n・从小而具体的感官开始：热水澡、喜欢的食物的气味、一段熟悉的音乐\n・不用强求「开心」，先找回「舒服」或「平静」\n・和一两个安全的人待在一起，哪怕不说话\n\n如果麻木持续很久，也请考虑专业支持——它是可以被治疗的。"},
   {k:["什么是ptsd","ptsd是什么","症状","诊断","标准"],
-   r:"PTSD（创伤后应激障碍）可以一句话理解：大脑的警报系统在极端事件后被「卡住」了，持续把人拉回危险发生的时刻。\n\n诊断标准 A + 四大症状簇：🌀 侵入（闪回、噩梦）· 🚪 回避 · 🌫️ 认知情绪负性改变 · ⚡ 警觉性增高。\n\n诊断要点：创伤暴露 + 四类症状 + 持续 ≥ 1 个月 + 显著影响生活，并需排除其他原因。这只是科普，不能自诊；去「① 回声图鉴」页有完整时间轴和鉴别说明。"},
+   r:"PTSD（创伤后应激障碍）可以一句话理解：大脑的警报系统在极端事件后被「卡住」了，持续把人拉回危险发生的时刻。\n\n诊断标准 A + 四大症状簇：🌀 侵入（闪回、噩梦）· 🚪 回避 · 🌫️ 认知情绪负性改变 · ⚡ 警觉性增高。\n\n评估要点包括创伤暴露、四组症状达到相应标准、持续超过一个月、造成明显痛苦或影响生活，还需要排除其他原因。这只是科普，不能自诊；去「① 回声图鉴」页有完整时间轴和鉴别说明。"},
   {k:["谢谢","感谢"],
    r:"不客气 🌙 能陪你聊这些是我的荣幸。恢复的路上反复和停滞都是正常的，别对自己太苛刻。随时回来找我——我一直在这里。"},
   {k:["你好","hi","hello","嗨","在吗"],
@@ -417,10 +466,11 @@ const FALLBACKS = [
 ];
 let fbIdx = 0, botBusy = false;
 
-function pushMsg(text, who, cls){
+function pushMsg(text, who, cls, sources){
   const d = document.createElement('div');
   d.className = 'msg ' + who + (cls ? ' '+cls : '');
   d.textContent = text;
+  if(sources&&window.addCitation)window.addCitation(d,sources,'回声同伴 · 回应依据');
   chatBody.appendChild(d);
   chatBody.scrollTop = chatBody.scrollHeight;
   return d;
@@ -437,7 +487,8 @@ function botReply(userText){
   const delay = Math.min(1400, 500 + reply.length * 2);
   setTimeout(()=>{
     t.remove();
-    pushMsg(reply, 'bot', hit && hit.crisis ? 'crisis' : '');
+    const sources=['safety emergency cn3','sleep help ground','ground breath slow help','treat','avoid help','pfa family','pfa nice','nice psy family','nimh help slow','dsm relate help','dsm nimh','help'];
+    pushMsg(reply,'bot',hit&&hit.crisis?'crisis':'',sources[RULES.indexOf(hit)]);
     botBusy = false;
   }, delay);
 }
@@ -456,4 +507,97 @@ pushMsg("你好，我是回声同伴 🌙\n你可以为自己聊（睡眠、紧�
 </script>
 
 
-</body></html>
+<script>
+(()=>{const bar=document.querySelector('nav.top');function pin(){bar.classList.toggle('pinned',scrollY>8)}pin();window.addEventListener('scroll',pin,{passive:true})})();
+
+</script><dialog id="sourcesPanel" aria-labelledby="sourceTopic"><header><small>资料来源</small><h2 id="sourceTopic"></h2><button aria-label="关闭资料来源" type="button" autofocus>×</button></header><ol></ol></dialog><script>
+(()=>{
+ const db={"dsm": ["美国国家 PTSD 中心", "DSM-5 与 DSM-5-TR 的 PTSD 标准", "暴露途径、四组症状、时间、痛苦或功能损害、排除项及延迟表达", "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"], "who": ["世界卫生组织", "创伤后应激障碍（中文）", "常见表现、影响因素、支持与治疗", "https://www.who.int/zh/news-room/fact-sheets/detail/post-traumatic-stress-disorder"], "nimh": ["美国国家精神卫生研究所", "Post-Traumatic Stress Disorder", "症状、合并困难、儿童的表现与求助时机", "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"], "pfa": ["世界卫生组织等", "心理急救现场工作者指南", "先确认安全、尊重选择、倾听与实际帮助", "https://www.who.int/publications/i/item/9789241548205"], "nice": ["英国国家卫生与临床优化研究所", "PTSD 指南 NG116 · 建议", "早期支持与随访、避免强制性心理复盘、创伤聚焦治疗与用药", "https://www.nice.org.uk/guidance/NG116/chapter/recommendations"], "asd": ["美国国家 PTSD 中心", "急性应激障碍", "创伤后的早期反应与 3 天至 1 个月的时间范围", "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"], "ICD": ["世界卫生组织", "ICD-11 精神与行为障碍临床描述和诊断要求", "6B40 创伤后应激障碍、6B41 复杂性创伤后应激障碍", "https://www.who.int/publications/i/item/9789240077263"], "complex": ["美国国家 PTSD 中心", "复杂性 PTSD 的历史与定义", "ICD-11 与 DSM 的分类差异及自我组织方面的困难", "https://www.ptsd.va.gov/professional/treat/essentials/complex_ptsd.asp"], "children": ["美国国家 PTSD 中心", "儿童与青少年的创伤反应", "不同年龄的症状表达与评估", "https://ptsd.va.gov/professional/treat/specific/ptsd_child_teens.asp"], "sleep": ["美国国家 PTSD 中心", "睡眠问题与 PTSD", "噩梦、睡眠中断与日间影响", "https://www.ptsd.va.gov/understand/related/sleep_problems.asp"], "cog": ["Scott 等 · Psychological Bulletin · 2015", "PTSD 神经认知功能的定量荟萃分析", "注意、学习与记忆表现的群体研究", "https://pubmed.ncbi.nlm.nih.gov/25365762/"], "relate": ["美国国家 PTSD 中心", "PTSD 与家庭", "情感疏离、亲密关系及家庭支持", "https://www.ptsd.va.gov/professional/treat/specific/ptsd_family.asp"], "body": ["美国国家 PTSD 中心", "创伤、PTSD 与身体健康", "躯体健康与 PTSD 的关联及研究局限", "https://www.ptsd.va.gov/professional/treat/cooccurring/ptsd_physical_health.asp"], "pain": ["美国国家 PTSD 中心", "慢性疼痛与 PTSD", "两者共存与相互影响", "https://www.ptsd.va.gov/professional/treat/cooccurring/chronic_pain_guide.asp"], "harm": ["美国国家 PTSD 中心", "PTSD 与自杀风险", "风险因素与及时获得支持", "https://www.ptsd.va.gov/understand/related/suicide_ptsd.asp"], "safety": ["美国国家精神卫生研究所", "有关自杀的常见问题", "直接询问、安全陪伴与及时联系紧急服务", "https://www.nimh.nih.gov/health/publications/suicide-faq"], "family": ["美国国家 PTSD 中心", "如何支持患有 PTSD 的家人", "倾听、给对方空间、共同活动及照顾自己", "https://ptsd.va.gov/family/how_family_member.asp"], "help": ["美国国家 PTSD 中心", "如何应对创伤后的应激反应", "逐步恢复日常、社会支持、放松练习与求助", "https://www.ptsd.va.gov/gethelp/coping_stress_reactions.asp"], "ground": ["苏格兰国家医疗服务体系 · NHS inform", "感官着陆练习", "依次关注五种感官的 5-4-3-2-1 练习", "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/"], "breath": ["克利夫兰医学中心", "盒式呼吸的做法与注意事项", "四段缓慢计数的呼吸练习", "https://health.clevelandclinic.org/box-breathing-benefits"], "treat": ["美国国家 PTSD 中心", "认知加工治疗（CPT）", "留意创伤后的想法与自责，学习检视这些想法", "https://www.ptsd.va.gov/understand_tx/cognitive_processing.asp"], "avoid": ["美国国家 PTSD 中心", "回避与 PTSD", "短期回避与长期恢复的关系", "https://www.ptsd.va.gov/understand/what/avoidance.asp"], "vio": ["美国国家 PTSD 中心", "如何评估暴力风险", "不能仅凭 PTSD 诊断判断一个人是否危险", "https://www.ptsd.va.gov/professional/treat/cooccurring/assessing_risk_violence.asp"], "cn3": ["北京市人民政府 · 转引国家卫生健康委", "全国统一心理援助热线的服务安排", "中国大陆统一号码与各地服务安排", "https://www.beijing.gov.cn/ywdt/zybwdt/202412/t20241226_3973938.html"], "emergency": ["北京市通信管理局", "常用紧急救助及公益服务号码说明", "中国大陆报警及医疗急救服务", "https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html"], "psy": ["《中华人民共和国精神卫生法》", "第二十三条、第二十九条、第五十一条", "心理咨询、精神障碍诊断与心理治疗的职责边界", "https://www.jyg.gov.cn/yjj/zwxxgk/zc/zcfg/art/2023/art_117e685826354236bee728bbaed68e6e.html"], "whoTrauma": ["Kessler 等 · 2017", "世界精神卫生调查中的创伤与 PTSD", "不同情境的暴露和发病风险，供故事选材参考", "https://pubmed.ncbi.nlm.nih.gov/29075426/"], "prior": ["Kessler 等 · 1995", "美国全国共病调查中的 PTSD", "人群中创伤暴露及 PTSD 的流行病学研究", "https://pubmed.ncbi.nlm.nih.gov/7492257/"], "slow": ["Blue Mountain Center · 阿巴拉契亚州立大学收录", "4-8 Breath for Self-Calming", "按舒适的节奏延长呼气，计数长度可调整", "https://parent2parent.appstate.edu/sites/default/files/self-calming_breathing.pdf#page=1"], "pie": ["英国 NHS · Berkshire Healthcare", "Thoughts Workbook · 第 19 页", "用责任饼图梳理自责背后的不同因素", "https://www.berkshirehealthcare.nhs.uk/media/z24amemp/thoughts-workbook.pdf#page=19"]};
+ const dlg=document.getElementById('sourcesPanel'),list=dlg.querySelector('ol'),title=dlg.querySelector('h2');
+ const book='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+ const all=new Set();
+ function ref(el,keys,topic,mode='append',label='资料来源'){
+   if(!el)return;
+   const b=document.createElement('button');b.type='button';b.className='src-link';
+   b.innerHTML=book+'<span>'+label+'</span>';b.setAttribute('aria-haspopup','dialog');
+   b.setAttribute('aria-label',topic+' · '+label);
+   keys.split(' ').forEach(k=>all.add(k));
+   b.addEventListener('click',ev=>{
+     ev.stopPropagation();title.textContent=topic;list.replaceChildren();
+     for(const k of (keys==='*'?all:keys.split(' '))){
+       if(!db[k])continue;
+       const [org,documentTitle,about,url]=db[k],li=document.createElement('li');
+       const who=document.createElement('small'),a=document.createElement('a'),desc=document.createElement('p');
+       who.textContent=org;a.textContent=documentTitle;a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+       desc.textContent=about;li.append(who,a,desc);list.append(li);
+     }
+     dlg.querySelector('header small').textContent=keys==='*'?'参考文献 · '+list.children.length+' 项':'资料来源';
+     dlg.showModal();dlg.scrollTop=0;
+   });
+   el[mode](b);return b;
+ }
+ window.addCitation=ref;
+ dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+ window.addEventListener('keydown',e=>{if(dlg.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dlg.close()}},true);
+ const one=s=>document.querySelector(s);
+ const many=(s,cb)=>document.querySelectorAll(s).forEach(cb);
+ const put=(s,k,t,mode,label)=>ref(one(s),k,t,mode,label);
+ put('#reading .sub','dsm who nimh','认识创伤后应激障碍','after');
+ put('#gate','emergency cn3','紧急与心理支持','append','求助信息来源');
+ many('.quiz-item',(el,i)=>ref(el.querySelector('.q-fb'),QUESTIONS[i].refs,'第 '+(i+1)+' 题的解析'));
+ many('.sym-grid .flip',(el,i)=>{
+   const label=el.querySelector('h3').textContent;
+   const keys=['dsm','dsm nimh','dsm avoid','dsm treat','dsm sleep'][i];
+   ref(el.querySelector('.face.front .tag'),keys,label,'after');
+   ref(el.querySelector('.face.back .label'),keys,label+' · 专业说明','after')
+ });
+ put('#journey .note','dsm asd nimh','诊断标准与时间范围');
+ put('.formula .f-title','dsm','评估要点');
+ many('.diff-card',(el,i)=>ref(el,['asd dsm','ICD complex','children dsm nimh'][i],el.querySelector('h4').textContent));
+ put('.diff-foot','psy','专业诊断与处方');
+ const myths=['who nimh','dsm who nice','dsm who','vio','dsm nimh','family pfa','dsm','help who'];
+ const impact=['sleep nimh','cog dsm','relate avoid','body pain','nimh pain sleep harm safety','children nimh who'];
+ function adaptive(el,keys,getTitle){
+   if(!el)return()=>{};
+   let last=-1;
+   return i=>{
+     if(i===last&&el.querySelector('.src-link'))return;
+     last=i;
+     el.querySelector('.src-link')?.remove();ref(el,keys[i],getTitle(i));
+   }
+ }
+ if(one('#mythPool')){
+   [...myths,...impact].join(' ').split(' ').forEach(k=>all.add(k));
+   const lines=adaptive(one('#bmText'),myths,()=> '常见误解与解读');
+   document.addEventListener('echo-myth',ev=>lines(ev.detail));
+   const label=i=>one('#ig-copy-'+(i+1)+' h4').textContent;
+   const show=adaptive(one('.impact-head p'),impact,label);
+   const large=adaptive(one('.ig-dialog'),impact,label);
+   function refresh(){const i=Number(one('.ig-panel.is-open').dataset.id)-1;show(i);large(i)}
+   refresh();new MutationObserver(refresh).observe(one('.ig-gallery'),{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
+ }
+ put('#help-others .sec-head','pfa safety emergency','陪伴与安全边界');
+ const advice=['pfa help','family pfa','family help','family help','family nice','family','pfa family','pfa','help family','pfa safety','pfa family','nice pfa'];
+ many('.guidance details',(el,i)=>ref(el.querySelector('p'),advice[i],el.querySelector('summary').textContent.trim()));
+ many('.tool-panel',(el,i)=>ref(el.querySelector('.sub'),i?'breath help':'ground','自助练习 · '+(i?'盒式呼吸':'感官着陆')));
+ many('.tool-grid .tool',(el,i)=>ref(el,['pfa help','help nimh','treat','family help'][i],el.querySelector('h4').textContent));
+ put('#companion .disclaim','safety emergency cn3','演示与紧急求助');
+ many('.help-banner p',(el,i)=>ref(el,['dsm nice who nimh ground breath','psy pfa','safety emergency cn3'][i]||'nice safety','何时求助'));
+ if(one('#companion'))'dsm sleep help safety emergency cn3 treat avoid pfa family nimh nice ground breath slow relate psy'.split(' ').forEach(k=>all.add(k));
+ put('.trail-notes .ss-foot','whoTrauma prior dsm','故事选材');
+ put('.trail .game-note','help pfa nice treat who','关卡与复原主题','after');
+ put('#startSub','whoTrauma dsm','故事情境的选取','after');
+ put('.end-text p','help who','复原与支持','after');
+ if(one('#skillBox')){
+   const groups=['breath help pfa slow','ground slow help','avoid family help slow','treat pie help slow','cn3 nice psy family slow'];
+   groups.join(' ').split(' ').forEach(k=>all.add(k));
+   const info=adaptive(one('#battlePanel'),groups,i=>'第 '+(i+1)+' 关 · 应对卡的参考资料');
+   const dialogInfo=adaptive(one('#dlgBox'),groups,i=>'第 '+(i+1)+' 关 · 支持方法');
+   const monitor=()=>{const i=Math.max(0,Number((one('#lvlName').textContent.match(/第 (\d)/)||[])[1]||1)-1);info(i);dialogInfo(i)};
+   monitor();new MutationObserver(monitor).observe(one('#lvlName'),{childList:true,subtree:true,characterData:true});
+ }
+ put('.canopy-contact','emergency cn3 safety','求助信息','append','求助信息来源');
+ put('.map-sources','*','本页资料来源','append','本页资料来源');
+})();
+</script></body></html>

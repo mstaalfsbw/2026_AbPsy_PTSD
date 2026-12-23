@@ -1,41 +1,160 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>走出回声 · PTSD 互动科普</title>
-<style>html,body{width:100%;height:100%;margin:0}iframe{display:block;border:0;width:100%;height:100%;background:#eef5f9;outline:none}
-#ui{position:fixed;left:18px;bottom:18px;z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:flex-start;font:600 12px/1.2 'PingFang SC','Microsoft YaHei',system-ui,sans-serif}
-#themes{display:flex;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.12);backdrop-filter:blur(6px)}
-#themes button{border:0;background:transparent;color:#4a4842;padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit}
-#themes button[aria-pressed='true']{background:#2b2a28;color:#f7f5f1}
-#motionBtn{border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.9);color:#2b2a28;padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;box-shadow:0 6px 20px rgba(0,0,0,.12);backdrop-filter:blur(6px)}
-#motionBtn[aria-pressed='true']{background:#2b2a28;color:#f7f5f1;border-color:#2b2a28}
-#helpBtn{border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.92);color:#2b2a28;
-  padding:9px 16px;border-radius:999px;cursor:pointer;font:inherit;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-#helpPanel{max-width:286px;padding:12px 14px 13px;background:rgba(255,255,255,.97);color:#2b2a28;
-  border:1px solid rgba(0,0,0,.12);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);
-  font:400 12px/1.7 'PingFang SC','Microsoft YaHei',system-ui,sans-serif}
-#helpPanel b{display:block;font-size:12px;letter-spacing:.06em;margin-bottom:5px}
-#helpPanel p{margin:0 0 4px}
-#helpPanel a{color:#1f5d78}
-#helpPanel .hp-note{color:#6a6a66;font-size:11px;margin-top:6px}
-#helpPanel #helpManual{display:inline-block;margin-top:2px;font-weight:600;text-decoration:none}
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f2ece0;--ink:#292720;--petal:#d44c29;--stem:#85836c;
+  --panel:#fcf8ef;--muted:#eae3d5;--ink-soft:#625e50;--line:#d9d0bd;
+  --accent:#a63c20;--accent-2:#565e43;--danger:#a33330;--warm:#855128;
+  --on-accent:#fff9f1;--rose-rgb:183,63,29;--olive-rgb:99,100,69;
+  --shadow:0 5px 20px rgba(68,45,19,.048);
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  --radius:14px;--nav-height:clamp(70px,9.3svh,96px);--gutter:5.4vw
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#071724;--ink:#fbeed7;--petal:#fa5026;--stem:#8ca4a3;
+  --panel:#102635;--muted:#17313f;--ink-soft:#b1c3bf;--line:#304853;
+  --accent:#ff8864;--accent-2:#b3ccbf;--danger:#ff9586;--warm:#f0bb84;
+  --on-accent:#071724;--rose-rgb:255,132,91;--olive-rgb:140,164,163;
+  --shadow:0 5px 22px rgba(0,9,16,.11)
+}
+:root{--sym-c:var(--accent);--sym-line:rgba(var(--rose-rgb),.34);--sym-wash:rgba(var(--rose-rgb),.09)}
+@media(max-width:720px){:root{--nav-height:92px;--gutter:4.6vw}}
+@media(max-height:540px) and (orientation:landscape){:root{--nav-height:54px}}
+::selection{background:rgba(var(--rose-rgb),.23);color:var(--ink)}
+html,body{width:100%;height:100%;margin:0;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box}
+body{--dock:calc(clamp(60px,8.7svh,86px) + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;font:500 13px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+iframe{display:block;width:100%;height:calc(100% - var(--dock));flex:1 0 auto;background:var(--bg);border:0;outline:none}
+#ui{
+  position:relative;padding:0 var(--gutter) env(safe-area-inset-bottom,0px);display:flex;
+  gap:clamp(16px,2.4vw,44px);align-items:center;height:var(--dock);flex:none;border-top:1px solid var(--line)
+}
+body[data-page="index.html"] #ui{border-color:transparent}
+button{background:none;border:none;color:inherit;font:inherit;letter-spacing:.04em;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#ui button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:color .2s,background .2s}
+button svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#themes{display:flex;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:30px;padding:3px}
+#themes button{border-radius:25px;color:var(--ink-soft);padding:8px 17px}
+#themes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#motionBtn,#helpBtn{min-height:42px;padding:0 2px;color:var(--ink-soft)}
+#motionBtn[aria-pressed="true"]{color:var(--accent)}
+#motionBtn[aria-pressed="true"] .pause,#motionBtn[aria-pressed="false"] .play{display:none}
+#ui button:not([aria-pressed="true"]):hover,#helpBtn[aria-expanded="true"]{color:var(--accent)}
+#ui #more{position:absolute;left:50%;transform:translateX(-50%);width:50px;height:44px;color:var(--ink-soft)}
+#more svg{width:27px;height:27px;stroke-width:1.25}
+#ui #more[hidden]{display:none}
+#helpBtn{margin-left:auto;color:var(--ink);font-size:14px}
+#helpBtn svg{width:19px;height:19px;color:var(--accent)}
+#helpPanel{position:absolute;bottom:calc(100% + 4px);right:var(--gutter);width:min(330px,92vw);max-height:calc(100svh - var(--dock) - 12px);
+  overflow:auto;padding:20px 22px 18px;border:1px solid var(--line);border-radius:16px;
+  background:var(--panel);color:var(--ink);font-weight:400;line-height:1.8;box-shadow:0 9px 45px #0002}
+#helpPanel b{font-size:16px}
+#helpPanel p{margin:8px 0}
+#helpPanel a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+#helpPanel .hp-note{font-size:12px;color:var(--ink-soft)}
+#helpManual{display:inline-block;margin-top:6px}
+@media(max-width:790px){#ui #more{display:none}}
+@media(max-width:620px){
+  body{--dock:calc(64px + env(safe-area-inset-bottom,0px));font-size:12px}
+  #ui{gap:0;justify-content:space-between;padding-inline:3.9vw}
+  #ui button{gap:5px}
+  #themes button{padding:8px 2.8vw}
+  #helpBtn{margin:0;font-size:12px}
+  button svg,#helpBtn svg{width:15px;height:15px}
+}
+@media(max-width:359px){
+  #themes button{padding-inline:8px}
+  #ui button{gap:3px}
+  #helpBtn svg{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+  body{--dock:48px}#themes button{padding-block:5px}
+}
+/* Diffuse light, warm paper, deep fern greens */
+:root{
+  --bg:#f6f6eb;--ink:#25351f;--panel:#fffef6;--line:#d8deca;
+  --stem:#69834d;--petal:#e16a41;--muted:#e9eddc;--ink-soft:#506048;
+  --accent:#3c6436;--accent-2:#3a5632;--on-accent:#fffff4;--warm:#88552f;
+  --rose-rgb:76,105,53;--olive-rgb:92,118,61;--shadow:0 9px 30px #26381209;
+  --veil:rgba(246,247,230,.16);--frond:rgba(245,246,233,.86);--seed:#b4522d;--radius:18px
+}
+:root[data-theme="dark"]{
+  --bg:#101f19;--ink:#f2f4dc;--panel:#1a3026;--line:#344e3e;--ink-soft:#bacab5;
+  --stem:#a4bf7a;--petal:#fb8657;--muted:#223e31;--accent:#c7dfa0;--accent-2:#caddaa;
+  --on-accent:#172819;--rose-rgb:190,216,139;--olive-rgb:149,185,121;
+  --veil:rgba(6,28,20,.795);--frond:rgba(15,32,24,.88);--seed:#ffac77
+}
+:root{--canopy:linear-gradient(100deg,var(--veil),var(--veil)),url('media/fern.webp') 50% 45% / cover no-repeat}
+
+body[data-page="index.html"]{background:var(--canopy)}
+body[data-page="index.html"] iframe, body[data-page="index.html"] #ui{background:transparent}
+body[data-page="index.html"] #themes{background:color-mix(in srgb,var(--bg) 60%,transparent);backdrop-filter:blur(14px);border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+body[data-page="index.html"] #ui button:not([aria-pressed="true"]){color:var(--ink)}
+#themes button{padding:7px 15px}
+#helpBtn{border-radius:32px;background:color-mix(in srgb,var(--bg) 74%,transparent);padding:0 16px;backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+@media(max-width:560px){#helpBtn{padding:0 7px;min-height:36px}#themes button{padding:8px 9px}#ui{padding-inline:3vw}}
+@media(max-width:360px){#themes button{padding:7px 6px}#helpBtn{padding:0 6px}}
+
+#ui #more{width:auto;font-size:12px;letter-spacing:.14em;color:var(--ink-soft)}
+#ui #more:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:6px}
+
+@media (max-aspect-ratio:4/5) {
+ body[data-page="index.html"]{isolation:isolate;overflow:hidden;background:var(--bg)}
+ body[data-page="index.html"]::before{content:"";position:fixed;pointer-events:none;top:50%;left:50%;width:100dvh;height:100vw;z-index:-1;
+ transform:translate(-50%,-50%) rotate(90deg);background:var(--canopy)}
+ :root:not([data-theme=dark]) body[data-page="index.html"]::before{opacity:.66}
+}
+#musicBtn{min-height:41px;padding:0 2px;color:var(--ink-soft);font-size:inherit}
+#musicBtn[aria-pressed=true] .sound-off,#musicBtn[aria-pressed=false] .sound-on{display:none}
+#musicBtn[aria-pressed=true]{color:var(--accent)}
+#ui{gap:clamp(12px,1.8vw,28px)}
+#helpPanel .help-proof{display:block;line-height:1.7;font-size:12px;margin-block:11px}
+@media(max-width:1130px){#ui #more{display:none}}
+@media(max-width:700px){#ui{gap:4px;padding-inline:3vw;justify-content:space-between;font-size:12px}
+ #themes button{padding-inline:8px}#helpBtn{margin:0;font-size:12px;padding-inline:7px}}
+@media(max-width:500px){
+ #ui{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr 1fr;column-gap:2px;row-gap:0}
+ #themes,#helpBtn{grid-row:span 2}
+ #themes{grid-column:1;grid-row:1/3}
+ #ui :is(#musicBtn,#motionBtn){grid-column:2;min-height:0;justify-self:center;gap:6px;height:100%;font-size:12px}
+ #motionBtn{grid-row:1;align-self:end;padding-top:4px}
+ #musicBtn{grid-row:2;align-self:start;padding-bottom:4px}
+ #helpBtn{grid-column:3;grid-row:1/3}
+ #ui :is(#musicBtn,#motionBtn) svg{width:14px;height:14px}
+}
+@media(max-width:360px){#themes button{padding-inline:6px}#themes svg,#helpBtn svg{display:none}}
+
 </style></head>
 <body><iframe id="site" title="走出回声互动科普"></iframe>
 <div id="ui">
-<button id="helpBtn" type="button" aria-expanded="false" aria-controls="helpPanel">需要帮助？</button>
+<div id="themes" role="group" aria-label="外观主题">
+  <button type="button" data-theme="light">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg>浅色</button>
+  <button type="button" data-theme="dark">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 14A9 9 0 0 1 10 3a9 9 0 1 0 10.9 11Z"/></svg>深色</button>
+</div>
+<button id="motionBtn" type="button" aria-pressed="false">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path class="pause" d="M9.5 8.7v6.6m5-6.6v6.6"/><path class="play" d="M10 8.5v7l5.5-3.5Z"/></svg>
+  <span>减少动效</span></button>
+<button type="button" id="musicBtn" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l5-5v14l-5-5H3z"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/></svg><span>停止播放音乐</span></button>
+<button id="more" type="button" aria-label="向下阅读" hidden>向下阅读</button>
+<button id="helpBtn" type="button" aria-expanded="false" aria-controls="helpPanel">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5.8a5.3 5.3 0 0 0-7.6 0l-.4.5-.5-.5A5.3 5.3 0 0 0 4 13.4L12 21l8-7.6a5.4 5.4 0 0 0 0-7.6Z"/></svg>需要帮助？</button>
 <div id="helpPanel" hidden>
   <b>现在就能联系</b>
-  <p><a href="tel:12356">12356</a> 全国统一心理援助热线（24 小时）</p>
+  <p><a href="tel:12356">12356</a> 全国统一心理援助热线（接听时间以当地为准）</p>
   <p>紧急危险：<a href="tel:120">120</a> 急救 · <a href="tel:110">110</a> 报警</p>
   <p>如果有伤害自己的念头：先不要独处，远离可能伤害自己的物品，告诉一个可信任的人，或直接去最近的医院急诊。</p>
   <p class="hp-note">本站是课程科普作品，不能替代诊断与治疗。</p>
-  <a href="#" id="helpManual">助人自助手册 →</a>
+  <span class="help-proof">资料来源　<a href="https://www.beijing.gov.cn/ywdt/zybwdt/202412/t20241226_3973938.html" rel="noopener noreferrer" target="_blank">服务安排</a> · <a href="https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html" rel="noopener noreferrer" target="_blank">急救与报警</a> · <a href="https://www.nimh.nih.gov/health/publications/suicide-faq" rel="noopener noreferrer" target="_blank">安全支持</a></span><a href="#" id="helpManual">助人自助手册 →</a>
 </div>
-<div id="themes" role="group" aria-label="外观主题">
-  <button type="button" data-theme="light">浅色</button>
-  <button type="button" data-theme="soft">柔和</button>
-  <button type="button" data-theme="dark">深色</button>
 </div>
-<button id="motionBtn" type="button" aria-pressed="false" title="关闭全站动态效果">🌿 减少动效</button>
-</div>
+<audio id="canopyAudio" preload="auto" loop src="media/canopy-loop.mp3"></audio>
+<audio id="dawnAudio" preload="metadata" loop src="media/at-dawn-loop.mp3"></audio>
 <noscript>请开启 JavaScript 以访问本站。</noscript>
 <script id="pages" type="application/json">/*__PAGES__*/</script>
 <script>

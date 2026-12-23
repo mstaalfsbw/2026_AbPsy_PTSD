@@ -5,94 +5,131 @@
 <title>走出回声 · PTSD 互动科普站 | 首页</title>
 <!--@shared-css@-->
 <style>
-  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .cta{text-decoration:none;padding:12px 26px;border-radius:999px;font-size:.95rem;transition:.2s;border:1.5px solid transparent;display:inline-block}
-
+/* The illustration has its own aspect ratio and stays clear of both navigation bars. */
+.cover{
+  min-height:calc(100svh - var(--nav-height));display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:clamp(15px,3.1svh,48px);padding:2.4svh 0 4.3svh;text-align:center
+}
+#echoArt{
+  position:relative;aspect-ratio:119/45;width:min(90vw,151svh,1700px);flex:none;
+  --ground:var(--bg);--paper:var(--ink);--leaf:var(--stem);--thread:#ffdab5;--pollen:#231709
+}
+html[data-theme="dark"] #echoArt{--thread:#ffd7b9;--pollen:#161620}
+#echoArt :is(svg,video){position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.cover h1{
+  font:500 clamp(18px,1.68vw,29px)/1.75 var(--serif);letter-spacing:.1em;
+  margin:0 5vw;text-wrap:balance
+}
+.cover h1 span{white-space:nowrap}
+.cover-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:20px;
+  font-weight:500;font-size:14px;letter-spacing:.075em;text-decoration:none;
+  background:var(--ink);color:var(--bg);padding:12px 25px 12px 27px;border-radius:30px;
+  transition:background .25s,color .25s
+}
+.cover-link svg{width:23px;height:16px;transition:transform .25s}
+.cover-link:hover{background:var(--accent);color:var(--on-accent)}
+.cover-link:hover svg{transform:translateX(4px)}
+.reading{padding:clamp(45px,7vw,94px) 6vw 0;text-align:center;border-top:1px solid var(--line);scroll-margin-top:var(--nav-height)}
+.reading h2{font-size:clamp(23px,2.15vw,34px);margin-bottom:20px;letter-spacing:.08em}
+.reading .sub{max-width:730px;margin:0 auto;font-size:1rem;text-wrap:pretty;line-height:2}
+.reading .gate-line{max-width:780px;padding:22px 0 0;line-height:1.95}
+@media(max-width:620px) and (orientation:portrait), (max-width:880px) and (max-aspect-ratio:5/6){
+  .cover{padding:2.6svh 0 4svh;gap:clamp(16px,3.6svh,36px)}
+  #echoArt{aspect-ratio:760/810;width:min(96vw,54svh)}
+  .cover h1{font-size:clamp(15px,4.6vw,22px);letter-spacing:.05em;line-height:1.85}
+  .cover h1 span{display:block}
+  .cover-link{font-size:13px;padding:10px 21px 10px 24px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .cover{padding:10px 0 22px;gap:12px}
+  .cover h1{font-size:16px}
+  #echoArt{width:min(76vw,116svh)}
+  .cover-link{padding:7px 20px;font-size:12px}
+}
+@media(max-width:620px) and (orientation:portrait) and (max-height:640px){
+  .cover{padding:10px 0 12px;gap:13px}
+  .cover h1{font-size:clamp(15px,4.5vw,17px);line-height:1.72}
+  #echoArt{width:min(95vw,calc(93svh - 229px))}
+  .cover-link{padding-block:8px}
+}
+@media(max-width:355px){
+  .cover h1{letter-spacing:.015em}
+}
 </style>
-</head>
-<body>
+<style>
 
-<nav class="top">
-  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
+</style></head>
+<body class="fern-home">
+
+<nav class="top" aria-label="网站导航">
+  <a class="logo" href="index.html"><svg viewBox="-40 -40 80 80" class="brand-flower" aria-hidden="true"><path fill="var(--petal)" d="M-8-24Q-5-37 12-34C29-36 27-22 34-16S33-3 36 6Q36 21 14 24C8 24 3 37-7 34Q-29 34-30 20C-40 15-36-1-36-8Q-33-23-20-22Q-15-27-8-24"/><g transform="rotate(0)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(24)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(48)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(72)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(96)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(120)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(144)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(168)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(192)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(216)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(240)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(264)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(288)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(312)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(336)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><ellipse rx="8.6" ry="7.6" fill="#201b17"/><circle r="3" fill="var(--stem)"/></svg><strong>走出回声</strong><small>PTSD 互动科普</small></a>
+  <a class="link homebtn active" aria-current="page" href="index.html">首页</a>
   <a class="link" href="science.html">回声图鉴</a>
   <a class="link" href="manual.html">助人自助手册</a>
   <a class="link hot" href="game.html">闯关体验</a>
 </nav>
 
-<!-- ============ 交互式 Hero：随主题变化的回声场景 ============ -->
-<header class="hero-dark" id="hero">
-  <canvas id="rippleCv" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <span class="kicker">PTSD · 创伤后应激障碍 互动科普</span>
-    <h1>创伤会留下回声，<br><span class="dim">但每一次回应，都能让它变轻一点。</span></h1>
-    <p class="sub">PTSD（创伤后应激障碍）不是"想太多"——经历、在场目睹或得知死亡威胁、严重伤害、性暴力后，侵入、回避、认知情绪改变与警觉增高持续超过 1 个月，并影响生活。
-     </p>
-    <div class="cta-row">
-      <a class="cta solid" id="heroCta" href="quiz.html">先测测你的了解程度 →</a>
-    </div>
-    
+<header class="cover" id="hero">
+  <div id="echoArt" role="img" aria-label="橙红色的花在 echo out 字母间盛开，一只白蝴蝶在花间停留">
+    <svg id="echoVector" aria-hidden="true" viewBox="-645 -244 1190 450" stroke-linecap="round" stroke-linejoin="round"><g><g><g transform="translate(-338 -45)" data-line="0"><g transform="translate(-296.29 -360)"><g data-v="s2"><path d="M332 452 C355 410 345 385 327 354 Q311 311 332 298" fill="none" stroke="var(--leaf)" stroke-width="2.58"></path><g transform="translate(344.3 395.03)rotate(-118)"><g data-tip="0"><g transform="scale(0.6094 0.723)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(332 298)rotate(12)"><g transform="rotate(5.07)scale(0.71 0.71)"><path d="M-1 0C-14 -9 -16 -31 0 -37C17 -33 15 -7 -1 0Z" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="1.6"></path><path d="M-3 -2 Q-13 -20 -4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M0 -2 Q0 -20 0 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M3 -2 Q13 -20 4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M-9 -36L-12 -40L-6 -39L-7 -43L-2 -40L0 -44L2 -40L8 -43L6 -39L12 -41L9 -36Q0 -34 -9 -36" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="0.85"></path></g></g></g></g></g><g transform="translate(-226 -45)" data-line="0"><g transform="translate(-409.57 -360)"><g data-v="s8"><path d="M479 389 Q477 363 475 348 Q473 325 508 310 C520 299 532 301 523 276" fill="none" stroke="var(--leaf)" stroke-width="2.6"></path></g></g></g><g transform="translate(-90 -45)" data-line="0"><g transform="translate(-881.01 -360)"><g data-v="s12"><path d="M888 392 C938 338 942 307 906 273 Q892 253 874 247" fill="none" stroke="var(--leaf)" stroke-width="2.79"></path><g transform="translate(928 305.32)rotate(-132)"><g data-tip="2"><g transform="scale(0.6875 0.758)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(874 247)rotate(-48)"><g transform="rotate(5.07)scale(0.95 0.95)"><path d="M-1 0C-14 -9 -16 -31 0 -37C17 -33 15 -7 -1 0Z" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="1.6"></path><path d="M-3 -2 Q-13 -20 -4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M0 -2 Q0 -20 0 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M3 -2 Q13 -20 4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M-9 -36L-12 -40L-6 -39L-7 -43L-2 -40L0 -44L2 -40L8 -43L6 -39L12 -41L9 -36Q0 -34 -9 -36" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="0.85"></path></g></g></g><g data-v="s15"><path d="M919 395 Q898 343 843 375" fill="none" stroke="var(--leaf)" stroke-width="2.46"></path><g transform="translate(859.81 366.88)rotate(-18)"><g data-tip="3"><g transform="scale(0.6719 -0.751)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g></g></g><g transform="translate(109 -45)" data-line="1"><g transform="translate(-751 -360)"><g data-v="s18"><path d="M756 410 Q790 357 828 384 Q850 435 818 478" fill="none" stroke="var(--leaf)" stroke-width="2.44"></path><g transform="translate(801.13 375.12)rotate(-12)"><g data-tip="4"><g transform="scale(1.0156 0.905)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="#809c52"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g></g></g><g transform="translate(236 -45)" data-line="1"><g transform="translate(-1012.43 -360)"></g></g><g transform="translate(369 -45)" data-line="1"><g transform="translate(-638.5 -360)"><g data-v="s26"><path d="M696 406 C687 343 694 309 718 285" fill="none" stroke="var(--leaf)" stroke-width="2.36"></path><g transform="translate(696.27 323.46)rotate(15)"><g data-tip="5"><g transform="scale(0.8750 -0.842)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g><g data-v="s27"><path d="M699 405 C716 458 714 473 753 490 Q740 522 740 558" fill="none" stroke="var(--leaf)" stroke-width="2.37"></path><g transform="translate(745.08 514.53)rotate(147)"><g data-tip="6"><g transform="scale(0.6562 0.744)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(740.79 540.48)rotate(64)"><g data-tip="7"><g transform="scale(0.7812 -0.8)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="#809c52"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g><g class="bloom" data-v="f27"><g><g transform="rotate(1.21)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.93 1.05)"><path d="M-9 9 Q-39 5 -15 -43 C-14 -54 -7 -62 7 -66 C16 -69 20 -65 29 -66 C40 -67 47 -64 51 -58 C58 -50 62 -42 62 -35 C63 -25 70 -15 60 -9 Q31 11 -9 9Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(1.67)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.91 1.04)"><path d="M-5 -2 C5 -17 51 -40 61 -28 C74 -21 73 -13 72 -6 C69 3 76 9 69 18 C62 29 59 25 49 34 C38 42 34 41 23 45 C14 48 4 36 -5 -2Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.16)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.95 1.06)"><path d="M3 -5 C23 -4 31 30 23 43 C16 51 8 51 -1 61 C-9 70 -23 68 -30 65 C-42 61 -45 65 -52 56 C-57 50 -57 44 -65 40 C-73 36 -69 20 -75 15 C-80 5 -59 -8 -42 -7Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.19)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.96 1.07)"><path d="M6 8 C-18 17 -58 29 -73 15 C-80 9 -74 0 -76 -6 C-78 -21 -73 -28 -62 -32 C-53 -35 -53 -43 -41 -45 C-32 -47 -20 -48 -15 -43 C-3 -35 9 -12 6 8Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g pointer-events="none"><path d="M21.57 0.69Q33.86 4.16 46.34 1.49" fill="none" stroke="var(--thread)" stroke-width="1.460670954452362"></path><path d="M19.3 8.35Q30.67 12.26 41.3 17.87" fill="none" stroke="var(--thread)" stroke-width="1.7620582401100546"></path><path d="M11.77 12.45Q21.78 22.4 31.15 32.94" fill="none" stroke="var(--thread)" stroke-width="1.7363908096705563"></path><path d="M6.48 18.39Q8.55 31.18 14.97 42.44" fill="none" stroke="var(--thread)" stroke-width="1.5985857976647093"></path><path d="M-0.22 19.69Q3.55 38.1 -0.64 56.42" fill="none" stroke="var(--thread)" stroke-width="1.926734826422762"></path><path d="M-9.4 19.86Q-17.02 29.31 -19.5 41.2" fill="none" stroke="var(--thread)" stroke-width="1.7396143421158194"></path><path d="M-12.94 11.86Q-26.91 21.18 -37.4 34.29" fill="none" stroke="var(--thread)" stroke-width="1.5141080482513642"></path><path d="M-18.91 6.32Q-31.48 12.97 -45.52 15.21" fill="none" stroke="var(--thread)" stroke-width="1.8513831133348866"></path><path d="M-17.05 -0.84Q-32.55 2.16 -47.67 -2.35" fill="none" stroke="var(--thread)" stroke-width="1.6215374931669793"></path><path d="M-14.68 -6.52Q-33.17 -12.45 -43.87 -19.48" fill="none" stroke="var(--thread)" stroke-width="1.6224818126764147"></path><path d="M-14.5 -15.37Q-27.17 -26.04 -32.94 -34.92" fill="none" stroke="var(--thread)" stroke-width="1.9097788392868824"></path><path d="M-7.55 -18.43Q-12.66 -36.23 -18.19 -44.42" fill="none" stroke="var(--thread)" stroke-width="1.5898895548516885"></path><path d="M0.93 -19.22Q6.18 -32.31 2.22 -45.85" fill="none" stroke="var(--thread)" stroke-width="1.434837386596482"></path><path d="M7.4 -16.86Q11.07 -35.57 22.35 -50.93" fill="none" stroke="var(--thread)" stroke-width="1.6569789992459119"></path><path d="M15.51 -14.54Q27.76 -22.6 36.6 -34.3" fill="none" stroke="var(--thread)" stroke-width="1.6879382069432176"></path><path d="M15.07 -5.87Q34.19 -11.39 52 -20.25" fill="none" stroke="var(--thread)" stroke-width="1.910232486850582"></path></g><g transform="rotate(23)scale(1 1)"><path d="M-16 0 C-16 -11 -9 -15 1 -15 C10 -15 17 -9 17 0 Q16 14 1 15 C-8 16 -15 9 -16 0Z" fill="var(--pollen)"></path><circle cx="21.33" cy="1.46" r="2.8" fill="var(--pollen)"></circle><circle cx="18.48" cy="12.56" r="2.63" fill="var(--pollen)"></circle><circle cx="9.85" cy="20.19" r="2.8" fill="var(--pollen)"></circle><circle cx="-1.83" cy="22.07" r="2.97" fill="var(--pollen)"></circle><circle cx="-11.18" cy="18.65" r="2.63" fill="var(--pollen)"></circle><circle cx="-18.55" cy="9.92" r="2.12" fill="var(--pollen)"></circle><circle cx="-21.32" cy="-0.71" r="2.72" fill="var(--pollen)"></circle><circle cx="-18.94" cy="-11.78" r="3.08" fill="var(--pollen)"></circle><circle cx="-10.11" cy="-19.88" r="2.1" fill="var(--pollen)"></circle><circle cx="1.67" cy="-21.56" r="2.17" fill="var(--pollen)"></circle><circle cx="10.84" cy="-18.67" r="2.77" fill="var(--pollen)"></circle><circle cx="19.45" cy="-10.32" r="2.49" fill="var(--pollen)"></circle><circle cx="0" cy="0" r="5.5" fill="var(--leaf)"></circle></g></g></g></g></g></g><g><g transform="translate(-453 -45)" data-line="0"><g class="glyph"><path d="M96 50H30C29 89 40 107 61 107Q80 109 93 88L96.5 90C88 111 74 123 51 123C17 123 0 101 0 62S20 0 53 0C82 0 96 17 96 50ZM30.5 45.5H71C71 18 66 4 53 4Q35 4 30.5 45.5Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g><g transform="translate(-338 -45)" data-line="0"><g class="glyph"><path d="M95 90Q82 123 51 123C18 123 0 101 0 63C0 22 21 0 55 0Q92 0 92 23C92 42 62 46 62 25Q62 12 76 10Q66 4 56 4C38 4 30 28 30 58C30 89 42 109 63 109Q82 109 92 88Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g><g transform="translate(-226 -45)" data-line="0"><g class="glyph"><path d="M0 -55Q25 -53 44 -57V23Q56 0 84 0Q117 0 117 38V101Q117 115 132 115V119Q107 118 76 119V115Q88 115 88 101V34Q88 10 72 10Q51 10 44 36V101Q44 115 56 115V119Q23 118 0 119V115Q15 115 15 101V-35Q15 -51 0 -51Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g><g transform="translate(-90 -45)" data-line="0"><g class="glyph"><path d="M53 0C18 0 0 21 0 61S19 123 53 123S106 103 106 61S87 0 53 0ZM53 4C71 4 76 29 76 61S71 119 53 119S30 93 30 61S35 4 53 4Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g><g transform="translate(109 -45)" data-line="1"><g class="glyph"><path d="M53 0C18 0 0 21 0 61S19 123 53 123S106 103 106 61S87 0 53 0ZM53 4C71 4 76 29 76 61S71 119 53 119S30 93 30 61S35 4 53 4Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g><g transform="translate(236 -45)" data-line="1"><g class="glyph"><path d="M0 3Q26 5 44 0V90Q44 112 60 112Q78 112 88 86V23Q88 7 72 7V3Q96 5 117 0V98Q117 114 132 114V118Q107 118 88 122V99Q76 123 49 123Q15 123 15 84V23Q15 7 0 7Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g><g transform="translate(369 -45)" data-line="1"><g class="glyph"><path d="M0 4H16V-33Q33 -34 45 -41V4H75V9H45V93Q45 113 58 113Q70 113 77 94L81 96Q72 123 48 123Q16 123 16 93V9H0Z" fill="var(--paper)" fill-rule="evenodd"></path></g></g></g><g><g transform="translate(-453 -45)" data-line="0"><g transform="translate(-184.56 -360)"><g data-v="s0"><path d="M207 433 C201 398 157 389 155 351 Q150 321 109 285" fill="none" stroke="var(--leaf)" stroke-width="2.83"></path><g transform="translate(165.51 378.24)rotate(175)"><g data-tip="8"><g transform="scale(0.5469 0.695)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(155.19 353.45)rotate(-67)"><g data-tip="9"><g transform="scale(0.8750 -0.842)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g><g data-v="s1"><path d="M206 434 C182 447 152 430 129 453 S89 483 67 474 C38 463 37 510 60 503 Q68 501 69 492" fill="none" stroke="var(--leaf)" stroke-width="2.9"></path><g transform="translate(124.09 457.75)rotate(190)"><g data-tip="10"><g transform="scale(0.7969 0.807)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="#809c52"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(130.6 451.48)rotate(86)"><g data-tip="11"><g transform="scale(0.5000 -0.674)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g></g></g><g transform="translate(-338 -45)" data-line="0"><g transform="translate(-296.29 -360)"><g data-v="s3"><path d="M338 438 C322 396 368 374 341 359 C311 318 383 298 351 254 Q318 242 311 227" fill="none" stroke="var(--leaf)" stroke-width="3.02"></path><g transform="translate(341.54 315.73)rotate(-17)"><g data-tip="12"><g transform="scale(0.7344 0.779)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(356.7 289.89)rotate(-85)"><g data-tip="14"><g transform="scale(0.7812 0.8)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(311 227)rotate(-31)"><g transform="rotate(5.07)scale(0.98 0.98)"><path d="M-1 0C-14 -9 -16 -31 0 -37C17 -33 15 -7 -1 0Z" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="1.6"></path><path d="M-3 -2 Q-13 -20 -4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M0 -2 Q0 -20 0 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M3 -2 Q13 -20 4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M-9 -36L-12 -40L-6 -39L-7 -43L-2 -40L0 -44L2 -40L8 -43L6 -39L12 -41L9 -36Q0 -34 -9 -36" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="0.85"></path></g></g></g><g data-v="s4"><path d="M369 471 Q342 462 328 399 Q324 370 364 344 C383 329 403 288 373 269" fill="none" stroke="var(--leaf)" stroke-width="2.63"></path><g transform="translate(367.87 340.6)rotate(-11)"><g data-tip="16"><g transform="scale(0.8125 0.814)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="#809c52"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(373 269)rotate(-48)"><g transform="rotate(5.07)scale(1.06 1.06)"><path d="M-1 0C-14 -9 -16 -31 0 -37C17 -33 15 -7 -1 0Z" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="1.6"></path><path d="M-3 -2 Q-13 -20 -4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M0 -2 Q0 -20 0 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M3 -2 Q13 -20 4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M-9 -36L-12 -40L-6 -39L-7 -43L-2 -40L0 -44L2 -40L8 -43L6 -39L12 -41L9 -36Q0 -34 -9 -36" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="0.85"></path></g></g></g></g></g><g transform="translate(-226 -45)" data-line="0"><g transform="translate(-409.57 -360)"></g></g><g transform="translate(-90 -45)" data-line="0"><g transform="translate(-881.01 -360)"><g data-v="s16"><path d="M944 461 C964 507 1025 576 1052 484" fill="none" stroke="var(--leaf)" stroke-width="2.7"></path><g transform="translate(946.78 467)rotate(51)"><g data-tip="18"><g transform="scale(0.9688 0.884)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(1047.12 498.06)rotate(63)"><g data-tip="19"><g transform="scale(0.5000 -0.674)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="#809c52"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g></g></g><g transform="translate(236 -45)" data-line="1"><g transform="translate(-1012.43 -360)"><g data-v="s20"><path d="M1065 441 C1064 384 1046 399 1058 363 S1049 338 1038 318" fill="none" stroke="var(--leaf)" stroke-width="2.81"></path><g transform="translate(1053.9 381.43)rotate(-133)"><g data-tip="20"><g transform="scale(0.9375 0.87)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(1038 318)rotate(-51)"><g transform="rotate(5.07)scale(0.99 0.99)"><path d="M-1 0C-14 -9 -16 -31 0 -37C17 -33 15 -7 -1 0Z" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="1.6"></path><path d="M-3 -2 Q-13 -20 -4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M0 -2 Q0 -20 0 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M3 -2 Q13 -20 4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M-9 -36L-12 -40L-6 -39L-7 -43L-2 -40L0 -44L2 -40L8 -43L6 -39L12 -41L9 -36Q0 -34 -9 -36" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="0.85"></path></g></g></g><g data-v="s22"><path d="M1160 406 C1128 387 1125 372 1113 337 L1104 315" fill="none" stroke="var(--leaf)" stroke-width="2.7"></path><g transform="translate(1115.61 344.69)rotate(-134)"><g data-tip="22"><g transform="scale(1.1094 0.947)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="#809c52"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g><g transform="translate(1104 315)rotate(-22)"><g transform="rotate(5.07)scale(0.91 0.91)"><path d="M-1 0C-14 -9 -16 -31 0 -37C17 -33 15 -7 -1 0Z" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="1.6"></path><path d="M-3 -2 Q-13 -20 -4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M0 -2 Q0 -20 0 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M3 -2 Q13 -20 4 -36" fill="none" stroke="var(--ground)" stroke-width="1.45"></path><path d="M-9 -36L-12 -40L-6 -39L-7 -43L-2 -40L0 -44L2 -40L8 -43L6 -39L12 -41L9 -36Q0 -34 -9 -36" fill="var(--leaf)" stroke="var(--leaf)" stroke-width="0.85"></path></g></g></g></g></g><g transform="translate(369 -45)" data-line="1"><g transform="translate(-638.5 -360)"><g data-v="s25"><path d="M631 435 C594 402 570 480 499 456" fill="none" stroke="var(--leaf)" stroke-width="2.89"></path><g transform="translate(535.51 460)rotate(-150)"><g data-tip="23"><g transform="scale(0.5000 -0.674)"><path d="M0 0C12-14 23-19 36-14Q51-9 65-13C52 7 27 15 0 0Z" fill="var(--leaf)"></path><path d="M0 0Q25 -5 61 -12Q25 -6 0 0Z" stroke="var(--ground)" stroke-width="1.15" fill="none" opacity=".77"></path></g></g></g></g></g></g></g><g><g transform="translate(-453 -45)" data-line="0"><g transform="translate(-184.56 -360)"><g class="bloom" data-v="f0"><g><g transform="rotate(0.22)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.96 1.05)"><path d="M-9 9 Q-39 5 -15 -43 C-14 -54 -7 -62 7 -66 C16 -69 20 -65 29 -66 C40 -67 47 -64 51 -58 C58 -50 62 -42 62 -35 C63 -25 70 -15 60 -9 Q31 11 -9 9Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(0.82)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.91 1.04)"><path d="M-5 -2 C5 -17 51 -40 61 -28 C74 -21 73 -13 72 -6 C69 3 76 9 69 18 C62 29 59 25 49 34 C38 42 34 41 23 45 C14 48 4 36 -5 -2Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(-0.25)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.95 1.1)"><path d="M3 -5 C23 -4 31 30 23 43 C16 51 8 51 -1 61 C-9 70 -23 68 -30 65 C-42 61 -45 65 -52 56 C-57 50 -57 44 -65 40 C-73 36 -69 20 -75 15 C-80 5 -59 -8 -42 -7Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(-0.34)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.91 1.06)"><path d="M6 8 C-18 17 -58 29 -73 15 C-80 9 -74 0 -76 -6 C-78 -21 -73 -28 -62 -32 C-53 -35 -53 -43 -41 -45 C-32 -47 -20 -48 -15 -43 C-3 -35 9 -12 6 8Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g pointer-events="none"><path d="M18.1 -0.62Q36.08 1.76 53.86 -1.84" fill="none" stroke="var(--thread)" stroke-width="1.6872333847824483"></path><path d="M17.65 6.56Q36.8 8.4 44.99 16.73" fill="none" stroke="var(--thread)" stroke-width="1.8556724282656796"></path><path d="M13.75 12.9Q27.75 22.55 35 32.84" fill="none" stroke="var(--thread)" stroke-width="1.8251405848236755"></path><path d="M8.23 17.99Q18.75 30.6 19.97 43.65" fill="none" stroke="var(--thread)" stroke-width="1.7992060087691062"></path><path d="M0.04 17.58Q4 31.78 0.1 46" fill="none" stroke="var(--thread)" stroke-width="1.936900120638311"></path><path d="M-8.5 18.19Q-15.12 33.57 -22.66 48.52" fill="none" stroke="var(--thread)" stroke-width="1.8660067399055698"></path><path d="M-15.8 14.48Q-24.5 25.13 -35.86 32.87" fill="none" stroke="var(--thread)" stroke-width="1.6498413199884816"></path><path d="M-20.52 7.86Q-31.34 16.62 -45.25 17.32" fill="none" stroke="var(--thread)" stroke-width="1.4729798135138117"></path><path d="M-17.97 -0.37Q-36.09 4 -54.01 -1.1" fill="none" stroke="var(--thread)" stroke-width="1.4857240502443163"></path><path d="M-18.08 -8.52Q-29.79 -13.47 -41.07 -19.36" fill="none" stroke="var(--thread)" stroke-width="1.6482063471642323"></path><path d="M-11.35 -11.6Q-24.67 -22.08 -33.56 -34.32" fill="none" stroke="var(--thread)" stroke-width="1.5152932952577247"></path><path d="M-7.22 -17.01Q-14.21 -32.33 -18.77 -44.18" fill="none" stroke="var(--thread)" stroke-width="1.8204174709203653"></path><path d="M0.71 -20.09Q-0.97 -35.73 1.81 -51.21" fill="none" stroke="var(--thread)" stroke-width="1.497923911679536"></path><path d="M8.67 -20.2Q17.96 -32.8 20.7 -48.22" fill="none" stroke="var(--thread)" stroke-width="1.6915426023327744"></path><path d="M14.24 -14.51Q23.18 -24.46 32.97 -33.59" fill="none" stroke="var(--thread)" stroke-width="1.7581023908918723"></path><path d="M17.54 -7.2Q33.22 -10.77 46.88 -19.26" fill="none" stroke="var(--thread)" stroke-width="1.462286743649747"></path></g><g transform="rotate(-27)scale(1 1)"><path d="M-16 0 C-16 -11 -9 -15 1 -15 C10 -15 17 -9 17 0 Q16 14 1 15 C-8 16 -15 9 -16 0Z" fill="var(--pollen)"></path><circle cx="21.41" cy="1.66" r="2.84" fill="var(--pollen)"></circle><circle cx="19.23" cy="11.14" r="2.43" fill="var(--pollen)"></circle><circle cx="8.89" cy="19.05" r="2.63" fill="var(--pollen)"></circle><circle cx="-1.6" cy="21.44" r="2.77" fill="var(--pollen)"></circle><circle cx="-11.67" cy="17.48" r="2.37" fill="var(--pollen)"></circle><circle cx="-19.98" cy="11" r="3.07" fill="var(--pollen)"></circle><circle cx="-22.49" cy="-1.48" r="2.2" fill="var(--pollen)"></circle><circle cx="-17.96" cy="-11.8" r="2.87" fill="var(--pollen)"></circle><circle cx="-9.83" cy="-19.04" r="2.31" fill="var(--pollen)"></circle><circle cx="1.19" cy="-21.89" r="2.43" fill="var(--pollen)"></circle><circle cx="11.85" cy="-19.36" r="3.06" fill="var(--pollen)"></circle><circle cx="20.24" cy="-10.82" r="3.03" fill="var(--pollen)"></circle><circle cx="0" cy="0" r="5.5" fill="var(--leaf)"></circle></g></g></g></g></g><g transform="translate(-226 -45)" data-line="0"><g transform="translate(-409.57 -360)"><g class="bloom" data-v="f8"><g><g transform="rotate(2.97)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.94 1.07)"><path d="M-9 9 Q-39 5 -15 -43 C-14 -54 -7 -62 7 -66 C16 -69 20 -65 29 -66 C40 -67 47 -64 51 -58 C58 -50 62 -42 62 -35 C63 -25 70 -15 60 -9 Q31 11 -9 9Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.28)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.95 1.06)"><path d="M-5 -2 C5 -17 51 -40 61 -28 C74 -21 73 -13 72 -6 C69 3 76 9 69 18 C62 29 59 25 49 34 C38 42 34 41 23 45 C14 48 4 36 -5 -2Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(3.64)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.94 1.03)"><path d="M3 -5 C23 -4 31 30 23 43 C16 51 8 51 -1 61 C-9 70 -23 68 -30 65 C-42 61 -45 65 -52 56 C-57 50 -57 44 -65 40 C-73 36 -69 20 -75 15 C-80 5 -59 -8 -42 -7Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.35)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.91 1.05)"><path d="M6 8 C-18 17 -58 29 -73 15 C-80 9 -74 0 -76 -6 C-78 -21 -73 -28 -62 -32 C-53 -35 -53 -43 -41 -45 C-32 -47 -20 -48 -15 -43 C-3 -35 9 -12 6 8Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g pointer-events="none"><path d="M19.04 1.38Q37.5 3.53 56.08 4.07" fill="none" stroke="var(--thread)" stroke-width="1.4332947881217113"></path><path d="M15.6 7.74Q29.53 14.37 43 21.33" fill="none" stroke="var(--thread)" stroke-width="1.578101958706975"></path><path d="M13.54 15.39Q23.37 25.81 31.71 36.03" fill="none" stroke="var(--thread)" stroke-width="1.4942897499934769"></path><path d="M6.76 18.97Q6.76 32.18 15.11 42.43" fill="none" stroke="var(--thread)" stroke-width="1.4550024904636665"></path><path d="M-1.35 18.75Q-0.97 36.82 -3.93 54.65" fill="none" stroke="var(--thread)" stroke-width="1.550547021587845"></path><path d="M-9.09 18.93Q-16.84 31.01 -21.41 44.61" fill="none" stroke="var(--thread)" stroke-width="1.5072300621401518"></path><path d="M-14.65 12.65Q-29.24 23.42 -42.03 36.28" fill="none" stroke="var(--thread)" stroke-width="1.825635677475948"></path><path d="M-17.64 5.61Q-29.33 14.27 -43.87 13.95" fill="none" stroke="var(--thread)" stroke-width="1.8383705961564556"></path><path d="M-17.9 -1.37Q-35.19 -4.71 -52.79 -4.03" fill="none" stroke="var(--thread)" stroke-width="1.5213613220560365"></path><path d="M-15.97 -8.46Q-30.88 -17.96 -42.41 -22.48" fill="none" stroke="var(--thread)" stroke-width="1.848373499792069"></path><path d="M-13.17 -13.4Q-21.62 -26.04 -33.66 -34.22" fill="none" stroke="var(--thread)" stroke-width="1.5153912688442506"></path><path d="M-7.96 -20.1Q-17.96 -34.6 -17.68 -44.63" fill="none" stroke="var(--thread)" stroke-width="1.4696855267276987"></path><path d="M1.68 -20.44Q3.07 -36.89 4.4 -53.34" fill="none" stroke="var(--thread)" stroke-width="1.441977101357188"></path><path d="M8.75 -17.21Q15.16 -34.23 25.13 -49.44" fill="none" stroke="var(--thread)" stroke-width="1.649878626624122"></path><path d="M13.09 -11.81Q27.08 -20.45 37.11 -33.48" fill="none" stroke="var(--thread)" stroke-width="1.4913056214456446"></path><path d="M17.77 -5.51Q29.88 -13.14 44.19 -13.69" fill="none" stroke="var(--thread)" stroke-width="1.5126553276600316"></path></g><g transform="rotate(19)scale(1 1)"><path d="M-16 0 C-16 -11 -9 -15 1 -15 C10 -15 17 -9 17 0 Q16 14 1 15 C-8 16 -15 9 -16 0Z" fill="var(--pollen)"></path><circle cx="22.87" cy="1.17" r="3.07" fill="var(--pollen)"></circle><circle cx="18.69" cy="12.15" r="2.49" fill="var(--pollen)"></circle><circle cx="10.99" cy="19.38" r="2.96" fill="var(--pollen)"></circle><circle cx="-0.32" cy="22.29" r="2.09" fill="var(--pollen)"></circle><circle cx="-12.8" cy="19.05" r="2.62" fill="var(--pollen)"></circle><circle cx="-19.85" cy="11.12" r="2.92" fill="var(--pollen)"></circle><circle cx="-21.08" cy="-0.52" r="2.83" fill="var(--pollen)"></circle><circle cx="-18.52" cy="-12.12" r="2.08" fill="var(--pollen)"></circle><circle cx="-10.1" cy="-20.14" r="2.97" fill="var(--pollen)"></circle><circle cx="0.94" cy="-22.29" r="2.22" fill="var(--pollen)"></circle><circle cx="11.06" cy="-18.12" r="2.75" fill="var(--pollen)"></circle><circle cx="18.96" cy="-10.03" r="2.95" fill="var(--pollen)"></circle><circle cx="0" cy="0" r="5.5" fill="var(--leaf)"></circle></g></g></g></g></g><g transform="translate(109 -45)" data-line="1"><g transform="translate(-751 -360)"><g class="bloom" data-v="f18"><g><g transform="rotate(3.07)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.97 1.07)"><path d="M-9 9 Q-39 5 -15 -43 C-14 -54 -7 -62 7 -66 C16 -69 20 -65 29 -66 C40 -67 47 -64 51 -58 C58 -50 62 -42 62 -35 C63 -25 70 -15 60 -9 Q31 11 -9 9Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(3.67)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.94 1.08)"><path d="M-5 -2 C5 -17 51 -40 61 -28 C74 -21 73 -13 72 -6 C69 3 76 9 69 18 C62 29 59 25 49 34 C38 42 34 41 23 45 C14 48 4 36 -5 -2Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.83)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.9 1.06)"><path d="M3 -5 C23 -4 31 30 23 43 C16 51 8 51 -1 61 C-9 70 -23 68 -30 65 C-42 61 -45 65 -52 56 C-57 50 -57 44 -65 40 C-73 36 -69 20 -75 15 C-80 5 -59 -8 -42 -7Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(3.45)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.91 1.05)"><path d="M6 8 C-18 17 -58 29 -73 15 C-80 9 -74 0 -76 -6 C-78 -21 -73 -28 -62 -32 C-53 -35 -53 -43 -41 -45 C-32 -47 -20 -48 -15 -43 C-3 -35 9 -12 6 8Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g pointer-events="none"><path d="M20.32 0.62Q38.08 -3.35 55.55 1.69" fill="none" stroke="var(--thread)" stroke-width="1.730617068768479"></path><path d="M18.21 8.78Q34.3 14.5 43.24 20.84" fill="none" stroke="var(--thread)" stroke-width="1.7341426804917863"></path><path d="M11.7 12.65Q21.31 24.1 31.97 34.58" fill="none" stroke="var(--thread)" stroke-width="1.5650270474515855"></path><path d="M7.18 18.02Q10.68 32.37 17.76 44.59" fill="none" stroke="var(--thread)" stroke-width="1.8897945227124728"></path><path d="M-1.66 19.64Q-7.09 35.6 -4.41 52.24" fill="none" stroke="var(--thread)" stroke-width="1.4637195390602573"></path><path d="M-7.44 16.73Q-12.41 32.04 -20.44 45.99" fill="none" stroke="var(--thread)" stroke-width="1.813873188958969"></path><path d="M-12.5 10.77Q-23.25 21.25 -35.2 30.33" fill="none" stroke="var(--thread)" stroke-width="1.5364407562557607"></path><path d="M-19.01 6.09Q-35.96 13.37 -53.98 17.29" fill="none" stroke="var(--thread)" stroke-width="1.9004125651274808"></path><path d="M-18.24 -1.37Q-34.69 -1.1 -50.91 -3.83" fill="none" stroke="var(--thread)" stroke-width="1.867250168439932"></path><path d="M-16.18 -7.16Q-29.92 -14.58 -43.89 -19.43" fill="none" stroke="var(--thread)" stroke-width="1.8591448436747304"></path><path d="M-12.91 -13.65Q-24.01 -24.35 -32.97 -34.88" fill="none" stroke="var(--thread)" stroke-width="1.544734716080129"></path><path d="M-7.16 -20.02Q-12.45 -31.34 -15.54 -43.45" fill="none" stroke="var(--thread)" stroke-width="1.8572583933384157"></path><path d="M0.59 -17.91Q2.86 -33.43 1.6 -49.06" fill="none" stroke="var(--thread)" stroke-width="1.636232882211916"></path><path d="M9.55 -18.56Q14.17 -33.28 23.46 -45.59" fill="none" stroke="var(--thread)" stroke-width="1.9312598463869652"></path><path d="M11.95 -11.08Q22.13 -26.53 38.3 -35.52" fill="none" stroke="var(--thread)" stroke-width="1.7001884941663592"></path><path d="M16.59 -5.81Q34.28 -12.05 52 -18.2" fill="none" stroke="var(--thread)" stroke-width="1.559588596757967"></path></g><g transform="rotate(-2)scale(1 1)"><path d="M-16 0 C-16 -11 -9 -15 1 -15 C10 -15 17 -9 17 0 Q16 14 1 15 C-8 16 -15 9 -16 0Z" fill="var(--pollen)"></path><circle cx="22.14" cy="0.38" r="2.92" fill="var(--pollen)"></circle><circle cx="18.21" cy="11.55" r="2.34" fill="var(--pollen)"></circle><circle cx="9.99" cy="20.02" r="2.94" fill="var(--pollen)"></circle><circle cx="-1.26" cy="21.16" r="2.27" fill="var(--pollen)"></circle><circle cx="-11.06" cy="18.27" r="2.28" fill="var(--pollen)"></circle><circle cx="-20.45" cy="9.85" r="2.86" fill="var(--pollen)"></circle><circle cx="-22.47" cy="-0.54" r="2.59" fill="var(--pollen)"></circle><circle cx="-18.51" cy="-12.22" r="2.62" fill="var(--pollen)"></circle><circle cx="-10.13" cy="-20.27" r="2.96" fill="var(--pollen)"></circle><circle cx="1.11" cy="-22.02" r="2.1" fill="var(--pollen)"></circle><circle cx="12.1" cy="-17.86" r="2.18" fill="var(--pollen)"></circle><circle cx="19.73" cy="-10.29" r="2.09" fill="var(--pollen)"></circle><circle cx="0" cy="0" r="5.5" fill="var(--leaf)"></circle></g></g></g><g class="bloom" data-v="f19"><g><g transform="rotate(3.07)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.94 1.09)"><path d="M-9 9 Q-39 5 -15 -43 C-14 -54 -7 -62 7 -66 C16 -69 20 -65 29 -66 C40 -67 47 -64 51 -58 C58 -50 62 -42 62 -35 C63 -25 70 -15 60 -9 Q31 11 -9 9Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(3.76)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.92 1.06)"><path d="M-5 -2 C5 -17 51 -40 61 -28 C74 -21 73 -13 72 -6 C69 3 76 9 69 18 C62 29 59 25 49 34 C38 42 34 41 23 45 C14 48 4 36 -5 -2Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(3.37)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.97 1.07)"><path d="M3 -5 C23 -4 31 30 23 43 C16 51 8 51 -1 61 C-9 70 -23 68 -30 65 C-42 61 -45 65 -52 56 C-57 50 -57 44 -65 40 C-73 36 -69 20 -75 15 C-80 5 -59 -8 -42 -7Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(3.36)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.92 1.03)"><path d="M6 8 C-18 17 -58 29 -73 15 C-80 9 -74 0 -76 -6 C-78 -21 -73 -28 -62 -32 C-53 -35 -53 -43 -41 -45 C-32 -47 -20 -48 -15 -43 C-3 -35 9 -12 6 8Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g pointer-events="none"><path d="M18.89 1.12Q33.22 1.34 47.49 2.82" fill="none" stroke="var(--thread)" stroke-width="1.7646884736977517"></path><path d="M15.25 8.07Q33.25 15.98 42.43 22.44" fill="none" stroke="var(--thread)" stroke-width="1.6537069438793697"></path><path d="M14 14.98Q22.87 24.51 31.78 34" fill="none" stroke="var(--thread)" stroke-width="1.7185042730113491"></path><path d="M7.76 19.99Q15.62 31.85 17.37 44.75" fill="none" stroke="var(--thread)" stroke-width="1.7190530313714407"></path><path d="M-0.52 21.16Q-1.39 33.68 -1.14 46.23" fill="none" stroke="var(--thread)" stroke-width="1.635477501982823"></path><path d="M-8.41 17.64Q-18.06 28.1 -20.12 42.18" fill="none" stroke="var(--thread)" stroke-width="1.5345402448927052"></path><path d="M-14.84 14.45Q-23.06 25.53 -34.36 33.45" fill="none" stroke="var(--thread)" stroke-width="1.684934811410494"></path><path d="M-15.67 4.78Q-33.85 8.23 -50.86 15.52" fill="none" stroke="var(--thread)" stroke-width="1.5519361467729322"></path><path d="M-21.92 -0.87Q-36.72 -1.67 -51.53 -2.04" fill="none" stroke="var(--thread)" stroke-width="1.7681900399550794"></path><path d="M-19.86 -9.05Q-34.17 -19.25 -43.68 -19.9" fill="none" stroke="var(--thread)" stroke-width="1.6117181377322412"></path><path d="M-11.14 -11.93Q-24.98 -24.28 -32.76 -35.08" fill="none" stroke="var(--thread)" stroke-width="1.909399145017378"></path><path d="M-5.66 -18.36Q-13.12 -35.14 -14.13 -45.87" fill="none" stroke="var(--thread)" stroke-width="1.841605466005858"></path><path d="M1.35 -19.43Q7.13 -33.95 3.41 -49.13" fill="none" stroke="var(--thread)" stroke-width="1.878216738840565"></path><path d="M9.27 -18.88Q19.68 -30.76 22.73 -46.26" fill="none" stroke="var(--thread)" stroke-width="1.807328022357542"></path><path d="M14.07 -11.91Q30.41 -22.27 43.32 -36.69" fill="none" stroke="var(--thread)" stroke-width="1.486411212258972"></path><path d="M20.8 -6.87Q33.46 -7.24 43.86 -14.49" fill="none" stroke="var(--thread)" stroke-width="1.6037312862160615"></path></g><g transform="rotate(5)scale(1 1)"><path d="M-16 0 C-16 -11 -9 -15 1 -15 C10 -15 17 -9 17 0 Q16 14 1 15 C-8 16 -15 9 -16 0Z" fill="var(--pollen)"></path><circle cx="22.89" cy="1.96" r="2.5" fill="var(--pollen)"></circle><circle cx="18.05" cy="10.88" r="2.59" fill="var(--pollen)"></circle><circle cx="11.05" cy="19.78" r="2.08" fill="var(--pollen)"></circle><circle cx="-0.21" cy="22.98" r="2.52" fill="var(--pollen)"></circle><circle cx="-12.65" cy="18.25" r="2.29" fill="var(--pollen)"></circle><circle cx="-18.64" cy="10.55" r="2.08" fill="var(--pollen)"></circle><circle cx="-22.64" cy="-1.6" r="2.77" fill="var(--pollen)"></circle><circle cx="-18.24" cy="-11.26" r="2.81" fill="var(--pollen)"></circle><circle cx="-10.4" cy="-18.26" r="2.75" fill="var(--pollen)"></circle><circle cx="1.4" cy="-21.54" r="2.73" fill="var(--pollen)"></circle><circle cx="12.01" cy="-19.18" r="3.05" fill="var(--pollen)"></circle><circle cx="19.36" cy="-9.24" r="2.62" fill="var(--pollen)"></circle><circle cx="0" cy="0" r="5.5" fill="var(--leaf)"></circle></g></g></g></g></g><g transform="translate(369 -45)" data-line="1"><g transform="translate(-638.5 -360)"><g class="bloom" data-v="f26"><g><g transform="rotate(0.84)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.97 1.03)"><path d="M-9 9 Q-39 5 -15 -43 C-14 -54 -7 -62 7 -66 C16 -69 20 -65 29 -66 C40 -67 47 -64 51 -58 C58 -50 62 -42 62 -35 C63 -25 70 -15 60 -9 Q31 11 -9 9Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.21)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.95 1.06)"><path d="M-5 -2 C5 -17 51 -40 61 -28 C74 -21 73 -13 72 -6 C69 3 76 9 69 18 C62 29 59 25 49 34 C38 42 34 41 23 45 C14 48 4 36 -5 -2Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.17)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.93 1.03)"><path d="M3 -5 C23 -4 31 30 23 43 C16 51 8 51 -1 61 C-9 70 -23 68 -30 65 C-42 61 -45 65 -52 56 C-57 50 -57 44 -65 40 C-73 36 -69 20 -75 15 C-80 5 -59 -8 -42 -7Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g transform="rotate(2.02)"><g transform="rotate(0) scale(1 1)"><g transform="scale(0.94 1.09)"><path d="M6 8 C-18 17 -58 29 -73 15 C-80 9 -74 0 -76 -6 C-78 -21 -73 -28 -62 -32 C-53 -35 -53 -43 -41 -45 C-32 -47 -20 -48 -15 -43 C-3 -35 9 -12 6 8Z" fill="var(--petal)" stroke="var(--petal)" stroke-width="0.65"></path></g></g></g><g pointer-events="none"><path d="M21.71 1.11Q35.39 -0.56 48.83 2.51" fill="none" stroke="var(--thread)" stroke-width="1.8997955881967208"></path><path d="M17.46 7.06Q28.75 16.76 43.6 17.62" fill="none" stroke="var(--thread)" stroke-width="1.5099376610014588"></path><path d="M14.52 15.95Q20.4 28.14 31.99 35.13" fill="none" stroke="var(--thread)" stroke-width="1.7908183405105955"></path><path d="M6.24 18.31Q6.97 35.63 15.48 45.44" fill="none" stroke="var(--thread)" stroke-width="1.7195577441575005"></path><path d="M-0.42 21.84Q-0.01 34.06 -0.89 46.26" fill="none" stroke="var(--thread)" stroke-width="1.8941151385824195"></path><path d="M-8.05 18.53Q-15.21 32.99 -20.88 48.09" fill="none" stroke="var(--thread)" stroke-width="1.7550496876612305"></path><path d="M-14.78 14.99Q-30.32 24.66 -39.77 40.32" fill="none" stroke="var(--thread)" stroke-width="1.7255749508203007"></path><path d="M-15.3 6.3Q-31.09 15.16 -48.54 19.98" fill="none" stroke="var(--thread)" stroke-width="1.6354858688963576"></path><path d="M-19 -0.96Q-34.01 1.61 -48.7 -2.45" fill="none" stroke="var(--thread)" stroke-width="1.8127222088701092"></path><path d="M-18.95 -7.9Q-36.18 -13.62 -44.31 -18.47" fill="none" stroke="var(--thread)" stroke-width="1.6521685822959988"></path><path d="M-13.88 -14.35Q-25.15 -28.51 -33.37 -34.5" fill="none" stroke="var(--thread)" stroke-width="1.7327243721601553"></path><path d="M-6.04 -15.04Q-12.9 -28.44 -17.21 -42.87" fill="none" stroke="var(--thread)" stroke-width="1.4334507294977084"></path><path d="M0.82 -21.42Q2.74 -39.08 2.18 -56.83" fill="none" stroke="var(--thread)" stroke-width="1.6516145498189143"></path><path d="M7.67 -18.72Q10.61 -33.93 19.18 -46.84" fill="none" stroke="var(--thread)" stroke-width="1.9359943451918662"></path><path d="M13.79 -12.68Q26.73 -19.05 34.17 -31.41" fill="none" stroke="var(--thread)" stroke-width="1.7219203420751727"></path><path d="M17.36 -6.83Q30.52 -13.78 44.9 -17.65" fill="none" stroke="var(--thread)" stroke-width="1.8287450348353014"></path></g><g transform="rotate(-18)scale(1 1)"><path d="M-16 0 C-16 -11 -9 -15 1 -15 C10 -15 17 -9 17 0 Q16 14 1 15 C-8 16 -15 9 -16 0Z" fill="var(--pollen)"></path><circle cx="22.07" cy="0.22" r="2.35" fill="var(--pollen)"></circle><circle cx="17.35" cy="11.83" r="2.06" fill="var(--pollen)"></circle><circle cx="9.89" cy="19.6" r="2.09" fill="var(--pollen)"></circle><circle cx="-1.62" cy="22.91" r="2.22" fill="var(--pollen)"></circle><circle cx="-11.17" cy="19.16" r="2.63" fill="var(--pollen)"></circle><circle cx="-19.82" cy="11.18" r="2.81" fill="var(--pollen)"></circle><circle cx="-22.25" cy="-1.62" r="2.58" fill="var(--pollen)"></circle><circle cx="-18.97" cy="-12.93" r="2.76" fill="var(--pollen)"></circle><circle cx="-10.6" cy="-19.24" r="3.07" fill="var(--pollen)"></circle><circle cx="0.94" cy="-21.65" r="2.29" fill="var(--pollen)"></circle><circle cx="11.69" cy="-17.46" r="2.2" fill="var(--pollen)"></circle><circle cx="20.09" cy="-9.67" r="2.26" fill="var(--pollen)"></circle><circle cx="0" cy="0" r="5.5" fill="var(--leaf)"></circle></g></g></g></g></g></g><g><g transform="translate(-226 -45)" data-line="0"><g transform="translate(-409.57 -360)"></g></g><g transform="translate(109 -45)" data-line="1"><g transform="translate(-751 -360)"><g data-v="s19"><path d="M817 371 Q824 345 837 326 Q840 305 808 288" fill="none" stroke="var(--leaf)" stroke-width="2.69"></path></g></g></g></g></g><g data-v="b"><g pointer-events="none"><g data-v="w0"><path d="M0 2 C7 -6 25 -6 25 9 C25 21 9 19 0 6Z" fill="#f6efe3" stroke="#4b423a" stroke-width="1"></path><path d="M0 2 C3 -9 18 -28 27 -21 C34 -16 29 -3 24 0 C17 4 8 3 0 2Z" fill="#faf5eb" stroke="#483f31" stroke-width="1"></path><path d="M19 -21Q31 -26 30 -14Q21 -14 19 -21Z" fill="var(--petal)"></path><path d="M1 2Q12 -7 27 -16M0 3Q15 4 23 13M0 2L15 1" fill="none" stroke="#8e8476" stroke-width="1.05"></path><circle cx="17" cy="-11" r="1.35" fill="#5b5042"></circle></g><g data-v="w1"><path d="M0 2 C7 -6 25 -6 25 9 C25 21 9 19 0 6Z" fill="#f6efe3" stroke="#4b423a" stroke-width="1"></path><path d="M0 2 C3 -9 18 -28 27 -21 C34 -16 29 -3 24 0 C17 4 8 3 0 2Z" fill="#faf5eb" stroke="#483f31" stroke-width="1"></path><path d="M19 -21Q31 -26 30 -14Q21 -14 19 -21Z" fill="var(--petal)"></path><path d="M1 2Q12 -7 27 -16M0 3Q15 4 23 13M0 2L15 1" fill="none" stroke="#8e8476" stroke-width="1.05"></path><circle cx="17" cy="-11" r="1.35" fill="#5b5042"></circle></g><path d="M0 0 C-5 -7 -4 -17 -10 -21 M0 0 Q2 -14 7 -20" fill="none" stroke="#938572" stroke-width="1.25"></path><path d="M0 -5 C5 -4 3 14 0 19 C-4 16 -5 -5 0 -5Z" fill="#a9a08e" stroke="#413b32" stroke-width="1.1"></path><circle cx="0" cy="-5" r="2.8" fill="#514c3d"></circle></g></g></svg>
   </div>
-  <div class="hero-ctrl" role="group" aria-label="交互按钮">
-    <button class="hc-btn hc-wind" type="button" data-wind="-1" aria-label="向左吹风">←</button>
-    <button class="hc-btn hc-wind" type="button" data-wind="1" aria-label="向右吹风">→</button>
-    <button class="hc-btn hc-ripple" type="button" data-ripple="1" aria-label="泛起涟漪">涟漪</button>
-    <button class="hc-btn hc-plant" type="button" data-plant="1" aria-label="种花">种花</button>
-  </div>
-  <p class="hero-tip" id="heroTip">按 ← → 或点下方按钮，让风把乌云推远一点</p>
-
-  <div class="cloud-why" id="cloudWhy" hidden>
-    <svg class="cw-arrow" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M36 36C26 35 15 29 10 13"/>
-      <path d="M17.5 15L10 12l2 8.5"/>
-    </svg>
-    <button class="cw-text" id="cloudWhyBtn" type="button">为什么我还在？点我试试</button>
-  </div>
+  <h1><span>创伤会留下回声，</span><span>但每一次回应，都能让它变轻一点。</span></h1>
+  <a class="cover-link" id="heroCta" href="quiz.html"><svg class="sprig" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 21C6 16 10 12 16 8M9 15C7 6 15 5 21 3C20 12 16 16 9 15ZM6 18C2 16 2 12 3 9C6 11 8 14 6 18Z"/></svg><span>先测测你的了解程度</span>
+  </a>
 </header>
 
-
-<!-- ============ 小测门槛（未完成小测时可见） ============ -->
-<p id="gate" class="gate-line">想直接了解或需要帮助？右上角「回声图鉴」「助人自助手册」随时可进；想先测一测，再做 4 道题。<br>危机时请直接拨打 12356、120 或 110。</p>
+<section class="reading" tabindex="-1" id="reading">
+  <h2>认识创伤后应激障碍</h2>
+  <p class="sub">经历严重威胁或伤害后，有些人会反复想起当时的情景、避开相关事物，或感到疏离、难以放松。如果这些反应持续超过一个月，带来明显痛苦或影响生活，可以请专业人员评估是否与 PTSD 有关。感到难以应对时，随时可以求助。</p>
+  <p id="gate" class="gate-line">想直接了解或需要帮助？顶部「回声图鉴」「助人自助手册」随时可进；想先测一测，可以做 4 道题。<br>如有紧急危险，请优先联系 120 或 110。</p>
+</section>
 
 <div class="gated" id="routeWrap">
-<section class="sm-sec">
-  <div class="sm-head">
-    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
-    <span class="sm-hint">点击站点进入</span>
-  </div>
+<section class="sm-sec" aria-label="站点地图">
+  <div class="sm-head"><h2>站点地图<span class="map-tagline"> · 从看懂，到陪伴，再到复原</span></h2></div>
   <div class="map">
-    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <span class="map-stamp" aria-hidden="true">ECHO / 00—03</span>
     <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
-      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
-      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
-      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
-      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
-      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+      <path class="contour" d="M-20 60C80 30 108 87 200 54S248 24 308 26"/>
+      <path class="contour" d="M-20 96C90 68 126 115 219 81S266 57 314 63"/>
+      <path class="contour" d="M905 383C1010 343 1090 394 1220 330"/>
+      <path class="contour" d="M887 418C1034 365 1120 425 1220 365"/>
+      <path class="route" d="M25 201Q80 214 150 214C275 214 321 177 450 177S614 223 750 223S926 186 1050 186Q1125 186 1175 201"/>
+      <path class="route-end" d="M1168 192l12 10-15 5z"/>
     </svg>
-    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+    <div class="spot" style="--x:12.5%;--y:53.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">01</span>
+      <div class="spot-card">
+        <span class="no">PART 00</span>
+        <span class="name">出发 · 互动小测</span>
+        <ul class="items"><li>把自己放进四个情境</li><li>试试会怎样回应朋友</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:37.5%;--y:44.25%">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="spot-card">
+        <span class="no">PART 01</span>
         <span class="name">看懂 · 回声图鉴</span>
-        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
-      </span>
-    </a>
-    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+        <ul class="items"><li>诊断标准与时间轴</li><li>常见误解与真实影响</li></ul>
+      </div>
+    </div>
+    <div class="spot" style="--x:62.5%;--y:55.75%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">02</span>
+      <div class="spot-card">
+        <span class="no">PART 02</span>
         <span class="name">陪伴 · 助人自助手册</span>
-        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
-      </span>
-    </a>
-    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+        <ul class="items"><li>如何陪伴身边的人</li><li>安抚自己的小技巧</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:87.5%;--y:46.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">03</span>
-        <span class="name">复原 · 像素闯关</span>
-        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
-      </span>
-    </a>
+      <div class="spot-card">
+        <span class="no">PART 03</span>
+        <span class="name">复原 · 闯关体验</span>
+        <ul class="items"><li>选择故事，走过五关</li><li>练习不同的应对方法</li></ul>
+      </div>
+    </div>
     <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
       <circle cx="20" cy="19" r="14"/>
       <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
@@ -105,521 +142,230 @@
 
 <a class="float-home" href="index.html" title="返回主页" style="display:none"></a>
 
-<footer>
-  <div class="inner">
-    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
-    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
-    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
-  
-    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
+<footer class="canopy-end">
+ <div class="canopy-wrap">
+  <div class="canopy-title">
+    <small>走出回声　/　ECHO OUT</small>
+    <h2>PTSD 互动科普站</h2>
+    <p>本课程作品用于心理健康科普，不能替代专业诊断与治疗。</p>
   </div>
+  <div class="canopy-contact">
+   <small>需要帮助时 · 中国大陆</small>
+   <p>心理援助　<a href="tel:12356">12356</a>（接听时间以当地为准）</p>
+   <p>遇到紧急危险，请联系急救 <a href="tel:120">120</a> 或报警 <a href="tel:110">110</a>，也可前往就近医院急诊。</p>
+  </div>
+  <p class="privacy">本站不上传答题内容或聊天输入。主题、动效与音乐偏好保存在本机浏览器中，可随时清除。</p>
+ </div>
 </footer>
 
 <script>
-/* ============ 滚动浮现 ============ */
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* ============ 主题叙事文案 ============ */
-const THEME_COPY = {
-  light: { tip: "按 ← → 或点下方按钮，让风把乌云推远一点" },
-  soft:  { tip: "按空格键或点下方按钮，在花海里再种几朵" },
-  dark:  { tip: "按空格键或点下方按钮，让水面泛起涟漪" }
-};
-function curTheme(){ return document.documentElement.getAttribute('data-theme') || 'light'; }
-function applyCopy(){
-  const th = curTheme();
-  const still = document.documentElement.classList.contains('no-motion');
-  let txt = (THEME_COPY[th] || THEME_COPY.light).tip;
-  if(th === 'light' && still) txt = '按一下空格键或手机按钮，把乌云吹散';
-  const tip = document.getElementById('heroTip'); if(tip) tip.textContent = txt;
-}
-applyCopy();
-new MutationObserver(applyCopy).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class']});
-
-/* ============ Hero 场景：雨天 / 花海 / 水面 ============ */
-(function(){
-  const cv = document.getElementById('rippleCv');
-  if(!cv) return;
-  const ctx = cv.getContext('2d');
-  let W = 0, H = 0, t = 0, wind = 0;
-  let clouds = [], whites = [], drops = [], flowers = [], stars = [], ripples = [];
-  let rainbow = 0, whyShown = false, nextWhite = 0;
-  const calm = ()=> document.documentElement.classList.contains('no-motion');
-
-  const heroEl = document.getElementById('hero');
-  const whyEl = document.getElementById('cloudWhy');
-  const whyBtn = document.getElementById('cloudWhyBtn');
-
-  function hideWhy(){
-    if(whyEl){ whyEl.hidden = true; whyEl.classList.remove('on', 'open'); }
-    if(whyBtn) whyBtn.textContent = '为什么我还在？点我试试';
+// Live Letterbloom paths. All coordinates, including the pointer, use the printed artwork's viewBox.
+(()=>{
+  const root=document.documentElement, art=document.getElementById('echoArt'),svg=document.getElementById('echoVector');
+  const stems=[[433, 5.453157104384155, -637.56, -405, 109, 282, 0.9983823529411765, 0.8616176470588236, -3], [434, 0.29015053246170286, -637.56, -405], [452, 4.713382885567844, -634.29, -405], [438, 2.0757448255829516, -634.29, -405], [471, 4.244105494935066, -634.29, -405], [436, 1.5421539141237737, -634.29, -405], [447, 5.252339389463887, -635.5699999999999, -405], [364, 5.960384089974687, -635.5699999999999, -405], [389, 3.7458509649988265, -635.5699999999999, -405, 522, 276, 0.6958823529411764, 0.6289705882352942, 31], [414, 3.2016436699870976, -635.5699999999999, -405], [458, 5.93573744208552, -635.5699999999999, -405, 565, 345, 0.8676470588235294, 0.6911764705882353, 30], [392, 4.490528998998926, -971.01, -405], [392, 0.7584748019184917, -971.01, -405], [436, 1.2768362391833217, -971.01, -405], [452, 4.868260692330077, -971.01, -405], [395, 1.8154413221310826, -971.01, -405], [461, 4.704862603591756, -971.01, -405], [404, 5.156917645186186, -642, -405, 750, 290, 0.6764705882352942, 0.7205882352941176, 34], [410, 3.9816614777594808, -642, -405, 818, 478, 0.7685294117647059, 0.6601470588235295, 10], [371, 3.7279413842596116, -642, -405, 808, 288, 0.7147058823529412, 0.6075, 17], [441, 4.450759007530287, -776.43, -405], [394, 4.167944249371067, -776.43, -405], [406, 3.765894000073895, -776.43, -405], [438, 1.4314221443515271, -269.5, -405], [427, 5.417357873832807, -269.5, -405], [435, 3.046710076807067, -269.5, -405], [406, 1.9188670158665628, -269.5, -405, 718, 285, 0.8252941176470588, 0.6629411764705883, -6], [405, 0.08330119642429054, -269.5, -405, 740, 558, 0.5031764705882353, 0.3961176470588236, 35], [385, 0.32047447663731876, -269.5, -405, 695, 458, 0.5176470588235295, 0.4235294117647059, 0]],extents=[[[207.0, 433.0], [201.0, 398.0], [157.0, 389.0], [155.0, 351.0], [150.0, 321.0], [109.0, 285.0], [165.51, 378.24], [155.19, 353.45], [109, 282]], [[206.0, 434.0], [182.0, 447.0], [152.0, 430.0], [129.0, 453.0], [89.0, 483.0], [67.0, 474.0], [38.0, 463.0], [37.0, 510.0], [60.0, 503.0], [68.0, 501.0], [69.0, 492.0], [124.09, 457.75], [130.6, 451.48]], [[332.0, 452.0], [355.0, 410.0], [345.0, 385.0], [327.0, 354.0], [311.0, 311.0], [332.0, 298.0], [344.3, 395.03]], [[338.0, 438.0], [322.0, 396.0], [368.0, 374.0], [341.0, 359.0], [311.0, 318.0], [383.0, 298.0], [351.0, 254.0], [318.0, 242.0], [311.0, 227.0], [341.54, 315.73], [356.7, 289.89]], [[369.0, 471.0], [342.0, 462.0], [328.0, 399.0], [324.0, 370.0], [364.0, 344.0], [383.0, 329.0], [403.0, 288.0], [373.0, 269.0], [367.87, 340.6]], [], [], [], [[479.0, 389.0], [477.0, 363.0], [475.0, 348.0], [473.0, 325.0], [508.0, 310.0], [520.0, 299.0], [532.0, 301.0], [523.0, 276.0], [522, 276]], [], [], [], [[888.0, 392.0], [938.0, 338.0], [942.0, 307.0], [906.0, 273.0], [892.0, 253.0], [874.0, 247.0], [928.0, 305.32]], [], [], [[919.0, 395.0], [898.0, 343.0], [843.0, 375.0], [859.81, 366.88]], [[944.0, 461.0], [964.0, 507.0], [1025.0, 576.0], [1052.0, 484.0], [946.78, 467.0], [1047.12, 498.06]], [], [[756.0, 410.0], [790.0, 357.0], [828.0, 384.0], [850.0, 435.0], [818.0, 478.0], [801.13, 375.12], [818, 478]], [[808, 288], [817.0, 371.0], [824.0, 345.0], [837.0, 326.0], [840.0, 305.0], [808.0, 288.0]], [[1065.0, 441.0], [1064.0, 384.0], [1046.0, 399.0], [1058.0, 363.0], [1049.0, 338.0], [1038.0, 318.0], [1053.9, 381.43]], [], [[1160.0, 406.0], [1128.0, 387.0], [1125.0, 372.0], [1113.0, 337.0], [1104.0, 315.0], [1115.61, 344.69]], [], [], [[631.0, 435.0], [594.0, 402.0], [570.0, 480.0], [499.0, 456.0], [535.51, 460.0]], [[696.0, 406.0], [687.0, 343.0], [694.0, 309.0], [718.0, 285.0], [696.27, 323.46], [718, 285]], [[699.0, 405.0], [716.0, 458.0], [714.0, 473.0], [753.0, 490.0], [740.0, 522.0], [740.0, 558.0], [745.08, 514.53], [740.79, 540.48], [740, 558]], []];
+  const sections=[...svg.querySelectorAll('[data-line]')].map(g=>[g,g.getAttribute('transform')]);
+  const parts=[...svg.querySelectorAll('[data-v]')].map(g=>[g,g.dataset.v]);
+  const tips=[...svg.querySelectorAll('[data-tip]')].map(g=>[g,+g.closest('[data-v]').dataset.v.slice(1),+g.dataset.tip]);
+  const portrait=matchMedia('(max-width:620px) and (orientation:portrait), (max-width:880px) and (max-aspect-ratio:5/6)');
+  const state=stems.map(()=>({lean:0,v:0,near:0}));
+  let stacked,raf=0,prev=0,age=0,inView=true,first=true;
+  const cursor={x:0,y:0,time:-10000,dx:0};
+  const quiet=()=>root.classList.contains('no-motion');
+  function pointer(e){
+    if(quiet()||!e.isPrimary)return;
+    const pos=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    const t=performance.now(),delta=t-cursor.time;
+    cursor.dx=delta<150?Math.min(1,Math.max(-1,(pos.x-cursor.x)/Math.max(10,delta))):0;
+    cursor.x=pos.x;cursor.y=pos.y;cursor.time=t;
   }
-  function showWhy(){
-    if(!whyEl) return;
-    whyEl.hidden = false;
-    requestAnimationFrame(function(){ whyEl.classList.add('on'); });
-  }
-  // 点云、点那行字：直接把这行字换成解释，不另开弹窗
-  function explainWhy(){
-    if(!whyEl) return;
-    whyEl.classList.add('open');
-    if(whyBtn) whyBtn.innerHTML = '被吹散的，是那场大雨，<br>留在天空的，是关于它的记忆。<br>但是它不会再把你淋湿了。';
-  }
-  if(whyBtn) whyBtn.addEventListener('click', explainWhy);
-
-  // 花只长在草地上（base 是根部位置），避免悬空
-  function flowerSeed(y0, y1, growing){
-    // 一部分花直接长在草地靠上的位置：花茎长度不变，但花头会探出草地线
-    const high = Math.random() < 0.10;
-    const base = high
-      ? y0 + Math.random()*H*0.035
-      : H*0.65 + Math.random()*(y1 - H*0.65);
-    const h = high ? 40 + Math.random()*10 : 16 + Math.random()*30;
-    const head = base - h;
-    // 花头以天空为背景时不用浅米色和白色（看不见），落在绿地里则可以
-    const ABOVE = [0, 2, 3, 4];
-    const ci = head < H*0.60
-      ? ABOVE[Math.floor(Math.random()*ABOVE.length)]
-      : Math.floor(Math.random()*6);
-    return {
-      x: Math.random()*W, y: head, h: h,
-      ph: Math.random()*Math.PI*2, c: ci,
-      sc: .9 + Math.random(), g: growing ? 0 : 1,
-      t0: growing ? performance.now() : 0
-    };
-  }
-
-  // 四种手搓好的云形，每朵云随机抽一种，只随机大小/深浅/速度/位置
-  const CLOUD_SHAPES = [
-    // 宽扁云
-    [[-0.34,0.03,0.15,0.09],[-0.14,0.0,0.18,0.12],[0.08,-0.02,0.19,0.13],[0.28,0.03,0.14,0.09],[0.0,0.02,0.22,0.08]],
-    // 高耸积云
-    [[-0.2,0.02,0.14,0.1],[-0.02,-0.1,0.17,0.15],[0.16,-0.02,0.14,0.11],[0.0,0.03,0.18,0.08],[-0.1,-0.02,0.1,0.08]],
-    // 小圆云
-    [[0.0,0.0,0.2,0.14],[-0.16,0.02,0.12,0.09],[0.16,0.02,0.12,0.09],[0.0,0.05,0.22,0.08]],
-    // 长条云
-    [[-0.4,0.02,0.13,0.08],[-0.22,0.0,0.15,0.1],[0.0,-0.01,0.16,0.11],[0.2,0.0,0.15,0.1],[0.38,0.02,0.12,0.08],[0.0,0.03,0.3,0.07]]
-  ];
-
-  function makeCloud(){
-    const w = 120 + Math.random()*120;
-    const shape = CLOUD_SHAPES[Math.floor(Math.random()*CLOUD_SHAPES.length)];
-    const parts = shape.map(function(p){
-      return { x: p[0]*w, y: p[1]*w, rx: p[2]*w, ry: p[3]*w };
+  art.addEventListener('pointermove',pointer,{passive:true});
+  art.addEventListener('pointerdown',pointer,{passive:true});
+  art.addEventListener('pointerleave',()=>cursor.time=-10000);
+  function draw(now){
+    raf=0;
+    const stop=quiet(),dt=prev?Math.min(.045,(now-prev)/1000):0;
+    prev=now;
+    if(stop&&first)age=3.54;
+    first=false;
+    if(!stop)age+=dt;
+    const amp=stop?0:Math.max(0,Math.min(1,2-(now-cursor.time)/1100));
+    const close=stems.map(([base,phi,x,y,fx,fy],i)=>{
+      const b=state[i],line=i<17;
+      if(!extents[i])return 0;
+      const dx=stacked?(line?290:-246):0,dy=stacked?(line?-141:196):0;
+      const mx=cursor.x-x-dx,my=cursor.y-y-dy;
+      let dist=Infinity,sweep=0;
+      for(const [px,py] of extents[i]){
+        const d=Math.hypot(px-mx,py-my);
+        if(d<dist){dist=d;sweep=px-mx}
+      }
+      const q=amp*Math.max(0,1-dist/(fx?154:111));
+      const target=q*(.24*Math.tanh(sweep/33)+.15*cursor.dx+.05*Math.sin(4*age+phi));
+      b.v+=((target-b.lean)*118-13*b.v)*dt;
+      b.lean+=b.v*dt;b.near+=(q-b.near)*Math.min(1,dt*8);
+      return b.lean;
     });
-    let l = 1e9, rr = -1e9, tp = 1e9, bt = -1e9;
-    for(const p of parts){
-      l = Math.min(l, p.x - p.rx); rr = Math.max(rr, p.x + p.rx);
-      tp = Math.min(tp, p.y - p.ry); bt = Math.max(bt, p.y + p.ry);
+    cursor.dx*=.82;
+    const m=echoPose(stems,age,stacked,close);
+    for(const [el,k] of parts)el.setAttribute('transform','matrix('+m[k].join(' ')+')');
+    for(const [el,i,n] of tips){
+      const b=state[i];
+      el.setAttribute('transform','rotate('+(b.lean*69+Math.sin(2.1*age+n)*2.5+b.near*5)+')');
     }
-    const sc = 0.82 + Math.random()*0.36;
-    let y = 74 + Math.random()*H*0.24;
-    if(y + tp*sc < 64) y = 64 - tp*sc;   // 别顶到页眉上去
-    return {
-      w: w, h: bt - tp, top: tp, bottom: bt, parts: parts, base: { l: l, w: rr - l },
-      x: Math.random()*W, y: y,
-      s: 0.05 + Math.random()*0.12, o: 0.32 + Math.random()*0.26,
-      sc: sc, tone: 'rain', keep: false
-    };
+    if(!stop&&inView&&!document.hidden)raf=requestAnimationFrame(draw);
   }
-
-  function makeWhite(){
-    const c = makeCloud();
-    c.tone = 'white';
-    c.o = 0.45 + Math.random()*0.32;
-    c.s = 0.08 + Math.random()*0.16;
-    c.sc = 0.7 + Math.random()*0.55;
-    c.y = 78 + Math.random()*H*0.2;
-    if(c.y + c.top*c.sc < 64) c.y = 64 - c.top*c.sc;
-    c.x = -c.base.w*c.sc/2 - Math.random()*W*0.5;
-    return c;
+  function update(){
+    if(raf)cancelAnimationFrame(raf);
+    prev=0;
+    if(stacked!==portrait.matches){
+      stacked=portrait.matches;
+      svg.setAttribute('viewBox',stacked?'-370 -398 760 810':'-645 -244 1190 450');
+      for(const [el,tr] of sections)el.setAttribute('transform',(stacked?(el.dataset.line==='0'?'translate(290 -141) ':'translate(-246 196) '):'')+tr);
+    }
+    draw(performance.now());
   }
-
-  function build(){
-    clouds = Array.from({length:12}, makeCloud);
-    const kc = clouds[Math.floor(Math.random()*clouds.length)];
-    kc.keep = true; kc.tone = 'keep';
-    kc.x = W*(0.68 + Math.random()*0.06);
-    kc.y = Math.max(92, H*0.17, 66 - kc.top*kc.sc);
-    kc.o = 0.32; kc.sc = 0.95; kc.s = 0;
-    whites = [];
-    rainbow = 0; whyShown = false; nextWhite = 0;
-    hideWhy();
-    drops = Array.from({length:140}, ()=>({
-      x: Math.random()*W, y: Math.random()*H,
-      l: 9 + Math.random()*18, s: 5 + Math.random()*7, a: .25 + Math.random()*.35
-    }));
-    flowers = Array.from({length:180}, ()=>flowerSeed(H*0.615, H*0.99, false));
-    stars = Array.from({length:26}, ()=>({
-      x: Math.random()*W, y: Math.random()*H,
-      r: Math.random()*1.8 + .6, s: Math.random()*.35 + .12,
-      a: Math.random()*.5 + .2, ph: Math.random()*Math.PI*2
-    }));
-    ripples = [];
-    applyCopy();
-  }
-  function resize(){
-    W = cv.width = cv.offsetWidth || 1;
-    H = cv.height = cv.offsetHeight || 1;
-    build();
-  }
-  resize();
-  if('ResizeObserver' in window){
-    new ResizeObserver(function(){
-      if(cv.offsetWidth !== W || cv.offsetHeight !== H) resize();
-    }).observe(cv);
-  } else {
-    addEventListener('resize', resize);
-  }
-
-  function gust(dir){ wind = Math.max(-9, Math.min(9, wind + dir * 3.2)); }
-  function spawnRipples(n){
-    for(let i=0; i<n; i++){
-      ripples.push({
-        x: Math.random()*W, y: Math.random()*H*0.92,
-        r: 3 + Math.random()*12, v: 0.5 + Math.random()*0.9,
-        a: 0.16 + Math.random()*0.22, max: 46 + Math.random()*44
-      });
-    }
-    if(ripples.length > 18) ripples.splice(0, ripples.length - 18);
-  }
-  function plantFlowers(n){
-    for(let i = 0; i < n; i++) flowers.push(flowerSeed(H*0.615, H*0.99, true));
-    if(flowers.length > 330) flowers.splice(0, flowers.length - 330);
-  }
-
-  // 关闭动效时的“一下吹散”：直接跳到雨停后的画面
-  function clearAll(){
-    const kc = clouds.find(function(c){ return c.keep; });
-    clouds = kc ? [kc] : [];
-    drops = [];
-    rainbow = 1;
-    while(whites.length < 4){
-      const w = makeWhite();
-      w.x = W*(0.12 + Math.random()*0.72);
-      whites.push(w);
-    }
-    whyShown = true;
-    const tip = document.getElementById('heroTip');
-    if(tip) tip.textContent = '雨停了。那朵云还在，但它不会再下雨了。';
-    showWhy();
-  }
-
-  function handleKey(e){
-    const th = curTheme();
-    const isSpace = (e.code === 'Space' || e.key === ' ' || e.key === 'Spacebar');
-    if(th === 'dark'){
-      if(isSpace){ if(e.preventDefault) e.preventDefault(); if(!calm()) spawnRipples(3); }
-      return;
-    }
-    if(th === 'soft'){
-      if(isSpace){ if(e.preventDefault) e.preventDefault(); if(!calm()) plantFlowers(3); }
-      return;
-    }
-    if(e.key === 'ArrowLeft' || e.key === 'ArrowRight' || isSpace){
-      if(e.preventDefault) e.preventDefault();
-      if(calm()) clearAll();
-      else if(e.key === 'ArrowLeft') gust(-1);
-      else if(e.key === 'ArrowRight') gust(1);
-    }
-  }
-  addEventListener('keydown', handleKey);
-  // 外层若持有键盘焦点，会把按键转发进来
-  addEventListener('message', function(ev){
-    const d = ev.data;
-    if(d && d.type === 'hero-key') handleKey({ key: d.key, code: d.code });
-  });
-
-  document.querySelectorAll('.hc-btn').forEach(function(b){
-    b.addEventListener('click', function(ev){
-      ev.preventDefault();
-      if(calm()){
-        if(curTheme() === 'light') clearAll();
-        return;
-      }
-      const dir = b.getAttribute('data-wind');
-      if(dir) gust(Number(dir));
-      else if(b.hasAttribute('data-plant')) plantFlowers(3);
-      else spawnRipples(3);
-    });
-  });
-
-  // 点那片留在天上的云，弹出小窗
-  if(heroEl) heroEl.addEventListener('click', function(ev){
-    if(curTheme() !== 'light' || rainbow <= 0) return;
-    if(ev.target.closest && ev.target.closest('a,button')) return;
-    const kc = clouds.find(function(c){ return c.keep; });
-    if(!kc) return;
-    const rect = cv.getBoundingClientRect();
-    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
-    const dx = mx - kc.x, dy = my - (kc.y + (kc.top + kc.bottom)/2*kc.sc);
-    const rad = Math.max(kc.w, kc.bottom - kc.top)*0.55*kc.sc;
-    if(dx*dx + dy*dy < rad*rad) explainWhy();
-  });
-
-  setInterval(function(){
-    if(curTheme() === 'dark' && !calm()) spawnRipples(1);
-  }, 1500);
-
-  // 切换主题时重来一遍：云、雨、涟漪、花海的数量都回到初始值
-  new MutationObserver(function(){
-    ripples = [];
-    build();
-  }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
-
-  function sky(c1, c2){
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, c1); g.addColorStop(1, c2);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  }
-  function cloud(c){
-    ctx.save();
-    ctx.translate(c.x, c.y);
-    ctx.scale(c.sc, c.sc);
-    const g = ctx.createLinearGradient(0, c.top, 0, c.bottom);
-    if(c.tone === 'white'){
-      g.addColorStop(0, 'rgba(255,255,255,' + (c.o*0.95).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(222,234,242,' + (c.o*0.9).toFixed(3) + ')');
-    } else if(c.tone === 'keep'){
-      g.addColorStop(0, 'rgba(192,201,209,' + c.o.toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(162,174,184,' + c.o.toFixed(3) + ')');
-    } else {
-      g.addColorStop(0, 'rgba(134,152,167,' + (c.o*0.92).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(90,108,122,' + c.o.toFixed(3) + ')');
-    }
-    // 同一条路径一次填充：几团椭球拼成一整朵，不会露出圆圈叠痕
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    for(const p of c.parts){
-      ctx.moveTo(p.x + p.rx, p.y);
-      ctx.ellipse(p.x, p.y, p.rx, p.ry, 0, 0, Math.PI*2);
-    }
-    ctx.fill();
-    ctx.restore();
-  }
-  const PETAL = ['#e7b7c4', '#f0d3a8', '#d9c2e4', '#f2c2a4', '#e9a9a2', '#fdfdfb'];
-  const PETAL_EDGE = ['#d79aab', '#e0bd8c', '#c6a9d6', '#dfa084', '#d98f88', '#ded8cc'];
-
-  function blend(c1, c2, k){
-    const a = parseInt(c1.slice(1), 16), b = parseInt(c2.slice(1), 16);
-    const r = Math.round(((a >> 16) & 255) * (1 - k) + ((b >> 16) & 255) * k);
-    const g = Math.round(((a >> 8) & 255) * (1 - k) + ((b >> 8) & 255) * k);
-    const bl = Math.round((a & 255) * (1 - k) + (b & 255) * k);
-    return 'rgb(' + r + ',' + g + ',' + bl + ')';
-  }
-
-  function drawRainbow(k){
-    const cx = W*0.5, cy = H*0.92, R = Math.min(W*0.26, H*0.4);
-    const bands = ['#e7a7a2', '#eec49a', '#f0dfa2', '#a9cfae', '#a2c0d8', '#b9a9cd'];
-    const lw = Math.max(4, R*0.055);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(0, 0, W, H*0.66); ctx.clip();
-    for(let i=0; i<bands.length; i++){
-      ctx.beginPath();
-      ctx.arc(cx, cy, Math.max(1, R - i*lw), Math.PI, Math.PI*2);
-      ctx.globalAlpha = 0.16 * k;
-      ctx.strokeStyle = bands[i];
-      ctx.lineWidth = lw;
-      ctx.stroke();
-    }
-    ctx.restore();
-    ctx.globalAlpha = 1;
-  }
-
-  // 小箭头跟着那片一直没被吹走的云
-  function syncWhy(){
-    if(!whyEl || whyEl.hidden) return;
-    const kc = clouds.find(function(c){ return c.keep; });
-    if(!kc) return;
-    whyEl.style.left = (kc.x + kc.w*kc.sc*0.16) + 'px';
-    whyEl.style.top = (kc.y + kc.bottom*kc.sc - 8) + 'px';
-  }
-
-  // 乌云只减不增：吹散就真的散了，雨会停；只剩那一片浅灰的云
-  function drawLight(){
-    const total = 11;
-    const rainLeft = Math.max(0, clouds.length - 1);
-    const clear = 1 - rainLeft / total;
-    sky(blend('#b3d5ea', '#d9eef9', clear), blend('#eef7fb', '#fffaf0', clear));
-
-    if(clear > 0.1){
-      const sx = W*0.87, sy = H*0.16, sr = Math.min(W, H)*0.072;
-      const gl = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr*4.6);
-      gl.addColorStop(0, 'rgba(255,238,186,' + (0.68*clear).toFixed(3) + ')');
-      gl.addColorStop(0.42, 'rgba(255,230,168,' + (0.2*clear).toFixed(3) + ')');
-      gl.addColorStop(1, 'rgba(255,230,168,0)');
-      ctx.fillStyle = gl;
-      ctx.beginPath(); ctx.arc(sx, sy, sr*4.6, 0, Math.PI*2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,247,220,' + (0.78*clear).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI*2); ctx.fill();
-    }
-
-    if(rainLeft <= 0 && !calm()) rainbow = Math.min(1, rainbow + 0.014);
-    if(rainbow > 0) drawRainbow(rainbow);
-
-    ctx.fillStyle = 'rgba(156,190,204,.6)';
-    ctx.beginPath(); ctx.moveTo(0, H*.66);
-    for(let x=0; x<=W; x+=W/5){ ctx.quadraticCurveTo(x+W/10, H*.63, x+W/5, H*.66); }
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-
-    // 白云：乌云散尽后才慢慢飘来，按键控制不到它们
-    if(rainLeft <= 0 && !calm() && whites.length < 6 && performance.now() > nextWhite){
-      whites.push(makeWhite());
-      nextWhite = performance.now() + 1400 + Math.random()*1300;
-    }
-    for(const w of whites){
-      if(!calm()){
-        w.x += w.s;
-        const half = w.base.w*w.sc/2;
-        if(w.x - half > W + 40) w.x = -half - 40;
-      }
-      cloud(w);
-    }
-
-    // 乌云：吹出去就不再回来；那片浅灰的云一直在
-    for(let i = clouds.length - 1; i >= 0; i--){
-      const c = clouds[i];
-      if(!c.keep && !calm()){
-        c.x += c.s + wind*0.3;
-        const half = c.base.w*c.sc/2;
-        if(c.x - half > W + 30 || c.x + half < -30){ clouds.splice(i, 1); continue; }
-      }
-      cloud(c);
-    }
-
-    const rain = rainLeft / total;
-    if(rain > 0){
-      for(const d of drops){
-        if(!calm()){
-          d.y += d.s; d.x += wind*0.45;
-          if(d.y > H){ d.y = -12; d.x = Math.random()*W; }
-          if(d.x < -12) d.x = W + 12;
-          if(d.x > W + 12) d.x = -12;
-        }
-        ctx.strokeStyle = 'rgba(112,156,178,' + (d.a*rain).toFixed(3) + ')';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + wind*0.5 - 1.2, d.y + d.l); ctx.stroke();
-      }
-    }
-
-    ctx.strokeStyle = 'rgba(120,150,140,.55)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, H*.86);
-    for(let x=0; x<=W; x+=10){ ctx.lineTo(x, H*.86 + Math.sin((x + t*0.6)*0.03)*4); }
-    ctx.stroke();
-
-    if(rainLeft <= 0 && !whyShown){
-      whyShown = true;
-      const tip = document.getElementById('heroTip');
-      if(tip && curTheme() === 'light') tip.textContent = '雨停了。那朵云还在，但它不会再下雨了。';
-      showWhy();
-    }
-  }
-
-  function flower(f, sway, topY, open){
-    if(open <= 0) return;
-    const bx = f.x + sway, by = topY;
-    const r = 3.6 * f.sc * (0.4 + 0.6 * open);
-    ctx.fillStyle = PETAL[f.c];
-    for(let k=0; k<5; k++){
-      const a = f.ph + k * Math.PI*2/5;
-      ctx.beginPath();
-      ctx.ellipse(bx + Math.cos(a)*r, by + Math.sin(a)*r, r*0.82, r*0.56, a, 0, Math.PI*2);
-      ctx.fill();
-    }
-    ctx.fillStyle = 'rgba(226,182,96,.95)';
-    ctx.beginPath(); ctx.arc(bx, by, r*0.42, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = PETAL_EDGE[f.c];
-    ctx.beginPath(); ctx.arc(bx, by, r*0.2, 0, Math.PI*2); ctx.fill();
-  }
-
-  function drawSoft(){
-    sky('#f6ecdd', '#fbf7ee');
-    ctx.fillStyle = 'rgba(255,244,214,.55)';
-    ctx.beginPath(); ctx.arc(W*0.72, H*0.25, Math.min(W, H)*0.26, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = 'rgba(176,196,150,.5)';
-    ctx.beginPath(); ctx.moveTo(0, H*.60);
-    for(let x=0; x<=W; x+=W/5){ ctx.quadraticCurveTo(x+W/10, H*.56, x+W/5, H*.60); }
-    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-
-    for(const f of flowers){
-      if(f.g < 1) f.g = Math.min(1, (performance.now() - f.t0) / 3000);
-      const g = f.g;
-      const sway = calm() ? 0 : Math.sin(t*0.05 + f.ph) * (3.0 + Math.abs(wind)*0.9) * f.sc * g;
-      const baseY = f.y + f.h;
-      const topY = baseY - f.h * g;
-      ctx.strokeStyle = 'rgba(112,140,96,.8)'; ctx.lineWidth = 1.7;
-      ctx.beginPath(); ctx.moveTo(f.x, baseY);
-      ctx.quadraticCurveTo(f.x + sway*0.45, baseY - (baseY - topY)*0.5, f.x + sway, topY);
-      ctx.stroke();
-      if(g > 0.22){
-        const ls = 5 * f.sc * Math.min(1, g*1.5);
-        ctx.fillStyle = 'rgba(126,158,106,.7)';
-        ctx.beginPath();
-        ctx.ellipse(f.x + sway*0.55 + 5*f.sc, topY + f.h*0.45, ls, ls*0.48, -0.55, 0, Math.PI*2);
-        ctx.fill();
-      }
-      const open = g < 0.55 ? 0 : Math.min(1, (g - 0.55) / 0.45);
-      flower(f, sway, topY, open);
-    }
-
-    if(!calm()){
-      ctx.fillStyle = 'rgba(231,183,196,.45)';
-      for(let i=0; i<18; i++){
-        const px = (i*137 + t*0.5 + wind*7) % (W+40) - 20;
-        const py = (i*61 + t*0.7) % H;
-        ctx.beginPath(); ctx.ellipse(px, py, 3, 1.6, Math.sin(t*0.02 + i), 0, Math.PI*2); ctx.fill();
-      }
-    }
-  }
-
-  function drawDark(){
-    sky('#1d1d30', '#0d0d16');
-    for(const d of stars){
-      if(!calm()){
-        d.y -= d.s; d.ph += .02;
-        if(d.y < -5){ d.y = H + 5; d.x = Math.random()*W; }
-      }
-      ctx.beginPath();
-      ctx.arc(d.x + Math.sin(d.ph)*6, d.y, d.r, 0, Math.PI*2);
-      ctx.fillStyle = 'rgba(232,195,122,' + (d.a*(0.6 + 0.4*Math.sin(d.ph))).toFixed(3) + ')';
-      ctx.fill();
-    }
-    if(!calm()){
-      for(const r of ripples){ r.r = Math.min(r.max, r.r + r.v); r.a *= 0.972; }
-      ripples = ripples.filter(function(r){ return r.a > 0.01; });
-    }
-    for(const r of ripples){
-      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI*2);
-      ctx.strokeStyle = 'rgba(255,233,176,' + r.a.toFixed(3) + ')'; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.beginPath(); ctx.arc(r.x, r.y, r.r*.6, 0, Math.PI*2);
-      ctx.strokeStyle = 'rgba(180,160,220,' + (r.a*.55).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.stroke();
-    }
-  }
-
-  (function frame(){
-    if(!calm()){ t += 0.5; wind *= 0.945; }
-    if(W && H){
-      const th = curTheme();
-      if(th === 'soft') drawSoft();
-      else if(th === 'dark') drawDark();
-      else { drawLight(); syncWhy(); }
-    }
-    requestAnimationFrame(frame);
-  })();
+  portrait.addEventListener('change',update);
+  document.addEventListener('visibilitychange',update);
+  new MutationObserver(update).observe(root,{attributes:true,attributeFilter:['class']});
+  new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()}).observe(art);
+  update();
 })();
-
-/* ============ 小测解锁状态 + 按钮文案 ============ */
+function echoPose(plants,seconds,portrait,close){
+  const tau=Math.PI*2, t=tau*(seconds%20)/20, sin=Math.sin,cos=Math.cos;
+  const transforms={},centres=[];
+  // The stems bend at their anchored ends. Each head and perch follows its stem.
+  for(let i=0;i<plants.length;i++){
+    const [base,phi,x,y,fx,fy,rx,ry,angle]=plants[i];
+    const wind=close[i]+.036*sin(6*t+phi)+.014*sin(10*t+phi*.64)+.011*sin(3*t+x*.004);
+    const k=fy<base?-wind:wind;
+    transforms['s'+i]=[1,0,k,1,-k*base,0];
+    if(!fx)continue;
+    const u=fx+(fy-base)*k+(Math.abs(fy-base)<72?wind*32:0);
+    const v=fy+2.1*sin(8*t+phi)+Math.abs(wind)*6;
+    const a=(angle+wind*38+sin(8*t+phi)*1.45)*Math.PI/180;
+    transforms['f'+i]=[rx*cos(a),rx*sin(a),-ry*sin(a),ry*cos(a),u,v];
+    const dx=portrait?(i<17?290:-246):0,dy=portrait?(i<17?-141:196):0;
+    centres[i]=[x+u+dx,y+v+dy-24];
+  }
+  const time=seconds%20, ease=n=>n*n*(3-2*n);
+  // Perch, lift, cross the wordmark and land. All cycles close at twenty seconds.
+  const trips=[[27,0,1.9,4.65,-92],[0,8,6.9,10.05,-29],[8,18,12.05,14.35,-56],[18,26,15.55,17.65,-85],[26,27,18.25,19.93,-38]];
+  let [from,to,start,end,h]=trips.find(q=>time<=q[3])||trips[0];
+  const a=centres[from],b=centres[to],u=time>19.93?0:Math.max(0,Math.min(1,(time-start)/(end-start)));
+  const p=ease(u), wave=sin(Math.PI*u), d=Math.sign(b[0]-a[0]), flight=Math.min(1,wave*5);
+  const dx=(b[0]-a[0])*p,dy=(b[1]-a[1])*p;
+  let x=a[0]+dx+wave*(8*sin(u*15)+d*5);
+  let y=a[1]+dy+wave*(h+sin(u*16)*16);
+  const turn=flight*(d*.43+wave*.21*sin(u*18))+.055*sin(t*9);
+  transforms.b=[cos(turn),sin(turn),-sin(turn),cos(turn),x,y];
+  for(let i=0;i<2;i++){
+    const dir=i?1:-1, f=.23+.13*sin(20*t),spread=f+flight*(.59+.41*sin(98*t+dir*.13)-f);
+    const slant=(1-spread)*.13*dir;
+    transforms['w'+i]=[dir*spread*cos(slant),sin(slant),-dir*spread*sin(slant),cos(slant),0,0]
+  }
+  return transforms;
+}
 function setQuizDone(done){
   document.body.classList.toggle('quiz-done', !!done);
   const cta = document.getElementById('heroCta');
-  if(cta) cta.textContent = done ? '已完成测试，再做一遍 →' : '先测测你的了解程度 →';
+  if(cta) cta.querySelector('span').textContent = done ? '已完成测试，再做一遍' : '先测测你的了解程度';
 }
 addEventListener('message', function (e) {
   var d = e.data;
   if (d && d.type === 'quiz-state') setQuizDone(!!d.done);
 });
 </script>
+<script>
+(()=>{const bar=document.querySelector('nav.top');function pin(){bar.classList.toggle('pinned',scrollY>8)}pin();window.addEventListener('scroll',pin,{passive:true})})();
 
-
-</body></html>
+</script><dialog id="sourcesPanel" aria-labelledby="sourceTopic"><header><small>资料来源</small><h2 id="sourceTopic"></h2><button aria-label="关闭资料来源" type="button" autofocus>×</button></header><ol></ol></dialog><script>
+(()=>{
+ const db={"dsm": ["美国国家 PTSD 中心", "DSM-5 与 DSM-5-TR 的 PTSD 标准", "暴露途径、四组症状、时间、痛苦或功能损害、排除项及延迟表达", "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"], "who": ["世界卫生组织", "创伤后应激障碍（中文）", "常见表现、影响因素、支持与治疗", "https://www.who.int/zh/news-room/fact-sheets/detail/post-traumatic-stress-disorder"], "nimh": ["美国国家精神卫生研究所", "Post-Traumatic Stress Disorder", "症状、合并困难、儿童的表现与求助时机", "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"], "pfa": ["世界卫生组织等", "心理急救现场工作者指南", "先确认安全、尊重选择、倾听与实际帮助", "https://www.who.int/publications/i/item/9789241548205"], "nice": ["英国国家卫生与临床优化研究所", "PTSD 指南 NG116 · 建议", "早期支持与随访、避免强制性心理复盘、创伤聚焦治疗与用药", "https://www.nice.org.uk/guidance/NG116/chapter/recommendations"], "asd": ["美国国家 PTSD 中心", "急性应激障碍", "创伤后的早期反应与 3 天至 1 个月的时间范围", "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"], "ICD": ["世界卫生组织", "ICD-11 精神与行为障碍临床描述和诊断要求", "6B40 创伤后应激障碍、6B41 复杂性创伤后应激障碍", "https://www.who.int/publications/i/item/9789240077263"], "complex": ["美国国家 PTSD 中心", "复杂性 PTSD 的历史与定义", "ICD-11 与 DSM 的分类差异及自我组织方面的困难", "https://www.ptsd.va.gov/professional/treat/essentials/complex_ptsd.asp"], "children": ["美国国家 PTSD 中心", "儿童与青少年的创伤反应", "不同年龄的症状表达与评估", "https://ptsd.va.gov/professional/treat/specific/ptsd_child_teens.asp"], "sleep": ["美国国家 PTSD 中心", "睡眠问题与 PTSD", "噩梦、睡眠中断与日间影响", "https://www.ptsd.va.gov/understand/related/sleep_problems.asp"], "cog": ["Scott 等 · Psychological Bulletin · 2015", "PTSD 神经认知功能的定量荟萃分析", "注意、学习与记忆表现的群体研究", "https://pubmed.ncbi.nlm.nih.gov/25365762/"], "relate": ["美国国家 PTSD 中心", "PTSD 与家庭", "情感疏离、亲密关系及家庭支持", "https://www.ptsd.va.gov/professional/treat/specific/ptsd_family.asp"], "body": ["美国国家 PTSD 中心", "创伤、PTSD 与身体健康", "躯体健康与 PTSD 的关联及研究局限", "https://www.ptsd.va.gov/professional/treat/cooccurring/ptsd_physical_health.asp"], "pain": ["美国国家 PTSD 中心", "慢性疼痛与 PTSD", "两者共存与相互影响", "https://www.ptsd.va.gov/professional/treat/cooccurring/chronic_pain_guide.asp"], "harm": ["美国国家 PTSD 中心", "PTSD 与自杀风险", "风险因素与及时获得支持", "https://www.ptsd.va.gov/understand/related/suicide_ptsd.asp"], "safety": ["美国国家精神卫生研究所", "有关自杀的常见问题", "直接询问、安全陪伴与及时联系紧急服务", "https://www.nimh.nih.gov/health/publications/suicide-faq"], "family": ["美国国家 PTSD 中心", "如何支持患有 PTSD 的家人", "倾听、给对方空间、共同活动及照顾自己", "https://ptsd.va.gov/family/how_family_member.asp"], "help": ["美国国家 PTSD 中心", "如何应对创伤后的应激反应", "逐步恢复日常、社会支持、放松练习与求助", "https://www.ptsd.va.gov/gethelp/coping_stress_reactions.asp"], "ground": ["苏格兰国家医疗服务体系 · NHS inform", "感官着陆练习", "依次关注五种感官的 5-4-3-2-1 练习", "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/"], "breath": ["克利夫兰医学中心", "盒式呼吸的做法与注意事项", "四段缓慢计数的呼吸练习", "https://health.clevelandclinic.org/box-breathing-benefits"], "treat": ["美国国家 PTSD 中心", "认知加工治疗（CPT）", "留意创伤后的想法与自责，学习检视这些想法", "https://www.ptsd.va.gov/understand_tx/cognitive_processing.asp"], "avoid": ["美国国家 PTSD 中心", "回避与 PTSD", "短期回避与长期恢复的关系", "https://www.ptsd.va.gov/understand/what/avoidance.asp"], "vio": ["美国国家 PTSD 中心", "如何评估暴力风险", "不能仅凭 PTSD 诊断判断一个人是否危险", "https://www.ptsd.va.gov/professional/treat/cooccurring/assessing_risk_violence.asp"], "cn3": ["北京市人民政府 · 转引国家卫生健康委", "全国统一心理援助热线的服务安排", "中国大陆统一号码与各地服务安排", "https://www.beijing.gov.cn/ywdt/zybwdt/202412/t20241226_3973938.html"], "emergency": ["北京市通信管理局", "常用紧急救助及公益服务号码说明", "中国大陆报警及医疗急救服务", "https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html"], "psy": ["《中华人民共和国精神卫生法》", "第二十三条、第二十九条、第五十一条", "心理咨询、精神障碍诊断与心理治疗的职责边界", "https://www.jyg.gov.cn/yjj/zwxxgk/zc/zcfg/art/2023/art_117e685826354236bee728bbaed68e6e.html"], "whoTrauma": ["Kessler 等 · 2017", "世界精神卫生调查中的创伤与 PTSD", "不同情境的暴露和发病风险，供故事选材参考", "https://pubmed.ncbi.nlm.nih.gov/29075426/"], "prior": ["Kessler 等 · 1995", "美国全国共病调查中的 PTSD", "人群中创伤暴露及 PTSD 的流行病学研究", "https://pubmed.ncbi.nlm.nih.gov/7492257/"], "slow": ["Blue Mountain Center · 阿巴拉契亚州立大学收录", "4-8 Breath for Self-Calming", "按舒适的节奏延长呼气，计数长度可调整", "https://parent2parent.appstate.edu/sites/default/files/self-calming_breathing.pdf#page=1"], "pie": ["英国 NHS · Berkshire Healthcare", "Thoughts Workbook · 第 19 页", "用责任饼图梳理自责背后的不同因素", "https://www.berkshirehealthcare.nhs.uk/media/z24amemp/thoughts-workbook.pdf#page=19"]};
+ const dlg=document.getElementById('sourcesPanel'),list=dlg.querySelector('ol'),title=dlg.querySelector('h2');
+ const book='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+ const all=new Set();
+ function ref(el,keys,topic,mode='append',label='资料来源'){
+   if(!el)return;
+   const b=document.createElement('button');b.type='button';b.className='src-link';
+   b.innerHTML=book+'<span>'+label+'</span>';b.setAttribute('aria-haspopup','dialog');
+   b.setAttribute('aria-label',topic+' · '+label);
+   keys.split(' ').forEach(k=>all.add(k));
+   b.addEventListener('click',ev=>{
+     ev.stopPropagation();title.textContent=topic;list.replaceChildren();
+     for(const k of (keys==='*'?all:keys.split(' '))){
+       if(!db[k])continue;
+       const [org,documentTitle,about,url]=db[k],li=document.createElement('li');
+       const who=document.createElement('small'),a=document.createElement('a'),desc=document.createElement('p');
+       who.textContent=org;a.textContent=documentTitle;a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+       desc.textContent=about;li.append(who,a,desc);list.append(li);
+     }
+     dlg.querySelector('header small').textContent=keys==='*'?'参考文献 · '+list.children.length+' 项':'资料来源';
+     dlg.showModal();dlg.scrollTop=0;
+   });
+   el[mode](b);return b;
+ }
+ window.addCitation=ref;
+ dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+ window.addEventListener('keydown',e=>{if(dlg.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dlg.close()}},true);
+ const one=s=>document.querySelector(s);
+ const many=(s,cb)=>document.querySelectorAll(s).forEach(cb);
+ const put=(s,k,t,mode,label)=>ref(one(s),k,t,mode,label);
+ put('#reading .sub','dsm who nimh','认识创伤后应激障碍','after');
+ put('#gate','emergency cn3','紧急与心理支持','append','求助信息来源');
+ many('.quiz-item',(el,i)=>ref(el.querySelector('.q-fb'),QUESTIONS[i].refs,'第 '+(i+1)+' 题的解析'));
+ many('.sym-grid .flip',(el,i)=>{
+   const label=el.querySelector('h3').textContent;
+   const keys=['dsm','dsm nimh','dsm avoid','dsm treat','dsm sleep'][i];
+   ref(el.querySelector('.face.front .tag'),keys,label,'after');
+   ref(el.querySelector('.face.back .label'),keys,label+' · 专业说明','after')
+ });
+ put('#journey .note','dsm asd nimh','诊断标准与时间范围');
+ put('.formula .f-title','dsm','评估要点');
+ many('.diff-card',(el,i)=>ref(el,['asd dsm','ICD complex','children dsm nimh'][i],el.querySelector('h4').textContent));
+ put('.diff-foot','psy','专业诊断与处方');
+ const myths=['who nimh','dsm who nice','dsm who','vio','dsm nimh','family pfa','dsm','help who'];
+ const impact=['sleep nimh','cog dsm','relate avoid','body pain','nimh pain sleep harm safety','children nimh who'];
+ function adaptive(el,keys,getTitle){
+   if(!el)return()=>{};
+   let last=-1;
+   return i=>{
+     if(i===last&&el.querySelector('.src-link'))return;
+     last=i;
+     el.querySelector('.src-link')?.remove();ref(el,keys[i],getTitle(i));
+   }
+ }
+ if(one('#mythPool')){
+   [...myths,...impact].join(' ').split(' ').forEach(k=>all.add(k));
+   const lines=adaptive(one('#bmText'),myths,()=> '常见误解与解读');
+   document.addEventListener('echo-myth',ev=>lines(ev.detail));
+   const label=i=>one('#ig-copy-'+(i+1)+' h4').textContent;
+   const show=adaptive(one('.impact-head p'),impact,label);
+   const large=adaptive(one('.ig-dialog'),impact,label);
+   function refresh(){const i=Number(one('.ig-panel.is-open').dataset.id)-1;show(i);large(i)}
+   refresh();new MutationObserver(refresh).observe(one('.ig-gallery'),{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
+ }
+ put('#help-others .sec-head','pfa safety emergency','陪伴与安全边界');
+ const advice=['pfa help','family pfa','family help','family help','family nice','family','pfa family','pfa','help family','pfa safety','pfa family','nice pfa'];
+ many('.guidance details',(el,i)=>ref(el.querySelector('p'),advice[i],el.querySelector('summary').textContent.trim()));
+ many('.tool-panel',(el,i)=>ref(el.querySelector('.sub'),i?'breath help':'ground','自助练习 · '+(i?'盒式呼吸':'感官着陆')));
+ many('.tool-grid .tool',(el,i)=>ref(el,['pfa help','help nimh','treat','family help'][i],el.querySelector('h4').textContent));
+ put('#companion .disclaim','safety emergency cn3','演示与紧急求助');
+ many('.help-banner p',(el,i)=>ref(el,['dsm nice who nimh ground breath','psy pfa','safety emergency cn3'][i]||'nice safety','何时求助'));
+ if(one('#companion'))'dsm sleep help safety emergency cn3 treat avoid pfa family nimh nice ground breath slow relate psy'.split(' ').forEach(k=>all.add(k));
+ put('.trail-notes .ss-foot','whoTrauma prior dsm','故事选材');
+ put('.trail .game-note','help pfa nice treat who','关卡与复原主题','after');
+ put('#startSub','whoTrauma dsm','故事情境的选取','after');
+ put('.end-text p','help who','复原与支持','after');
+ if(one('#skillBox')){
+   const groups=['breath help pfa slow','ground slow help','avoid family help slow','treat pie help slow','cn3 nice psy family slow'];
+   groups.join(' ').split(' ').forEach(k=>all.add(k));
+   const info=adaptive(one('#battlePanel'),groups,i=>'第 '+(i+1)+' 关 · 应对卡的参考资料');
+   const dialogInfo=adaptive(one('#dlgBox'),groups,i=>'第 '+(i+1)+' 关 · 支持方法');
+   const monitor=()=>{const i=Math.max(0,Number((one('#lvlName').textContent.match(/第 (\d)/)||[])[1]||1)-1);info(i);dialogInfo(i)};
+   monitor();new MutationObserver(monitor).observe(one('#lvlName'),{childList:true,subtree:true,characterData:true});
+ }
+ put('.canopy-contact','emergency cn3 safety','求助信息','append','求助信息来源');
+ put('.canopy-title','*','本页资料来源','append','本页资料来源');
+})();
+</script></body></html>

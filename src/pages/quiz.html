@@ -6,14 +6,17 @@
 <!--@shared-css@-->
 <style>
 .quiz-crumb{display:block;font-size:.82rem;letter-spacing:.3em;color:var(--ink-soft);margin-bottom:12px}
+.sec-head h1{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:10px}
 .quiz-plain-link{color:var(--accent)}
 </style>
-</head>
+<style>
+
+</style></head>
 <body>
 
-<nav class="top">
-  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
-  <a class="link homebtn" href="index.html">⌂ 主页</a>
+<nav class="top" aria-label="网站导航">
+  <a class="logo" href="index.html"><svg viewBox="-40 -40 80 80" class="brand-flower" aria-hidden="true"><path fill="var(--petal)" d="M-8-24Q-5-37 12-34C29-36 27-22 34-16S33-3 36 6Q36 21 14 24C8 24 3 37-7 34Q-29 34-30 20C-40 15-36-1-36-8Q-33-23-20-22Q-15-27-8-24"/><g transform="rotate(0)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(24)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(48)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(72)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(96)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(120)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(144)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(168)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(192)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(216)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(240)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(264)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(288)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(312)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(336)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><ellipse rx="8.6" ry="7.6" fill="#201b17"/><circle r="3" fill="var(--stem)"/></svg><strong>走出回声</strong><small>PTSD 互动科普</small></a>
+  <a class="link homebtn" href="index.html">首页</a>
   <a class="link" href="science.html">回声图鉴</a>
   <a class="link" href="manual.html">助人自助手册</a>
   <a class="link hot" href="game.html">闯关体验</a>
@@ -22,58 +25,63 @@
 <section>
   <div class="sec-head reveal">
     <span class="crumb quiz-crumb">PART 0 · 出发之前</span>
-    <h2>互动测验 · 旅程从这里开始</h2>
-    <p>答错和答对都没关系</p>
+    <h1>互动测验 · 旅程从这里开始</h1>
+    
     <div class="divider"></div>
   </div>
-  <div id="doneNote">你之前做过这份小测，这一遍是重做，随便再玩一次。</div>
+  <div id="doneNote">你已完成过小测，这次可以试试不同的回应。</div>
   <div class="quiz" id="quiz"></div>
-  <p class="quiz-note">这是科普小测，不构成筛查或诊断；答错答对都不影响你获得帮助。</p>
-  <div class="quiz-score" id="quizScore" role="status" aria-live="polite">你的得分：<b>0</b> / 4　——带着这些答案去 <span class="quiz-plain-link">① 回声图鉴</span> 对照着看，会更清楚。</div>
+  <p class="quiz-note">题目为虚构情境，仅供学习，不用于筛查或诊断。</p>
+  <div class="quiz-score" id="quizScore" role="status" aria-live="polite">你的得分：<b>0</b> / 4　</div>
   <div id="quizDone" role="status" aria-live="polite" style="display:none;text-align:center;margin-top:30px">
-    <p style="color:var(--ink-soft);margin-bottom:0">谢谢你的耐心回答。可以继续去回声图鉴或手册看看；需要帮助时，12356 / 120 随时可用。</p>
+    <p style="color:var(--ink-soft);margin-bottom:0">继续下滑到底，自动进入「回声图鉴」。</p>
   </div>
 </section>
 
-<section class="sm-sec gated" style="padding-top:24px">
-  <div class="sm-head">
-    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
-    <span class="sm-hint">点击站点进入</span>
-  </div>
+<section class="sm-sec" data-next="science.html" aria-label="站点地图">
+  <div class="sm-head"><h2>站点地图<span class="map-tagline"> · 从看懂，到陪伴，再到复原</span></h2><span class="map-sources"></span></div>
   <div class="map">
-    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <span class="map-stamp" aria-hidden="true">ECHO / 00—03</span>
     <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
-      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
-      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
-      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
-      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
-      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+      <path class="contour" d="M-20 60C80 30 108 87 200 54S248 24 308 26"/>
+      <path class="contour" d="M-20 96C90 68 126 115 219 81S266 57 314 63"/>
+      <path class="contour" d="M905 383C1010 343 1090 394 1220 330"/>
+      <path class="contour" d="M887 418C1034 365 1120 425 1220 365"/>
+      <path class="route" d="M25 201Q80 214 150 214C275 214 321 177 450 177S614 223 750 223S926 186 1050 186Q1125 186 1175 201"/>
+      <path class="route-end" d="M1168 192l12 10-15 5z"/>
     </svg>
-    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+    <div aria-current="step" class="spot here" style="--x:12.5%;--y:53.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">01</span>
+      <div class="spot-card">
+        <span class="no">PART 00<em>你在这里</em></span>
+        <span class="name">出发 · 互动小测</span>
+        <ul class="items"><li>把自己放进四个情境</li><li>试试会怎样回应朋友</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:37.5%;--y:44.25%">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="spot-card">
+        <span class="no">PART 01</span>
         <span class="name">看懂 · 回声图鉴</span>
-        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
-      </span>
-    </a>
-    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+        <ul class="items"><li>诊断标准与时间轴</li><li>常见误解与真实影响</li></ul>
+      </div>
+    </div>
+    <div class="spot" style="--x:62.5%;--y:55.75%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">02</span>
+      <div class="spot-card">
+        <span class="no">PART 02</span>
         <span class="name">陪伴 · 助人自助手册</span>
-        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
-      </span>
-    </a>
-    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+        <ul class="items"><li>如何陪伴身边的人</li><li>安抚自己的小技巧</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:87.5%;--y:46.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">03</span>
-        <span class="name">复原 · 像素闯关</span>
-        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
-      </span>
-    </a>
+      <div class="spot-card">
+        <span class="no">PART 03</span>
+        <span class="name">复原 · 闯关体验</span>
+        <ul class="items"><li>选择故事，走过五关</li><li>练习不同的应对方法</li></ul>
+      </div>
+    </div>
     <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
       <circle cx="20" cy="19" r="14"/>
       <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
@@ -81,19 +89,16 @@
     </svg>
     <span class="map-legend" aria-hidden="true"><span class="lg-route"></span>路线<span class="lg-pin"></span>站点</span>
   </div>
+  <div class="down-route" role="status" aria-atomic="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 6 6 6-6m-12 7 6 6 6-6"/></svg>
+    <div><strong>Part 01 · 回声图鉴</strong><span>下滑到底，自动进入下一站</span></div>
+    <i aria-hidden="true"></i>
+  </div>
 </section>
 
 <a class="float-home" href="index.html" title="返回主页">⌂</a>
 
-<footer>
-  <div class="inner">
-    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
-    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
-    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
-  
-    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
-  </div>
-</footer>
+
 
 <script>
 /* ============ 滚动浮现 ============ */
@@ -102,38 +107,78 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* ============ 情景测验 ============ */
 const QUESTIONS = [
-  {q:"小许半年前亲历了一场火灾，当时没有大碍。但现在路过烧烤店她会心跳加速、绕远路；夜里反复梦见火光；朋友聚会推掉了三次，「去了怕自己失态」。她的室友觉得：人没受伤，时间也过去半年了，应该翻篇了。你更同意哪种判断？",
-   opts:[
-    "时间这么久了还没缓过来，主要是她太把这件事放心上了",
-    "半年了还在回避、闪回，已经影响到生活——这符合 PTSD 的典型线索，值得专业评估",
-    "这看起来更像抑郁症，跟 PTSD 没什么关系",
-    "不勉强她、也别提火灾，等她自己好起来就行"],
-   a:1,
-   fb:"关键不在「过了多久」，而在症状的性质与功能损害：侵入（梦见火光）、回避（绕路、拒绝聚会）持续半年并明显影响生活——这正是「持续超 1 个月 + 功能损害」的评估线索。绕路和推掉聚会本身就是症状，不是「太放心上」；只靠回避反而会让「危险地图」越画越大。"},
-  {q:"阿哲是消防员，两周前出了一次特别艰难的火场任务。这几天他有点失眠、容易烦躁，嫂子做饭烫了他也会发火，但白天还是照常出勤。家人很紧张，想马上带他去做心理治疗。你怎么看？",
-   opts:[
-    "出现症状了就必须立刻治疗，拖了会变成 PTSD",
-    "先别下结论——事发两周内的应激反应很常见，多数人会自然缓解，先稳住睡眠和日常、观察支持",
-    "他这是职业病，忍一忍就习惯了",
-    "消防员心理素质过硬，这是小题大做"],
-   a:1,
-   fb:"DSM-5-TR 的时间标准在这里很关键：最初 1 个月内的应激反应是普遍现象，多数人会自然缓解，此时贸然贴上「PTSD」标签反而增加心理负担。正确做法是：稳住睡眠、保持日常锚点、温和陪伴；但如果症状持续超过 1 个月且影响功能，就应该启动专业评估。"},
-  {q:"老周的女儿八年前骤然离世。他从不提女儿，绕开以前常去的公园，每晚却仍摆两副碗筷。老伴觉得「不提就是保护他，他不哭说明接受了」。这个说法对吗？",
-   opts:[
-    "对——只要不勾起回忆，就是最好的保护",
-    "不对——「不哭不闹、像个没事人」本身就是回避与麻木的表现，完全回避反而让痛苦长期化",
-    "对——八年都过去了，这就是正常哀伤的过程",
-    "不对——应该安排一次正式的告别仪式，逼他当面说出思念"],
-   a:1,
-   fb:"「平静的表面」可能是回避与麻木，也可能是持续性哀伤。若亲人离世已超过一年，思念与痛苦仍占据日常并影响功能，要考虑持续性哀伤障碍（PGD）；若同时有侵入、回避、负性认知和警觉增高，则需评估 PTSD。两者可能并存。关键是不要用「八年了该放下了」否定他，也不要逼他复盘——把门留开，把节奏交还给对方。"},
-  {q:"小雪的闺蜜刚经历了一场袭击事件，小雪很想帮忙。她列了一个计划，你觉得哪一条最接近「有效支持」？",
-   opts:[
-    "多约她出来聊，反复问她当时的过程，「说出来就痛快了」",
-    "把门留开：「我不问细节，你想说的时候我随时在」；先用吃饭、散步这些日常稳住关系",
-    "带她回到事件发生的地方转一圈，早点面对早点脱敏",
-    "每次见面都劝她「想开点，你还年轻，日子还长」"],
-   a:1,
-   fb:"「主动追问细节」可能直接触发闪回，「带回现场」是只有专业人员评估后才能做的暴露练习，「想开点」否定了痛苦。有效的支持是：稳定在场、倾听不评判、尊重节奏、帮 TA 保留日常锚点，并在合适时机温和地递出专业帮助。"}
+  {
+    "q": "半年前，小许从火场逃生。最近她常梦见火光，闻到烧烤味就绕路，朋友的聚会也推掉好几次。她说「可我每天都去上班，这也值得去问医生吗？」你会怎么接？",
+    "opts": [
+      "“你工作还挺稳的。咱们先把睡眠调好，再看有没有必要去问。”",
+      "“能上班也可能很辛苦。噩梦和绕路都困扰你这么久了，要不要一起去问问？”",
+      "“火灾后做噩梦、躲开烟味，时间也对得上。咱们可以按 PTSD 来安排治疗了。”",
+      "“半年后才这么明显，可能是最近工作太累了。咱们先聊聊单位的事吧。”"
+    ],
+    "a": 1,
+    "why": [
+      "能正常上班，不能说明其他方面的痛苦很轻。",
+      "你听见了她的辛苦，也把是否就诊的决定留给了她。",
+      "这几个线索值得评估，但不足以让朋友直接判断诊断和治疗。",
+      "近期压力可以聊。相隔几个月才明显，也不能排除创伤相关反应。"
+    ],
+    "fb": "反复的噩梦、回避和社交变化都值得重视。即使工作没受影响，明显的痛苦本身也值得寻求专业帮助。",
+    "refs": "dsm nimh family"
+  },
+  {
+    "q": "消防员阿哲两周前出了一次很艰难的任务。最近他睡不踏实，听到警笛会发抖，今天主动说「我想找人聊聊，又怕是自己太敏感」。作为家人，你怎么回应？",
+    "opts": [
+      "“才过两周，这些反应挺常见的。咱们先等到满一个月，再决定要不要约人。”",
+      "“那我约几个一起出任务的同事，大家坐下来把当天的经过从头理一遍。”",
+      "“好，我陪你找人聊聊。今晚先替你把饭做好，明天我们再看看睡得怎么样。”",
+      "“你这阵子太累了。我替你跟队里说说你的情况，请他们给你调几次班。”"
+    ],
+    "a": 2,
+    "why": [
+      "你在帮他减轻担心，但他已经主动求助了，没必要用诊断时限来推迟支持。",
+      "同伴可以支持他，但一起详细复盘未必是他想要的。",
+      "你接住了他主动提出的需要，也给了今晚就用得上的帮助。",
+      "调班或许有用。先征得他的同意，再和同事谈个人情况。"
+    ],
+    "fb": "创伤后的早期反应很常见。症状持续的时间是评估线索，求助没有“等够一个月”的门槛。",
+    "refs": "asd nice pfa"
+  },
+  {
+    "q": "老周的女儿八年前意外离世。老周很少提起她，最近吃饭时却又多摆了一副碗筷。老伴问你「他一直没哭，是不是已经放下了？」你觉得哪句最合适？",
+    "opts": [
+      "“我也猜不准。你可以问问，他今天是想聊聊女儿，还是想有人一起坐一会儿。”",
+      "“可能是想给自己留个念想。既然他没提，咱们以后吃饭就尽量聊点别的。”",
+      "“这些年他一直撑着家，现在又多摆碗筷，多半是创伤后情感麻木的表现。”",
+      "“他可能在等咱们先开口。找个周末把旧照片翻出来，陪他好好哭一场吧。”"
+    ],
+    "a": 0,
+    "why": [
+      "你没有替老周解释这个动作，也给他留了说或不说的余地。",
+      "转移话题有时有帮助，但一直避开女儿，也可能让他以为家人不想听。",
+      "少哭和多摆一副碗筷都有不同含义，凭这两点判断情感麻木，证据不够。",
+      "看照片也许有意义。先问他愿不愿意，哭出来并非每个人都需要的目标。"
+    ],
+    "fb": "只看一个动作，很难知道他正在经历什么。可以从一次不带结论的询问开始，留意他自己的感受和日常生活。",
+    "refs": "family pfa dsm"
+  },
+  {
+    "q": "小雪的朋友在遇袭后第一次约她出门。走到餐厅门口，朋友突然停下说「里面人好多。我是不是又扫你兴了？」此刻小雪怎么说，更能帮朋友拿回选择权？",
+    "opts": [
+      "“怎么会呢！好不容易出来一次，我陪你进去坐五分钟，咱们再看要不要走。”",
+      "“没事，我懂。以后见面就都在我家，省得每次出来你还得担心这个。”",
+      "“你已经很勇敢了。跟我说说刚才是看到谁，还是听见什么了？我帮你找原因。”",
+      "“我很高兴见到你。咱们在外面站会儿、换个地方，或者回去，你想选哪个？”"
+    ],
+    "a": 3,
+    "why": [
+      "小目标可能有用，但这五分钟是你定的。她此刻还没说愿意进去。",
+      "换地点是个好办法。替她把今后的见面方式都定下来，就少了她自己的选择。",
+      "想弄清原因很自然。她此刻先在意的是有没有让你失望，可以先回应这份担心。",
+      "你先让她知道这次见面有意义，然后把当下的决定交回给她。"
+    ],
+    "fb": "同样是陪伴，可以先听听她当下的需要。朋友不必在餐厅门口安排练习，也不必追问遇袭的细节。",
+    "refs": "pfa family avoid nice"
+  }
 ];
 let score = 0, answered = 0;
 const quizEl = document.getElementById('quiz'), scoreEl = document.getElementById('quizScore');
@@ -166,7 +211,10 @@ QUESTIONS.forEach((item)=>{
       if(idx === item.a){ b.classList.add('sel-ok'); d.classList.add('ok'); score++; }
       else { b.classList.add('sel-no'); d.classList.add('no');
         row.querySelector('.q-btn[data-correct="1"]').classList.add('sel-ok'); }
-      d.querySelector('.q-fb').style.display = 'block';
+      const reason=document.createElement('strong');
+      reason.textContent=item.why[idx];
+      fbx.prepend(reason);
+      fbx.style.display='block';
       answered++;
       if(answered === QUESTIONS.length){
         scoreEl.style.display='block';
@@ -194,4 +242,97 @@ addEventListener('message', function (e) {
 </script>
 
 
-</body></html>
+<script>
+(()=>{const bar=document.querySelector('nav.top');function pin(){bar.classList.toggle('pinned',scrollY>8)}pin();window.addEventListener('scroll',pin,{passive:true})})();
+
+</script><dialog id="sourcesPanel" aria-labelledby="sourceTopic"><header><small>资料来源</small><h2 id="sourceTopic"></h2><button aria-label="关闭资料来源" type="button" autofocus>×</button></header><ol></ol></dialog><script>
+(()=>{
+ const db={"dsm": ["美国国家 PTSD 中心", "DSM-5 与 DSM-5-TR 的 PTSD 标准", "暴露途径、四组症状、时间、痛苦或功能损害、排除项及延迟表达", "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"], "who": ["世界卫生组织", "创伤后应激障碍（中文）", "常见表现、影响因素、支持与治疗", "https://www.who.int/zh/news-room/fact-sheets/detail/post-traumatic-stress-disorder"], "nimh": ["美国国家精神卫生研究所", "Post-Traumatic Stress Disorder", "症状、合并困难、儿童的表现与求助时机", "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"], "pfa": ["世界卫生组织等", "心理急救现场工作者指南", "先确认安全、尊重选择、倾听与实际帮助", "https://www.who.int/publications/i/item/9789241548205"], "nice": ["英国国家卫生与临床优化研究所", "PTSD 指南 NG116 · 建议", "早期支持与随访、避免强制性心理复盘、创伤聚焦治疗与用药", "https://www.nice.org.uk/guidance/NG116/chapter/recommendations"], "asd": ["美国国家 PTSD 中心", "急性应激障碍", "创伤后的早期反应与 3 天至 1 个月的时间范围", "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"], "ICD": ["世界卫生组织", "ICD-11 精神与行为障碍临床描述和诊断要求", "6B40 创伤后应激障碍、6B41 复杂性创伤后应激障碍", "https://www.who.int/publications/i/item/9789240077263"], "complex": ["美国国家 PTSD 中心", "复杂性 PTSD 的历史与定义", "ICD-11 与 DSM 的分类差异及自我组织方面的困难", "https://www.ptsd.va.gov/professional/treat/essentials/complex_ptsd.asp"], "children": ["美国国家 PTSD 中心", "儿童与青少年的创伤反应", "不同年龄的症状表达与评估", "https://ptsd.va.gov/professional/treat/specific/ptsd_child_teens.asp"], "sleep": ["美国国家 PTSD 中心", "睡眠问题与 PTSD", "噩梦、睡眠中断与日间影响", "https://www.ptsd.va.gov/understand/related/sleep_problems.asp"], "cog": ["Scott 等 · Psychological Bulletin · 2015", "PTSD 神经认知功能的定量荟萃分析", "注意、学习与记忆表现的群体研究", "https://pubmed.ncbi.nlm.nih.gov/25365762/"], "relate": ["美国国家 PTSD 中心", "PTSD 与家庭", "情感疏离、亲密关系及家庭支持", "https://www.ptsd.va.gov/professional/treat/specific/ptsd_family.asp"], "body": ["美国国家 PTSD 中心", "创伤、PTSD 与身体健康", "躯体健康与 PTSD 的关联及研究局限", "https://www.ptsd.va.gov/professional/treat/cooccurring/ptsd_physical_health.asp"], "pain": ["美国国家 PTSD 中心", "慢性疼痛与 PTSD", "两者共存与相互影响", "https://www.ptsd.va.gov/professional/treat/cooccurring/chronic_pain_guide.asp"], "harm": ["美国国家 PTSD 中心", "PTSD 与自杀风险", "风险因素与及时获得支持", "https://www.ptsd.va.gov/understand/related/suicide_ptsd.asp"], "safety": ["美国国家精神卫生研究所", "有关自杀的常见问题", "直接询问、安全陪伴与及时联系紧急服务", "https://www.nimh.nih.gov/health/publications/suicide-faq"], "family": ["美国国家 PTSD 中心", "如何支持患有 PTSD 的家人", "倾听、给对方空间、共同活动及照顾自己", "https://ptsd.va.gov/family/how_family_member.asp"], "help": ["美国国家 PTSD 中心", "如何应对创伤后的应激反应", "逐步恢复日常、社会支持、放松练习与求助", "https://www.ptsd.va.gov/gethelp/coping_stress_reactions.asp"], "ground": ["苏格兰国家医疗服务体系 · NHS inform", "感官着陆练习", "依次关注五种感官的 5-4-3-2-1 练习", "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/"], "breath": ["克利夫兰医学中心", "盒式呼吸的做法与注意事项", "四段缓慢计数的呼吸练习", "https://health.clevelandclinic.org/box-breathing-benefits"], "treat": ["美国国家 PTSD 中心", "认知加工治疗（CPT）", "留意创伤后的想法与自责，学习检视这些想法", "https://www.ptsd.va.gov/understand_tx/cognitive_processing.asp"], "avoid": ["美国国家 PTSD 中心", "回避与 PTSD", "短期回避与长期恢复的关系", "https://www.ptsd.va.gov/understand/what/avoidance.asp"], "vio": ["美国国家 PTSD 中心", "如何评估暴力风险", "不能仅凭 PTSD 诊断判断一个人是否危险", "https://www.ptsd.va.gov/professional/treat/cooccurring/assessing_risk_violence.asp"], "cn3": ["北京市人民政府 · 转引国家卫生健康委", "全国统一心理援助热线的服务安排", "中国大陆统一号码与各地服务安排", "https://www.beijing.gov.cn/ywdt/zybwdt/202412/t20241226_3973938.html"], "emergency": ["北京市通信管理局", "常用紧急救助及公益服务号码说明", "中国大陆报警及医疗急救服务", "https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html"], "psy": ["《中华人民共和国精神卫生法》", "第二十三条、第二十九条、第五十一条", "心理咨询、精神障碍诊断与心理治疗的职责边界", "https://www.jyg.gov.cn/yjj/zwxxgk/zc/zcfg/art/2023/art_117e685826354236bee728bbaed68e6e.html"], "whoTrauma": ["Kessler 等 · 2017", "世界精神卫生调查中的创伤与 PTSD", "不同情境的暴露和发病风险，供故事选材参考", "https://pubmed.ncbi.nlm.nih.gov/29075426/"], "prior": ["Kessler 等 · 1995", "美国全国共病调查中的 PTSD", "人群中创伤暴露及 PTSD 的流行病学研究", "https://pubmed.ncbi.nlm.nih.gov/7492257/"], "slow": ["Blue Mountain Center · 阿巴拉契亚州立大学收录", "4-8 Breath for Self-Calming", "按舒适的节奏延长呼气，计数长度可调整", "https://parent2parent.appstate.edu/sites/default/files/self-calming_breathing.pdf#page=1"], "pie": ["英国 NHS · Berkshire Healthcare", "Thoughts Workbook · 第 19 页", "用责任饼图梳理自责背后的不同因素", "https://www.berkshirehealthcare.nhs.uk/media/z24amemp/thoughts-workbook.pdf#page=19"]};
+ const dlg=document.getElementById('sourcesPanel'),list=dlg.querySelector('ol'),title=dlg.querySelector('h2');
+ const book='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+ const all=new Set();
+ function ref(el,keys,topic,mode='append',label='资料来源'){
+   if(!el)return;
+   const b=document.createElement('button');b.type='button';b.className='src-link';
+   b.innerHTML=book+'<span>'+label+'</span>';b.setAttribute('aria-haspopup','dialog');
+   b.setAttribute('aria-label',topic+' · '+label);
+   keys.split(' ').forEach(k=>all.add(k));
+   b.addEventListener('click',ev=>{
+     ev.stopPropagation();title.textContent=topic;list.replaceChildren();
+     for(const k of (keys==='*'?all:keys.split(' '))){
+       if(!db[k])continue;
+       const [org,documentTitle,about,url]=db[k],li=document.createElement('li');
+       const who=document.createElement('small'),a=document.createElement('a'),desc=document.createElement('p');
+       who.textContent=org;a.textContent=documentTitle;a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+       desc.textContent=about;li.append(who,a,desc);list.append(li);
+     }
+     dlg.querySelector('header small').textContent=keys==='*'?'参考文献 · '+list.children.length+' 项':'资料来源';
+     dlg.showModal();dlg.scrollTop=0;
+   });
+   el[mode](b);return b;
+ }
+ window.addCitation=ref;
+ dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+ window.addEventListener('keydown',e=>{if(dlg.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dlg.close()}},true);
+ const one=s=>document.querySelector(s);
+ const many=(s,cb)=>document.querySelectorAll(s).forEach(cb);
+ const put=(s,k,t,mode,label)=>ref(one(s),k,t,mode,label);
+ put('#reading .sub','dsm who nimh','认识创伤后应激障碍','after');
+ put('#gate','emergency cn3','紧急与心理支持','append','求助信息来源');
+ many('.quiz-item',(el,i)=>ref(el.querySelector('.q-fb'),QUESTIONS[i].refs,'第 '+(i+1)+' 题的解析'));
+ many('.sym-grid .flip',(el,i)=>{
+   const label=el.querySelector('h3').textContent;
+   const keys=['dsm','dsm nimh','dsm avoid','dsm treat','dsm sleep'][i];
+   ref(el.querySelector('.face.front .tag'),keys,label,'after');
+   ref(el.querySelector('.face.back .label'),keys,label+' · 专业说明','after')
+ });
+ put('#journey .note','dsm asd nimh','诊断标准与时间范围');
+ put('.formula .f-title','dsm','评估要点');
+ many('.diff-card',(el,i)=>ref(el,['asd dsm','ICD complex','children dsm nimh'][i],el.querySelector('h4').textContent));
+ put('.diff-foot','psy','专业诊断与处方');
+ const myths=['who nimh','dsm who nice','dsm who','vio','dsm nimh','family pfa','dsm','help who'];
+ const impact=['sleep nimh','cog dsm','relate avoid','body pain','nimh pain sleep harm safety','children nimh who'];
+ function adaptive(el,keys,getTitle){
+   if(!el)return()=>{};
+   let last=-1;
+   return i=>{
+     if(i===last&&el.querySelector('.src-link'))return;
+     last=i;
+     el.querySelector('.src-link')?.remove();ref(el,keys[i],getTitle(i));
+   }
+ }
+ if(one('#mythPool')){
+   [...myths,...impact].join(' ').split(' ').forEach(k=>all.add(k));
+   const lines=adaptive(one('#bmText'),myths,()=> '常见误解与解读');
+   document.addEventListener('echo-myth',ev=>lines(ev.detail));
+   const label=i=>one('#ig-copy-'+(i+1)+' h4').textContent;
+   const show=adaptive(one('.impact-head p'),impact,label);
+   const large=adaptive(one('.ig-dialog'),impact,label);
+   function refresh(){const i=Number(one('.ig-panel.is-open').dataset.id)-1;show(i);large(i)}
+   refresh();new MutationObserver(refresh).observe(one('.ig-gallery'),{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
+ }
+ put('#help-others .sec-head','pfa safety emergency','陪伴与安全边界');
+ const advice=['pfa help','family pfa','family help','family help','family nice','family','pfa family','pfa','help family','pfa safety','pfa family','nice pfa'];
+ many('.guidance details',(el,i)=>ref(el.querySelector('p'),advice[i],el.querySelector('summary').textContent.trim()));
+ many('.tool-panel',(el,i)=>ref(el.querySelector('.sub'),i?'breath help':'ground','自助练习 · '+(i?'盒式呼吸':'感官着陆')));
+ many('.tool-grid .tool',(el,i)=>ref(el,['pfa help','help nimh','treat','family help'][i],el.querySelector('h4').textContent));
+ put('#companion .disclaim','safety emergency cn3','演示与紧急求助');
+ many('.help-banner p',(el,i)=>ref(el,['dsm nice who nimh ground breath','psy pfa','safety emergency cn3'][i]||'nice safety','何时求助'));
+ if(one('#companion'))'dsm sleep help safety emergency cn3 treat avoid pfa family nimh nice ground breath slow relate psy'.split(' ').forEach(k=>all.add(k));
+ put('.trail-notes .ss-foot','whoTrauma prior dsm','故事选材');
+ put('.trail .game-note','help pfa nice treat who','关卡与复原主题','after');
+ put('#startSub','whoTrauma dsm','故事情境的选取','after');
+ put('.end-text p','help who','复原与支持','after');
+ if(one('#skillBox')){
+   const groups=['breath help pfa slow','ground slow help','avoid family help slow','treat pie help slow','cn3 nice psy family slow'];
+   groups.join(' ').split(' ').forEach(k=>all.add(k));
+   const info=adaptive(one('#battlePanel'),groups,i=>'第 '+(i+1)+' 关 · 应对卡的参考资料');
+   const dialogInfo=adaptive(one('#dlgBox'),groups,i=>'第 '+(i+1)+' 关 · 支持方法');
+   const monitor=()=>{const i=Math.max(0,Number((one('#lvlName').textContent.match(/第 (\d)/)||[])[1]||1)-1);info(i);dialogInfo(i)};
+   monitor();new MutationObserver(monitor).observe(one('#lvlName'),{childList:true,subtree:true,characterData:true});
+ }
+ put('.canopy-contact','emergency cn3 safety','求助信息','append','求助信息来源');
+ put('.map-sources','*','本页资料来源','append','本页资料来源');
+})();
+</script></body></html>

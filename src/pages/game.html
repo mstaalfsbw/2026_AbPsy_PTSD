@@ -4,33 +4,208 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>像素闯关体验 · 走出回声</title>
 <!--@shared-css@-->
-</head>
+<style>
+/* A single continuous pixel landscape, from the story menu to the last clearing. */
+.trail{position:relative;width:min(1080px,92%);margin:clamp(18px,3vw,44px) auto 60px}
+.trail .page-hero{
+ position:relative;isolation:isolate;padding:0 5%;height:clamp(240px,23vw,322px);
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;
+ border-radius:24px 24px 0 0;color:#fffbe9;overflow:hidden;
+ background:linear-gradient(92deg,#102c23e8 0%,#102c239f 38%,#102c2312 76%),url('media/woodland.png') 50% 59%/cover
+}
+:root[data-theme=dark] .trail .page-hero{background-image:linear-gradient(95deg,#0b211df5,#0d2a20b8 42%,#071e2561),url('media/woodland.png')}
+.trail .page-hero .crumb{color:#ebf3ce;font-size:12px;font-weight:500;letter-spacing:.19em}
+#heroTitle{line-height:1.45;font-size:clamp(24px,2.55vw,39px);text-shadow:0 1px 9px #0c2a1855;max-width:78%}
+.trail-stages{list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px;color:#f5f6de;margin:14px 0 0;padding:0}
+.trail-stages li+li::before{content:"";display:inline-block;vertical-align:middle;width:16px;height:1px;background:#dbe7af99;margin-right:10px}
+#walker{position:absolute;left:71%;bottom:6%;width:42px;image-rendering:pixelated;filter:drop-shadow(1px 3px 0 #20302450)}
+.glints{position:absolute;inset:0;pointer-events:none}
+.glints i{position:absolute;top:25%;left:74%;width:4px;height:4px;background:#fff9b1;box-shadow:0 0 9px 2px #ffeb81;animation:drift 4s ease-in-out infinite alternate}
+.glints i:nth-child(2){top:40%;left:63%;animation-delay:-2s}
+.glints i:nth-child(3){top:83%;left:48%;animation-delay:-1s}
+.glints i:nth-child(4){top:68%;left:83%;animation-delay:-3s}
+.glints i:nth-child(5){top:14%;left:33%;animation-delay:-3.5s}
+@keyframes drift{from{opacity:.18;transform:translateY(1px)}to{opacity:1;transform:translate(-7px,-29px)}}
+.trail .game-shell{max-width:none;border:1px solid var(--line);background:var(--panel);border-radius:0 0 24px 24px;box-shadow:0 12px 34px #0e321408;outline:none}
+.trail:has(.start-screen.hidden){max-width:930px;margin-top:12px}
+.trail:has(.start-screen.hidden) .page-hero,.game-shell:has(.start-screen:not(.hidden)) :is(.game-hud,.game-levelbar,#gameCanvas,.touch-ctrl){display:none}
+.trail:has(.start-screen.hidden) .game-shell{border-radius:20px}
+.start-screen:not(.hidden){display:grid;position:relative;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;padding:30px 4.7% 38px;overflow:visible}
+.ss-title,.ss-sub{grid-column:1/-1}
+.ss-title{font-size:clamp(21px,1.65vw,26px);font-weight:600;line-height:1.5}
+.ss-sub{font-size:14px;margin:0 0 11px;line-height:1.75}
+.cause-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;cursor:pointer;padding:21px 22px 24px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,var(--panel));border-radius:16px;transition:background-color .25s,transform .25s,border-color .25s}
+.cause-card small{position:absolute;right:22px;top:23px;color:var(--ink-soft);font:italic 16px Georgia,serif}
+.cause-card .line-icon{width:28px;height:28px;color:var(--accent);margin-bottom:7px;stroke-width:1.4}
+.cause-card b{font:600 18px/1.4 var(--serif)}
+.cause-card span{font:400 14px/1.75 var(--sans);line-height:1.75}
+.trail .cause-card:is(:hover,:focus-visible){background:var(--muted);border-color:var(--stem);transform:translateY(-3px);box-shadow:0 5px 18px #3047220a}
+.trail-notes,.trail .game-note,.trail .key-tips{max-width:none;font-size:13px;line-height:1.86;color:var(--ink-soft);padding:0 4px}
+.trail-notes summary{cursor:pointer;color:var(--accent);font-weight:600;margin-bottom:6px}
+.trail-notes .ss-foot{font-size:13px}
+.trail .key-tips{justify-content:flex-start;gap:5px 16px;margin:21px auto 14px}
+.key-tip{border:none;padding:0;background:none;line-height:1.9}
+.key-tip b{display:inline-block;letter-spacing:1px;padding:0 6px;border-radius:4px;background:var(--panel);box-shadow:0 2px 0 var(--line)}
+.trail .game-note{border-top:1px solid var(--line);padding-top:15px}
+.trail .game-levelbar{padding:14px 22px;background:var(--muted);gap:4px 10px}
+.game-hud{padding:11px 22px;gap:13px}
+.lvl-name{font-size:15px;color:var(--ink)}
+.game-hud .hp-bar,.b-track{height:7px}
+.item-strip{gap:10px;color:var(--accent)}
+.item-strip .it{opacity:.38}
+.lvl-dot{width:8px;height:8px}
+.trail .pov-tag{padding:0;border:none}
+#gameCanvas{image-rendering:pixelated}
+.trail .stage:has(.stage-overlay.show) .stage-overlay{position:relative;padding:0;overflow:visible;background:var(--panel)}
+.trail :is(.dlg-box,.battle-panel){border:none;border-radius:0;padding:20px 26px;background:var(--panel);max-height:none;overflow:visible}
+.dlg-box{cursor:pointer;position:relative;padding-right:130px!important}
+.dlg-name{font:600 17px/1.5 var(--serif)}
+.dlg-text{line-height:1.72;min-height:3.44em}
+.trail .dlg-next,.trail .ending .restart{background:var(--accent);border:0;color:var(--on-accent);padding:10px 24px}
+.dlg-next{position:absolute;right:24px;bottom:22px;margin:0}
+.trail .dlg-next:is(:hover,:focus-visible){background:var(--ink);color:var(--bg)}
+.trail .b-fill.fo{background:var(--petal)}
+.trail .skill{background:var(--bg);padding:11px 14px}
+.trail .skill .sn{color:var(--accent)}
+.skill .sd{font-size:13px}
+.trail .tc-btn{min-width:96px;touch-action:none;background:var(--muted);color:var(--ink)}
+.trail .tc-btn:active{color:var(--on-accent);background:var(--accent)}
+.trail:has(.ending.show) :is(.stage,.touch-ctrl,.game-hud,.key-tips){display:none}
+.trail:has(.stage-overlay.show) .touch-ctrl{display:none}
+@media(max-width:850px){
+ .start-screen:not(.hidden){gap:10px;padding:23px}
+ .cause-card{padding:16px}
+ .cause-card b{font-size:16px}
+ .game-hud{flex-wrap:wrap;gap:9px}
+ #heroTitle{font-size:clamp(21px,3vw,25px)}
+ .trail-stages{gap:6px;font-size:12px}
+ .trail-stages li+li::before{width:9px;margin-right:6px}
+}
+@media(max-width:680px){
+ .trail{max-width:540px;margin:14px auto 40px;width:93%}
+ .trail .page-hero{height:224px;border-radius:18px 18px 0 0;padding:0 6%;background-position:60% 48%}
+ #heroTitle{max-width:10.5em;font-size:clamp(22px,5.95vw,30px);text-wrap:balance;margin-bottom:5px}
+ .trail-stages{display:none}
+ .trail .page-hero .crumb{font-size:11px}
+ #walker{width:32px;left:76%;bottom:9%}
+ .start-screen:not(.hidden){grid-template-columns:1fr;padding:20px 16px 22px}
+ .ss-title{font-size:19px;letter-spacing:.025em}
+ .ss-sub{font-size:13px;margin-bottom:3px;line-height:1.65}
+ .cause-card{display:grid;grid-template-columns:27px 1fr;gap:5px 11px;padding:15px 13px}
+ .cause-card .line-icon{grid-row:span 2;margin:0;width:24px;height:24px}
+ .cause-card small{right:15px;top:15px;font-size:14px}
+ .cause-card span{grid-column:2;font-size:13px;line-height:1.63}
+ .trail .game-levelbar,.trail .game-hud{padding:11px 14px}
+ .lvl-name{font-size:14px}
+ .game-hud{font-size:12px}
+ .item-strip{margin-right:auto;gap:5px}
+ .item-strip .line-icon{width:16px;height:16px}
+ .pov-tag{font-size:11px}
+ .trail .game-hud .hp-bar{min-width:30%;max-width:55%}
+ .trail .dlg-box,.trail .battle-panel{padding:16px 15px!important;font-size:14px}
+ .dlg-name{font-size:16px}
+ .dlg-text{min-height:5em}
+ .dlg-next{position:static;display:block;margin:10px 0 0 auto}
+ .b-skills{grid-template-columns:1fr}
+ .b-log{font-size:13px;line-height:1.6}
+ .key-tip{font-size:12px}
+}
+.no-motion .glints{display:none}
+.no-motion .cause-card{transform:none!important}
+@media(max-width:680px){
+ #heroTitle{white-space:pre-line;max-width:100%;font-size:clamp(17px,5.2vw,29px);line-height:1.65}
+}
+@media(min-width:681px){
+ .stage:has(.stage-overlay.show) #gameCanvas{max-height:clamp(185px,calc(100svh - 355px),450px);object-fit:cover;object-position:50% 100%}
+
+}
+@media(max-width:680px) and (max-height:610px){
+ .stage:has(.stage-overlay.show) #gameCanvas{max-height:124px;object-fit:cover;object-position:50% 100%}
+ .trail .game-levelbar,.trail .game-hud{padding-block:7px}
+ .trail .dlg-box{padding:11px 14px!important}
+ .dlg-text{min-height:2em}
+}
+.trail .skill .sn{display:flex;align-items:center;gap:7px}
+.trail .skill .line-icon{width:18px;height:18px}
+
+
+/* Forest arena. The canvas crop stays centered on the ground in either orientation. */
+.playfield{position:relative;isolation:isolate;overflow:hidden}
+.playfield .b-bars{display:none}
+.trail .game-shell:has(.duel){overflow:clip}
+.trail .duel .playfield{position:sticky;top:var(--nav-height);z-index:4;height:clamp(178px,calc(100svh - 455px),320px);background:#19372b}
+.trail .stage.duel .playfield #gameCanvas{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 83.809524%}
+.trail .duel .b-bars{display:block;position:absolute;inset:0;margin:0;pointer-events:none}
+.duel .b-bar{position:absolute;bottom:var(--above);left:var(--x);transform:translateX(-50%);width:clamp(108px,17%,143px);
+  background:rgba(13,34,28,.93);color:#fffaf0;box-shadow:0 2px 0 #0d261c6e,0 4px 12px #061d181c;
+  border:1px solid #fffcd167;border-radius:7px;padding:6px 9px 8px;font-variant-numeric:tabular-nums}
+.duel .b-bar:after{position:absolute;content:"";left:calc(50% - 4px);bottom:-5px;
+  width:8px;height:8px;transform:rotate(45deg);background:#142d23;border-bottom:1px solid #fffcd167;border-right:1px solid #fffcd167}
+.duel .hero-life{--fill:#b9f283;--x:27%;--above:var(--hero-top)}
+.duel .foe-life{--fill:#ff9365;--x:73%;--above:var(--foe-top)}
+.duel .b-bar .lb{justify-content:flex-start;align-items:center;gap:6px;line-height:1.25;font-size:13px;color:#fffdeb;margin:0 0 5px;font-weight:600}
+.duel .lb svg{width:12px;height:12px;fill:var(--fill);shape-rendering:crispEdges}
+.duel .lb b{font:700 15px/1 Consolas,monospace;margin-left:auto;color:var(--fill)}
+.duel .b-track{height:8px;border-radius:2px;position:relative;background:#ffffff35}
+.duel .b-track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#0b211b80 calc(10% - 1px),#0b211b80 10%)}
+.duel .b-track .b-fill{background:var(--fill);border-radius:1px;box-shadow:inset 0 -2px #10181022;transition:width .3s ease-out}
+.duel .points{position:absolute;top:66%;opacity:0;font:900 clamp(19px,2.2vw,26px)/1 Consolas,monospace;
+ color:#ffcc92;text-shadow:-1.5px -1.5px #302116,1.5px 1.5px #302116,1.5px -1.5px #302116,-1.5px 1.5px #302116,0 3px 0 #291d16;transform:translate(-50%,-50%)}
+.points.mine{left:39%}.points.theirs{left:61%}
+.points.pop{animation:points-up .55s ease-out both}
+.points.gain{color:#cbff98}
+@keyframes points-up{
+ 0%{opacity:1;transform:translate(-50%,25%) scale(.74)}
+ 22%{opacity:1;transform:translate(-50%,-35%) scale(1.16)}
+ 70%{opacity:1;transform:translate(-50%,-76%)}
+ 100%{opacity:0;transform:translate(-50%,-122%)}
+}
+.trail .duel .battle-panel{padding:13px 24px}
+.trail .duel .b-log{min-height:3.5em;line-height:1.65;margin:0 0 10px;white-space:normal}
+.trail .duel .skill:disabled{opacity:.7}
+.trail .duel .skill.chosen{opacity:1;background:var(--muted);border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.trail .duel .skill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trail .duel .skill{scroll-margin-top:calc(var(--nav-height) + 230px);scroll-margin-bottom:12px}
+@media(max-width:680px){
+ .trail .duel .playfield{height:clamp(147px,26svh,194px)}
+ .duel .points{top:71%}
+ .duel .b-bar{padding:5px 7px 7px;width:clamp(98px,32%,122px)}
+ .duel .b-bar .lb{font-size:12px}
+ .duel .lb b{font-size:14px}
+ .duel .b-track{height:6px}
+ .trail .duel .battle-panel{padding:12px!important}
+ .trail .duel .b-log{min-height:3.4em;line-height:1.55}
+ .trail .duel .skill{padding:10px 12px}
+}
+@media(max-height:490px){
+ .trail .duel .playfield{height:129px;position:relative;top:0}
+ .duel .b-bar{padding-block:4px 6px}
+}
+
+</style></head>
 <body id="game-top">
 
-<nav class="top">
-  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
-  <a class="link homebtn" href="index.html">⌂ 主页</a>
+<nav class="top" aria-label="网站导航">
+  <a class="logo" href="index.html"><svg viewBox="-40 -40 80 80" class="brand-flower" aria-hidden="true"><path fill="var(--petal)" d="M-8-24Q-5-37 12-34C29-36 27-22 34-16S33-3 36 6Q36 21 14 24C8 24 3 37-7 34Q-29 34-30 20C-40 15-36-1-36-8Q-33-23-20-22Q-15-27-8-24"/><g transform="rotate(0)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(24)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(48)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(72)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(96)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(120)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(144)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(168)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(192)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(216)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(240)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(264)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(288)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(312)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(336)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><ellipse rx="8.6" ry="7.6" fill="#201b17"/><circle r="3" fill="var(--stem)"/></svg><strong>走出回声</strong><small>PTSD 互动科普</small></a>
+  <a class="link homebtn" href="index.html">首页</a>
   <a class="link" href="science.html">回声图鉴</a>
   <a class="link" href="manual.html">助人自助手册</a>
-  <a class="link hot active" href="game.html">闯关体验</a>
+  <a class="link hot active" aria-current="page" href="game.html">闯关体验</a>
 </nav>
 
-<header class="page-hero">
-  <span class="crumb">PART 03</span>
-  <h1 id="heroTitle">像素闯关：从创伤应激，走向复原与整合</h1>
-  <p id="heroDesc">先选择一个「夜晚」作为故事的开始，然后在每一关里勇敢对抗它，对应走过康复的五个阶段：重建安全 → 稳住警报 → 松动回避 → 松动自责 → 求助与整合。让我们一起等待长夜褪去的黎明。</p>
-</header>
+<main class="trail"><header class="page-hero">
+  <span class="crumb">PART 03 &nbsp; / &nbsp; 像素闯关</span>
+  <h1 id="heroTitle">从创伤应激，走向复原与整合</h1>
+  
+<ol class="trail-stages"><li>重建安全</li><li>稳住警报</li><li>松动回避</li><li>松动自责</li><li>求助与整合</li></ol>
+    <canvas width="10" height="14" id="walker" aria-hidden="true"></canvas>
+    <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></header>
 
-<div class="key-tips" id="keyTips">
-  <span class="key-tip"><b>← →</b> / <b>A D</b> 移动</span>
-  <span class="key-tip">靠近怪兽触发剧情 · 点击对话框推进</span>
-  <span class="key-tip">战斗中每张应对卡都写了具体步骤 · 本关有效的方法不止一种</span>
-</div>
-
-<div class="game-shell">
+<div class="game-shell" tabindex="-1">
   <div class="game-levelbar">
     <span class="lvl-name" id="lvlName">第 1 / 5 关 · 回响洞窟</span>
     <span class="lvl-progress" id="lvlProgress">目标：向右前进，靠近黑暗中的影子触发剧情</span>
+    <button id="gameMusic" type="button" aria-pressed="true" aria-label="暂停游戏音乐" title="暂停游戏音乐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l5-5v14l-5-5H3z"/><path class="sound-on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="sound-off" d="m16 9 6 6m0-6-6 6"/></svg><span>游戏音乐</span></button>
   </div>
   <div class="game-hud">
     <span class="hud-label" id="hudLabel">心灵之光（亮度）</span>
@@ -42,41 +217,44 @@
   </div>
 
   <div class="stage">
-    <canvas id="gameCanvas" width="880" height="420"></canvas>
+    <div class="playfield">
+      <canvas id="gameCanvas" width="880" height="420"></canvas>
+      <div class="b-bars">
+        <div class="b-bar hero-life" role="meter" aria-label="你的生命值" aria-valuemin="0" aria-valuemax="100">
+          <div class="lb"><svg viewBox="0 0 11 10" aria-hidden="true"><path d="M1 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1H9v1H8v1H7v1H4V9H3V8H2V7H1V6H0V2h1z"/></svg><span>你</span><b id="meHpTxt">100</b></div>
+          <div class="b-track"><div class="b-fill me" id="meHpBar"></div></div>
+        </div>
+        <div class="b-bar foe-life" role="meter" aria-labelledby="foName" aria-valuemin="0" aria-valuemax="100">
+          <div class="lb"><span id="foName">怪兽</span><b id="foHpTxt">100</b></div>
+          <div class="b-track"><div class="b-fill fo" id="foHpBar"></div></div>
+        </div>
+        <span class="points mine" aria-hidden="true"></span><span class="points theirs" aria-hidden="true"></span>
+      </div>
+    </div>
     <div class="start-screen" id="startScreen">
-      <div class="ss-title" id="startTitle">选择你的故事 · 这段旅程从哪个夜晚开始？</div>
+      <h2 class="ss-title" id="startTitle">这段旅程从哪个夜晚开始？</h2>
       <div class="ss-sub" id="startSub">PTSD 常见的诱因之一，将作为你在接下来 5 个康复阶段中的「那个夜晚」。你可以随时重新开始换一个故事。</div>
-      <button class="cause-card" data-cause="car"><b>🚗 一场车祸</b><span>你亲历了一场严重车祸，刹车声与车灯的记忆至今没有散去。</span></button>
-      <button class="cause-card" data-cause="witness"><b>🏢 目睹一场事故</b><span>你亲眼目睹了一场严重的意外，那些画面在闭眼时反复播放。</span></button>
-      <button class="cause-card" data-cause="loss"><b>🕯️ 亲人骤然离世</b><span>你最亲近的人毫无预兆地离开了，你连一句告别都没来得及说。</span></button>
-      <div class="ss-foot">* 三个起点依据创伤流行病学研究（Kessler et al., 1995, 美国国家共病调查 NCS；WHO 世界心理健康调查）中「暴露率高 × 发病概率高」的常见创伤类型——亲人骤逝、目击死亡或严重伤害、交通事故，并结合课堂演示的适宜性选取（战场、性暴力等类型未纳入）。</div>
+      <button class="cause-card" data-cause="car"><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 10l2-5h12l2 5M4 10h16l1 3v5H3v-5ZM4 18v2h3v-2m10 0v2h3v-2M6 14h2m8 0h2M2 9l2 1m16 0 2-1"/></svg><small aria-hidden="true">01</small><b>一场车祸</b><span>你亲历了一场严重车祸，刹车声与车灯的记忆至今没有散去。</span></button>
+      <button class="cause-card" data-cause="witness"><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 12Q6 5 12 5T22 12Q18 19 12 19T2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><small aria-hidden="true">02</small><b>目睹一场事故</b><span>你亲眼目睹了一场严重的意外，那些画面在闭眼时反复播放。</span></button>
+      <button class="cause-card" data-cause="loss"><svg class="line-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M9 7C9 5 11 4 12 2C13 4 15 5 15 7A3 3 0 1 1 9 7ZM8 12h8v9H8ZM5 21h14M8 15Q10 14 12 15T16 15"/></svg><small aria-hidden="true">03</small><b>亲人意外离世</b><span>你最亲近的人在意外中离开了，你连一句告别都没来得及说。</span></button>
+      
     </div>
     <div class="stage-overlay" id="overlay">
       <div class="dlg-box" id="dlgBox" style="display:none">
         <div class="dlg-name" id="dlgName"></div>
-        <div class="dlg-text" id="dlgText"></div>
-        <button class="dlg-next" id="dlgNext">继续 ▸</button>
+        <div class="dlg-text" id="dlgText" aria-live="polite" aria-atomic="true"></div>
+        <button class="dlg-next" id="dlgNext">继续</button>
       </div>
       <div class="battle-panel" id="battlePanel" style="display:none">
-        <div class="b-bars">
-          <div class="b-bar">
-            <div class="lb"><span>你 · 生命值</span><span id="meHpTxt">100</span></div>
-            <div class="b-track"><div class="b-fill me" id="meHpBar"></div></div>
-          </div>
-          <div class="b-bar">
-            <div class="lb"><span id="foName">怪兽</span><span id="foHpTxt">100</span></div>
-            <div class="b-track"><div class="b-fill fo" id="foHpBar"></div></div>
-          </div>
-        </div>
-        <div class="b-log" id="bLog"></div>
+        <div class="b-log" id="bLog" role="status"></div>
         <div class="b-skills" id="skillBox"></div>
       </div>
     </div>
   </div>
 
   <div class="touch-ctrl">
-    <button class="tc-btn" id="btnL">◀</button>
-    <button class="tc-btn" id="btnR">▶</button>
+    <button class="tc-btn" id="btnL" aria-label="向左走">◀</button>
+    <button class="tc-btn" id="btnR" aria-label="向右走">▶</button>
   </div>
 
   <div class="ending" id="ending">
@@ -101,7 +279,7 @@
       <g>
         <ellipse cx="470" cy="332" rx="17" ry="6" fill="#00000022"></ellipse>
         <circle cx="470" cy="278" r="10" fill="#4a4a52"></circle>
-        <path d="M460 290 Q470 286 480 290 L478 318 Q470 322 462 318 Z" fill="#5d7bb0"></path>
+        <path d="M460 290 Q470 286 480 290 L478 318 Q470 322 462 318 Z" fill="#ed7941"></path>
         <line x1="462" y1="318" x2="459" y2="332" stroke="#4a4a52" stroke-width="5" stroke-linecap="round"></line>
         <line x1="478" y1="318" x2="481" y2="332" stroke="#4a4a52" stroke-width="5" stroke-linecap="round"></line>
         <line x1="462" y1="296" x2="455" y2="308" stroke="#4a4a52" stroke-width="4" stroke-linecap="round"></line>
@@ -119,47 +297,58 @@
   </div>
 </div>
 
-<p class="game-note" id="gameNote">* 五个阶段参考创伤治疗中「稳定化 → 记忆加工 → 联结与整合」的康复路径简化而成；怪兽与情境为教学化示意，不对应任何真实个案；现实中的恢复节奏因人而异，反复与停滞都是旅程的一部分；五个阶段不是必须按顺序完成的关卡。</p>
+<div class="key-tips" id="keyTips">
+  <span class="key-tip"><b>← →</b> / <b>A D</b> 移动</span>
+  <span class="key-tip">靠近怪兽触发剧情 · 点击对话框推进</span>
+  <span class="key-tip">战斗中每张应对卡都写了具体步骤 · 本关有效的方法不止一种</span>
+</div>
 
-<section class="sm-sec">
-  <div class="sm-head">
-    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
-    <span class="sm-hint">点击站点进入</span>
-  </div>
+<details class="trail-notes"><summary>旅程说明与参考依据</summary><p id="heroDesc">先选择一个「夜晚」作为故事的开始，然后在每一关里勇敢对抗它，对应走过康复的五个阶段：重建安全 → 稳住警报 → 松动回避 → 松动自责 → 求助与整合。让我们一起等待长夜褪去的黎明。</p><div class="ss-foot">三个故事参考创伤流行病学调查编写，均为虚构。丧亲情节采用意外死亡的情境。一次事件不能决定一个人是否患有 PTSD。</div></details><p class="game-note" id="gameNote">* 五关是本站为学习应对方法设计的故事，分数、道具与过关顺序不对应临床疗程或实际疗效；怪兽与情境为教学化示意，不对应任何真实个案；现实中的恢复节奏因人而异，反复与停滞都是旅程的一部分；五个阶段不是必须按顺序完成的关卡。</p>
+
+</main><section class="sm-sec" aria-label="站点地图">
+  <div class="sm-head"><h2>站点地图<span class="map-tagline"> · 从看懂，到陪伴，再到复原</span></h2></div>
   <div class="map">
-    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <span class="map-stamp" aria-hidden="true">ECHO / 00—03</span>
     <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
-      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
-      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
-      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
-      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
-      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+      <path class="contour" d="M-20 60C80 30 108 87 200 54S248 24 308 26"/>
+      <path class="contour" d="M-20 96C90 68 126 115 219 81S266 57 314 63"/>
+      <path class="contour" d="M905 383C1010 343 1090 394 1220 330"/>
+      <path class="contour" d="M887 418C1034 365 1120 425 1220 365"/>
+      <path class="route" d="M25 201Q80 214 150 214C275 214 321 177 450 177S614 223 750 223S926 186 1050 186Q1125 186 1175 201"/>
+      <path class="route-end" d="M1168 192l12 10-15 5z"/>
     </svg>
-    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+    <div class="spot" style="--x:12.5%;--y:53.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">01</span>
+      <div class="spot-card">
+        <span class="no">PART 00</span>
+        <span class="name">出发 · 互动小测</span>
+        <ul class="items"><li>把自己放进四个情境</li><li>试试会怎样回应朋友</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:37.5%;--y:44.25%">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="spot-card">
+        <span class="no">PART 01</span>
         <span class="name">看懂 · 回声图鉴</span>
-        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
-      </span>
-    </a>
-    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+        <ul class="items"><li>诊断标准与时间轴</li><li>常见误解与真实影响</li></ul>
+      </div>
+    </div>
+    <div class="spot" style="--x:62.5%;--y:55.75%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">02</span>
+      <div class="spot-card">
+        <span class="no">PART 02</span>
         <span class="name">陪伴 · 助人自助手册</span>
-        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
-      </span>
-    </a>
-    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+        <ul class="items"><li>如何陪伴身边的人</li><li>安抚自己的小技巧</li></ul>
+      </div>
+    </div>
+    <div aria-current="step" class="spot here up" style="--x:87.5%;--y:46.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">03</span>
-        <span class="name">复原 · 像素闯关</span>
-        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
-      </span>
-    </a>
+      <div class="spot-card">
+        <span class="no">PART 03<em>你在这里</em></span>
+        <span class="name">复原 · 闯关体验</span>
+        <ul class="items"><li>选择故事，走过五关</li><li>练习不同的应对方法</li></ul>
+      </div>
+    </div>
     <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
       <circle cx="20" cy="19" r="14"/>
       <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
@@ -217,18 +406,18 @@ function CP(){ return COPY[curTheme()]; }
 const COPY = {
   light: {
     guide: "守雨人",
-    heroTitle: "像素闯关：雨会停，而一路积攒的东西会留下",
+    heroTitle: "雨会停，而一路积攒的东西会留下",
     heroDesc: "先选择一场「大雨」作为故事的开始，然后在每一关里积攒用得上的雨具，对应走过康复的五个阶段：重建安全 → 稳住警报 → 松动回避 → 松动自责 → 求助与整合。让我们一起等待云销雨霁的那一天。",
     tips: ["<b>← →</b> / <b>A D</b> 移动", "靠近雨里的影子触发剧情 · 点击对话框推进", "战斗中每张应对卡都写了具体步骤 · 本关有效的方法不止一种"],
     hudLabel: "积攒的道具",
-    startTitle: "选择你的故事 · 这场大雨是从哪里开始的？",
+    startTitle: "这场大雨是从哪里开始的？",
     startSub: "PTSD 常见的诱因之一，会化为你接下来 5 个阶段里的「那场大雨」。你可以随时重新开始，换一个故事。",
     causes: {
       car: ["🚗 一场车祸之后", "那场车祸像一场没停过的雨。你至今记得刹车声、车灯，和雨刷来回刮的声音。"],
       witness: ["🏢 目睹一场事故之后", "你亲眼看见那场意外。从那以后，天一阴，那些画面就跟着雨一起落下来。"],
-      loss: ["🕯️ 亲人骤然离世之后", "最亲近的人毫无预兆地离开。那几天的雨，好像一直没有停过。"]
+      loss: ["🕯️ 亲人意外离世之后", "最亲近的人在意外中离开。那几天的雨，好像一直没有停过。"]
     },
-    note: "* 五个阶段参考创伤治疗中「稳定化 → 记忆加工 → 联结与整合」的康复路径简化而成；雨、道具与情境为叙事化的教学示意，不对应任何真实个案；现实中的恢复节奏因人而异，反复与停滞都是旅程的一部分；五个阶段不是必须按顺序完成的关卡。",
+    note: "* 五关是本站为学习应对方法设计的故事，分数、道具与过关顺序不对应临床疗程或实际疗效；雨、道具与情境为叙事化的教学示意，不对应任何真实个案；现实中的恢复节奏因人而异，反复与停滞都是旅程的一部分；五个阶段不是必须按顺序完成的关卡。",
     endTitle: "雨停了。",
     endBody: "画面里不再是「淋在那场雨里的我」，而是一个正往前走的<b>你</b>。视角从第一人称切换到第三人称，是一种隐喻：当你能「看见自己」而不是「活在画面里」，那场雨就从淹没你的东西，变成了你走过的路。你身上还带着一路攒下的雨靴、雨衣、围巾、雨伞——和最后一盏自己点亮的灯。",
     walkGoal: "目标：向右前进，靠近雨里的影子触发剧情",
@@ -243,18 +432,18 @@ const COPY = {
   },
   soft: {
     guide: "园丁",
-    heroTitle: "像素闯关：从一粒种子，到一次开花",
+    heroTitle: "从一粒种子，到一次开花",
     heroDesc: "先选择一颗「种子」作为故事的开始，然后在每一关里耐心照料它，对应走过康复的五个阶段：重建安全 → 稳住警报 → 松动回避 → 松动自责 → 求助与整合。让我们一起期待花朵绽放的那一天。",
     tips: ["<b>← →</b> / <b>A D</b> 移动", "靠近杂草或虫害触发剧情 · 点击对话框推进", "战斗中每张应对卡都写了具体步骤 · 本关有效的方法不止一种"],
     hudLabel: "小苗的状态",
-    startTitle: "选择你的故事 · 这颗种子是从哪里来的？",
+    startTitle: "这颗种子是从哪里来的？",
     startSub: "PTSD 常见的诱因之一，会化为你手里这颗需要悉心养育的种子。你可以随时重新开始，换一个故事。",
     causes: {
       car: ["🚗 车祸之后的路边", "一场车祸之后，你在散落的车灯碎片旁，捡到一颗被雨水打湿的种子。"],
       witness: ["🏢 事故之后的街角", "你目睹了那场意外。很久以后，在封路的花坛边，你捡到一颗没人管的种子。"],
       loss: ["🕯️ TA 留下的花盆", "亲人离开后，你在 TA 留下的花盆里，发现一颗干瘪却还活着的种子。"]
     },
-    note: "* 五个阶段参考创伤治疗中「稳定化 → 记忆加工 → 联结与整合」的康复路径简化而成；种子、花与虫害为叙事化的教学示意。「创伤后成长」指在重大逆境后出现的积极心理变化（Tedeschi & Calhoun, 1996），它不美化创伤，也不要求每个人都必须成长。",
+    note: "* 五关是本站为学习应对方法设计的故事，分数、道具与过关顺序不对应临床疗程或实际疗效；种子、花与虫害为叙事化的教学示意。「创伤后成长」指在重大逆境后出现的积极心理变化（Tedeschi & Calhoun, 1996），它不美化创伤，也不要求每个人都必须成长。",
     endTitle: "花开了。",
     endBody: "从一粒种子，到发芽、抽枝、吐叶、花蕾，最后开成一朵自己的花。有些人会把这段变化称为「<b>创伤后成长</b>」：不是没受过伤，也不是要感谢伤害，而是在伤过之后，长出了新的部分。但它不是必须完成的关卡，没有这种变化也值得被尊重。视角从第一人称切到第三人称，是因为你终于能「看见自己」，而不只是「活在经历里」。",
     walkGoal: "目标：向右前进，靠近杂草或虫害触发剧情",
@@ -269,18 +458,18 @@ const COPY = {
   },
   dark: {
     guide: "灯灵",
-    heroTitle: "像素闯关：从创伤应激，走向复原与整合",
+    heroTitle: "从创伤应激，走向复原与整合",
     heroDesc: "先选择一个「夜晚」作为故事的开始，然后在每一关里勇敢对抗它，对应走过康复的五个阶段：重建安全 → 稳住警报 → 松动回避 → 松动自责 → 求助与整合。让我们一起等待长夜褪去的黎明。",
     tips: ["<b>← →</b> / <b>A D</b> 移动", "靠近怪兽触发剧情 · 点击对话框推进", "战斗中每张应对卡都写了具体步骤 · 本关有效的方法不止一种"],
     hudLabel: "心灵之光（亮度）",
-    startTitle: "选择你的故事 · 这段旅程从哪个夜晚开始？",
+    startTitle: "这段旅程从哪个夜晚开始？",
     startSub: "PTSD 常见的诱因之一，将作为你在接下来 5 个康复阶段中的「那个夜晚」。你可以随时重新开始换一个故事。",
     causes: {
       car: ["🚗 一场车祸", "你亲历了一场严重车祸，刹车声与车灯的记忆至今没有散去。"],
       witness: ["🏢 目睹一场事故", "你亲眼目睹了一场严重的意外，那些画面在闭眼时反复播放。"],
-      loss: ["🕯️ 亲人骤然离世", "你最亲近的人毫无预兆地离开了，你连一句告别都没来得及说。"]
+      loss: ["🕯️ 亲人意外离世", "你最亲近的人在意外中离开了，你连一句告别都没来得及说。"]
     },
-    note: "* 五个阶段参考创伤治疗中「稳定化 → 记忆加工 → 联结与整合」的康复路径简化而成；怪兽与情境为教学化示意，不对应任何真实个案；现实中的恢复节奏因人而异，反复与停滞都是旅程的一部分；五个阶段不是必须按顺序完成的关卡。",
+    note: "* 五关是本站为学习应对方法设计的故事，分数、道具与过关顺序不对应临床疗程或实际疗效；怪兽与情境为教学化示意，不对应任何真实个案；现实中的恢复节奏因人而异，反复与停滞都是旅程的一部分；五个阶段不是必须按顺序完成的关卡。",
     endTitle: "你走到了这里。",
     endBody: "看——画面里不再是「困在当晚的我」，而是一个正走向阳光的<b>你</b>。视角从第一人称切换到第三人称，是一种隐喻：当你能「看见自己」而不是「活在画面里」，创伤就不再吞噬你，而成为你生命的一部分。复原不是遗忘，也不要求你「变得更好」；它只是让你重新拿回对当下的主导权。",
     walkGoal: "目标：向右前进，靠近黑暗中的影子触发剧情",
@@ -354,21 +543,22 @@ const SCENE_TEXT = {
 
 /* ================= 数据 ================= */
 /* 每一关（康复阶段）有效的应对方法不止一种；SKILLS 为完整技能字典，具体步骤写在 d 中 */
+const skillIcons = {"breath": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 4h17v16H3ZM8 10l4-4 4 4m-8 4 4 4 4-4\"/></svg>", "safenook": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 11 12 3l10 8M5 9v12h14V9m-9 12v-7h4v7\"/></svg>", "anchor": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 6h18v15H3ZM3 11h18M8 3v6m8-6v6M7 16h2m2 0h2m2 0h2\"/></svg>", "ground": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 16l2-6 6-2-2 6Z\"/></svg>", "pastNow": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 6v6l4 3\"/></svg>", "breathe48": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8h9a3 3 0 1 0-3-3M2 12h17a2 2 0 1 0-2-2M5 16h8a3 3 0 1 1-3 3\"/></svg>", "microjoin": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 21h18M6 21V4h12v17M10 4v17m5-9h1\"/></svg>", "exitPass": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 5h20v4a3 3 0 1 0 0 6v4H2v-4a3 3 0 1 0 0-6ZM15 5v2m0 4v2m0 4v2\"/></svg>", "tellOne": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 4h18v13H9l-6 4ZM7 9h10M7 13h7\"/></svg>", "evidence": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 3v17M4 6h16M7 20h10M6 7l-4 8h8ZM18 7l-4 8h8Z\"/></svg>", "piechart": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M10 3a9 9 0 1 0 11 11H10ZM13 2v9h9a9 9 0 0 0-9-9Z\"/></svg>", "hotline": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 3h4l1.5 5L8 10q2 4 6 6l2-2.5 5 1.5v4q0 3-4 2C10 19 5 14 3 7Q2 3 5 3Z\"/></svg>", "book": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 5h4m8 0h4v16H4V5M8 3h8v4H8ZM8 12h8m-8 4h6\"/></svg>", "steady": "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M12 2 3 6Q3 17 12 22Q21 17 21 6ZM8 12l3 3 5-6\"/></svg>"};
 const SKILLS = {
-  breath:   {name:"📦 盒式呼吸 4-4-4-4", d:"吸气 4 秒 → 屏住 4 秒 → 呼气 4 秒 → 停顿 4 秒，做满 4 轮。心跳和呼吸稳下来，才能重新入睡。"},
-  safenook: {name:"🏠 布置安全角落", d:"今晚做三件事：床头留一盏暖光小灯、盖上熟悉的毯子、放一段白噪音。再把「感觉不对就去那里」演练一遍。"},
-  anchor:   {name:"⏰ 固定三件日常", d:"只守三件小事：固定起床时间、一顿认真吃的饭、一次出门走动。先不求「恢复」，先求「结构」。"},
-  ground:   {name:"🧭 5-4-3-2-1 着陆", d:"慢慢说出：5 样看到的 → 4 种听到的 → 3 种触到的 → 2 种闻到的 → 1 种尝到的。每说一样，做一次深呼吸。"},
-  pastNow:  {name:"🕰️ 「这是记忆，不是现在」", d:"说出三件事：我此刻在哪（具体地点）、今天是几月几号、眼前真实的 3 样东西。把过去的画面和现在的位置分开。"},
-  breathe48:{name:"🌬️ 延长呼气 4-8", d:"吸气 4 秒 → 呼气 8 秒，重复 6 次。呼气比吸气长，会激活身体的「刹车系统」，警报自动降档。"},
-  microjoin:{name:"🚪 15 分钟小步参与", d:"目标不是「恢复社交」，而是「去 15 分钟」。提前跟朋友说好「我只能待一会儿」，到点就走，做到了记一笔。"},
-  exitPass: {name:"🎫 预备退场许可", d:"出门前给自己写一句：「我允许自己随时离开，不需要向大家解释。」带着退路，才敢靠近。"},
-  tellOne:  {name:"🗣️ 告诉一位信任的人", d:"不需要讲清全部，只说一句：「最近有件事一直压着我，我可能状态不太好。」联结是打开高墙的钥匙。"},
-  evidence: {name:"⚖️ 证据审视三连问", d:"把「都怪我」写下来，逐条问：①当时我知道的全部信息是什么？②我真实拥有的选择有哪些？③换成我最好的朋友，我会这样骂 TA 吗？"},
-  piechart: {name:"🥧 责任饼图", d:"画一个圆，把那晚的所有因素分块写下：路况、天气、事件本身、无法预知的部分……把「我」只放在它真实占有的那一块。"},
-  hotline:  {name:"📞 拨打 12356 热线", d:"全国心理援助热线，24 小时免费。开口只需一句：「我最近不太好，想找人聊聊。」剩下的话，那头的人会接。"},
-  book:     {name:"📋 预约一次咨询", d:"给学校/医院心理中心发一封邮件或打一个电话——第一次完全可以只聊「最近睡眠不好」。创伤聚焦 CBT、EMDR 都有成熟方案。"},
-  steady:   {name:"🛡️ 稳住自己", d:"双脚踩实地面，肩膀下沉，做一轮呼气更长的呼吸。这一回合转为防守：受到的伤害减半。"}
+  breath:   {name:"盒式呼吸 4-4-4-4", d:"吸气 4 秒 → 屏住 4 秒 → 呼气 4 秒 → 停顿 4 秒，按舒适程度尝试。屏息不舒服时可以跳过，难受就停。"},
+  safenook: {name:"布置安全角落", d:"今晚做三件事：床头留一盏暖光小灯、盖上熟悉的毯子、放一段白噪音。再把「感觉不对就去那里」演练一遍。"},
+  anchor:   {name:"固定三件日常", d:"只守三件小事：固定起床时间、一顿认真吃的饭、一次出门走动。先不求「恢复」，先求「结构」。"},
+  ground:   {name:"5-4-3-2-1 着陆", d:"慢慢说出：5 样看到的 → 4 种听到的 → 3 种触到的 → 2 种闻到的 → 1 种尝到的。每说一样，做一次深呼吸。"},
+  pastNow:  {name:"「这是记忆，不是现在」", d:"说出三件事：我此刻在哪（具体地点）、今天是几月几号、眼前真实的 3 样东西。把过去的画面和现在的位置分开。"},
+  breathe48:{name:"延长呼气 4-8", d:"例如吸气 4 秒、呼气 8 秒，也可缩短时间。尽量轻缓，不舒服就恢复自然呼吸。"},
+  microjoin:{name:"15 分钟小步参与", d:"目标不是「恢复社交」，而是「去 15 分钟」。提前跟朋友说好「我只能待一会儿」，到点就走，做到了记一笔。"},
+  exitPass: {name:"预备退场许可", d:"出门前给自己写一句：「我允许自己随时离开，不需要向大家解释。」带着退路，才敢靠近。"},
+  tellOne:  {name:"告诉一位信任的人", d:"不需要讲清全部，只说一句：「最近有件事一直压着我，我可能状态不太好。」联结是打开高墙的钥匙。"},
+  evidence: {name:"证据审视三连问", d:"把「都怪我」写下来，逐条问：①当时我知道的全部信息是什么？②我真实拥有的选择有哪些？③换成我最好的朋友，我会这样骂 TA 吗？"},
+  piechart: {name:"责任饼图", d:"画一个圆，把那晚的所有因素分块写下：路况、天气、事件本身、无法预知的部分……把「我」只放在它真实占有的那一块。"},
+  hotline:  {name:"拨打 12356 热线", d:"全国统一心理援助热线，接听时间以当地为准。开口只需一句：「我最近不太好，想找人聊聊。」剩下的话，那头的人会接。"},
+  book:     {name:"预约一次咨询", d:"给学校/医院心理中心发一封邮件或打一个电话——第一次完全可以只聊「最近睡眠不好」。创伤聚焦 CBT、EMDR 都有成熟方案。"},
+  steady:   {name:"稳住自己", d:"双脚踩实地面，肩膀下沉，做一轮呼气更长的呼吸。这一回合转为防守：受到的伤害减半。"}
 };
 
 /* 三种最常见的诱因之一，作为玩家的「那个夜晚」 */
@@ -454,7 +644,7 @@ const PLAYER_B = PLAYER_A.slice(0,11).concat([
   "..p....p..",
   ".ss....ss."
 ]);
-const PLAYER_PAL = {h:"#3a3a44", f:"#e9c69c", 2:"#1c1c24", c:"#5d7bb0", p:"#2f2f38", s:"#15151b"};
+const PLAYER_PAL = {h:"#3a3a44", f:"#e9c69c", 2:"#1c1c24", c:"#ed7941", p:"#2f2f38", s:"#15151b"};
 
 const MON = [
   "....mmmmm.....",
@@ -514,10 +704,16 @@ function reset(){
   startScreen.classList.remove('hidden');
 }
 function chooseCause(id){
+  const musicKey=document.getElementById('gameMusic');
+  musicKey.setAttribute('aria-pressed','true');musicKey.title='暂停游戏音乐';musicKey.setAttribute('aria-label',musicKey.title);
+  parent.echoGameAudio?.start(document);
   S.cause = id;
   S.phase = "walk";
   S.kills = 0;
   startScreen.classList.add('hidden');
+  const shell=document.querySelector('.game-shell');
+  shell.focus({preventScroll:true});
+  requestAnimationFrame(()=>{window.scrollTo({top:shell.getBoundingClientRect().top+scrollY-document.querySelector('nav.top').offsetHeight-12,behavior:'instant'})});
   updateLevelBar();
   const c = CP();
   lvlProgress.textContent = c.walkGoal;
@@ -560,7 +756,7 @@ function updateHUD(){
   } else {
     const got = Math.round(S.light/20);
     itemStrip.style.display = 'inline-flex';
-    itemStrip.innerHTML = c.itemEmoji.map((e,i)=>`<span class="it${i<got?' on':''}">${e}</span>`).join('');
+    itemStrip.innerHTML = ["<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 4h7v8l7 3q2 1 1 4H4v-6ZM5 8h7M4 16h6\"/></svg>", "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M9 4 4 7 2 15l3 1 2-4v8h10v-8l2 4 3-1-2-8-5-3-3 3-3-3Zm3 3v13\"/></svg>", "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 5h14v5H5ZM8 10 5 20h5l3-10m2 0 4 7-4 2-3-6M6 17l4 1\"/></svg>", "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M2 13a10 9 0 0 1 20 0ZM12 2v2m0 9v6a2.5 2.5 0 0 0 5 0M8 13q0-6 4-9 4 3 4 9\"/></svg>", "<svg class=\"line-icon\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 6V4q4-4 8 0v2M6 6h12l-2 3H8ZM8 9l-1 9h10l-1-9M6 21h12M12 15v-3\"/></svg>"].map((e,i)=>`<span class="it${i<got?' on':''}">${e}</span>`).join('');
   }
 }
 
@@ -579,6 +775,7 @@ addEventListener('keyup', e=>{
 });
 function holdBtn(id, key){
   const b = document.getElementById(id);
+  b.addEventListener('pointercancel',()=>keys[key]=false);
   b.addEventListener('pointerdown', ()=>keys[key]=true);
   b.addEventListener('pointerup',   ()=>keys[key]=false);
   b.addEventListener('pointerleave',()=>keys[key]=false);
@@ -599,6 +796,7 @@ function nextDialog(){
   if(!dlgQueue.length){ dlgBox.style.display='none'; maybeHideOverlay(); const cb=dlgOnDone; dlgOnDone=null; if(cb) cb(); return; }
   const [who, text] = dlgQueue.shift();
   dlgName.textContent = who; dlgText.textContent = ""; fullText = text;
+  if(calm()){dlgText.textContent=text;return}
   let i = 0;
   typing = setInterval(()=>{
     dlgText.textContent = text.slice(0, ++i);
@@ -606,12 +804,15 @@ function nextDialog(){
   }, 22);
 }
 dlgNext.onclick = nextDialog;
+dlgBox.onclick = e=>{if(!e.target.closest('button')&&!getSelection().toString())nextDialog()};
+window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 function maybeHideOverlay(){ if(dlgBox.style.display==='none' && battlePanel.style.display==='none') overlay.classList.remove('show'); }
 function hideOverlay(){ overlay.classList.remove('show'); dlgBox.style.display='none'; battlePanel.style.display='none'; }
 
 /* ================= 战斗 ================= */
 const MONDMG = [10,13,9,12,11];
 function startBattle(){
+  for(const key in keys) keys[key]=false;
   S.phase = "battle"; S.turn = 0; S.guard = false;
   const L = LEVELS[S.level], T = ST(), c = CP();
   S.foHp = 100;
@@ -621,9 +822,17 @@ function startBattle(){
   foName.textContent = T.monsters[S.level];
   bLog.textContent = T.monsters[S.level] + c.battleLog;
   lvlProgress.textContent = `战斗中 · ${L.name}`;
-  drawBars(); renderSkills();
+  S.strike=null;
+  S.moving=false;
+  stage.classList.add('duel');
+  drawBars();renderSkills();layoutFight();
+  const nav=document.querySelector('nav.top').offsetHeight;
+  const bounds=field.getBoundingClientRect();
+  if(bounds.top<nav || bounds.bottom+100>innerHeight)window.scrollBy({top:bounds.top-nav,behavior:'instant'});
 }
 function drawBars(){
+  meHpBar.closest('[role=meter]').setAttribute('aria-valuenow',S.meHp);
+  foHpBar.closest('[role=meter]').setAttribute('aria-valuenow',S.foHp);
   meHpBar.style.width = Math.max(0,S.meHp) + "%";
   foHpBar.style.width = Math.max(0,S.foHp) + "%";
   meHpTxt.textContent = Math.max(0,S.meHp);
@@ -634,49 +843,195 @@ function renderSkills(){
   const list = L.skills.concat(['steady']);
   skillBox.innerHTML = list.map(id=>{
     const s = SKILLS[id];
-    return `<button class="skill" data-id="${id}"><span class="sn">${s.name}</span><span class="sd">${s.d}</span></button>`;
+    return `<button class="skill" data-id="${id}"><span class="sn">${skillIcons[id]}${s.name}</span><span class="sd">${s.d}</span></button>`;
   }).join('');
   skillBox.querySelectorAll('.skill').forEach(b=>b.onclick=()=>useSkill(b.dataset.id));
 }
 function log(msg){ bLog.textContent = msg; }
-function useSkill(id){
-  if(S.phase !== "battle") return;
-  const L = LEVELS[S.level], T = ST();
-  skillBox.querySelectorAll('.skill').forEach(b=>b.disabled=true);
-  const sk = SKILLS[id];
-  S.turn++;
-  let msg = "";
-  if(L.skills.includes(id)){
-    S.foHp -= 34; S.meHp = Math.min(100, S.meHp + 8);
-    msg = `你用出了【${sk.name}】——正是这个阶段的解法！${T.monsters[S.level]} 受到 34 点伤害，你回复了 8 点生命值。`;
-  } else if(id === "steady"){
-    S.foHp -= 8; S.guard = true;
-    msg = `你【${sk.name}】，架起防守，造成 8 点伤害。下一击的伤害将减半。`;
-  } else {
-    S.foHp -= 9;
-    msg = `你用出了【${sk.name}】，造成 9 点伤害。有缓解，但还不是本关的解法——想想刚才${CP().guide}的话。`;
-  }
-  drawBars(); log(msg);
-  if(S.foHp <= 0){ setTimeout(()=>endBattle(true), 700); return; }
-  setTimeout(monsterTurn, 750);
+/* Positions use CSS pixels in the visible crop, not the intrinsic size of the walk scene. */
+const field=cv.closest('.playfield'),stage=field.closest('.stage');
+const mine=field.querySelector('.mine'),theirs=field.querySelector('.theirs');
+let arena;
+function layoutFight(){
+  const w=field.clientWidth,h=field.clientHeight;
+  if(!w||!h||S?.phase!=='battle')return;
+  const scale=Math.max(w/W,h/H), ground=h*GY/H;
+  const umbrella=curTheme()==='light' && S.light>=80;
+  const unit=Math.min(1.55,w/375,(ground-68)/(umbrella?72:51));
+  arena={w,h,scale,ground,unit};
+  const gap=h-ground+Math.min(17,h*.08);
+  field.style.setProperty('--hero-top',(gap+unit*(umbrella?72:42))+'px');
+  field.style.setProperty('--foe-top',(gap+unit*50)+'px');
 }
-function monsterTurn(){
-  if(S.phase !== "battle") return;
-  const T = ST();
-  let dmg = MONDMG[S.level] + Math.floor(Math.random()*4);
-  if(S.guard){ dmg = Math.ceil(dmg/2); S.guard = false; bLog.textContent += "\n防御生效，伤害减半！"; }
-  S.meHp -= dmg;
-  drawBars();
-  bLog.textContent += `\n${T.monsters[S.level]} 反击了！你受到 ${dmg} 点伤害。`;
-  if(S.meHp <= 0){
-    S.meHp = 50; S.foHp = Math.min(100, S.foHp + 15);
-    drawBars();
-    log("你退后一步，做了几轮深呼吸……休息不是失败，调整后生命值回复到 50。对方也喘了口气。");
-    setTimeout(()=>{ if(S.phase==="battle") log("轮到你了——本关有效的方法不止一种，看看卡片上的具体步骤。"); }, 600);
-  } else if(S.turn >= 3 && S.foHp > 60){
-    bLog.textContent += `\n💡 ${CP().guide}低语：本关的解法不止一种——再读一遍卡片上的具体步骤，照着做就能重创它。`;
+new ResizeObserver(layoutFight).observe(field);
+function popup(node,n){
+  node.classList.remove('pop');
+  if(!n||calm())return;
+  node.textContent=n>0?'+'+n:'−'+Math.abs(n);
+  node.classList.toggle('gain',n>0);
+  void node.offsetWidth;
+  node.classList.add('pop');
+}
+function useSkill(id){
+  if(S.phase!=='battle'||S.strike)return;
+  const guard=id==='steady';
+  const dmg=guard?8:LEVELS[S.level].skills.includes(id)?34:9;
+  S.turn++;
+  S.strike={id,guard,dmg,start:performance.now(),hit:false,counter:false};
+  for(const btn of skillBox.querySelectorAll('button')){
+    btn.classList.toggle('chosen',btn.dataset.id===id);
+    btn.disabled=true;
   }
-  skillBox.querySelectorAll('.skill').forEach(b=>b.disabled=false);
+  log('你选择了「'+SKILLS[id].name+'」'+(guard?'，准备防守。':'。'));
+}
+function advanceStrike(){
+  const a=S.strike,ms=performance.now()-a.start,mob=ST().monsters[S.level];
+  const quiet=calm();
+  if(!a.hit && ms>=(quiet?0:330)){
+    a.hit=true;
+    const before=S.meHp;
+    S.foHp=Math.max(0,S.foHp-a.dmg);
+    if(a.dmg===34)S.meHp=Math.min(100,S.meHp+8);
+    const healed=S.meHp-before;
+    popup(theirs,-a.dmg);popup(mine,healed);
+    drawBars();
+    a.text='「'+SKILLS[a.id].name+'」命中，'+mob+' −'+a.dmg+'。'+(healed?'你的生命值 +'+healed+'。':'');
+    log(a.text+(a.guard?'已防守，反击伤害减半。':S.foHp?'':'这一关通过了。'));
+  }
+  if(!S.foHp){
+    if(ms>=(quiet?480:1050))endBattle(true);
+    return;
+  }
+  if(!a.counter && ms>=(quiet?330:995)){
+    a.counter=true;
+    let dmg=MONDMG[S.level]+Math.floor(Math.random()*4);
+    if(a.guard)dmg=Math.ceil(dmg/2);
+    S.meHp=Math.max(0,S.meHp-dmg);
+    popup(mine,-dmg);drawBars();
+    log(a.text+(a.guard?'防守生效，反击伤害减半。':'')+'你受到 '+dmg+' 点反击伤害。');
+  }
+  if(ms<(quiet?640:1440))return;
+  if(S.meHp===0){
+    S.meHp=50;S.foHp=Math.min(100,S.foHp+15);
+    drawBars();popup(mine,50);
+    log('你退后一步，做了几轮深呼吸，生命值回到 50。对方也喘了口气。');
+  }else if(S.turn>=3&&S.foHp>60){
+    log('防守可以减轻伤害。试试其他应对方法，看看哪一种更适合这一关。');
+  }
+  S.strike=null;
+  for(const btn of skillBox.querySelectorAll('button')){
+    btn.classList.remove('chosen');btn.disabled=false;
+  }
+}
+function drawFight(){
+  if(!arena)return;
+  const {w,h,scale,unit:u,ground:g}=arena;
+  const th=curTheme(),a=S.strike;
+  const t=a&&!calm()?performance.now()-a.start:-1000;
+  const clip=v=>Math.max(0,Math.min(1,v));
+  const phase=(start,dur)=>clip((t-start)/dur);
+  const wave=(start,dur)=>Math.sin(Math.PI*phase(start,dur));
+  const hit=(start,dir)=>dir*u*(11*wave(start,210)+3*Math.sin(phase(start,285)*20)*wave(start,285));
+  const cast=wave(35,445),attack=wave(704,401);
+  const win=S.foHp===0,heroX=w*.27,foeX=w*.73;
+  const x=heroX+cast*14*u-6*u*wave(-2,115)+(win?0:hit(995,-1));
+  const y=foeX+(win?0:-attack*17*u)+hit(330,1);
+  const bob=calm()?0:Math.sin(S.t*.05)*2*u;
+  const palette=monPal()[S.level];
+  const arm=a?.guard;
+  ctx.save();
+  ctx.translate(W/2,GY);ctx.scale(1/scale,1/scale);ctx.translate(-w/2,-g);
+  function dot(px,py,r,c){ctx.fillStyle=c;ctx.fillRect(Math.round(px-r/2),Math.round(py-r/2),r,r)}
+  function flash(px,py,r,c){
+    const halo=ctx.createRadialGradient(px,py,0,px,py,r);
+    halo.addColorStop(0,c);halo.addColorStop(1,c.slice(0,7)+'00');
+    ctx.fillStyle=halo;ctx.fillRect(px-r,py-r,r*2,r*2);
+  }
+  function shadow(px,r){
+    ctx.fillStyle='#061c20a0';ctx.beginPath();ctx.ellipse(px,g+1,r*u,4.5*u,0,0,Math.PI*2);ctx.fill();
+  }
+  function star(px,py,r,c){
+    dot(px,py,r,c);
+    for(let s of [-1,1]){
+      dot(px,py+s*r,r*.75,c);dot(px,py+s*r*1.7,r*.44,c);dot(px+s*r,py,r*.7,c);
+    }
+  }
+  // Bright cast, short trail, then a radial burst exactly at contact.
+  function castLight(start,duration,from,to,back){
+    const p=phase(start,duration);
+    if(p<=0||p>=1)return;
+    const tone=back?'#e6b6ff':arm?'#a0ffd7':'#ffe089';
+    const pos=q=>[from+(to-from)*q,g-(24+Math.sin(q*Math.PI)*(back?14:21))*u];
+    for(let i=12;i>=0;i--){
+      const q=p-i*.024;if(q<0)continue;
+      const [px,py]=pos(q);
+      if(i===0){
+        flash(px,py,27*u,tone+'c9');star(px,py,7*u,tone);dot(px,py,6*u,'#fffef2');
+      }else{
+        dot(px,py,(9-i*.55)*u,i%2?tone:'#fff8cb');
+        dot(px,py+Math.sin(i*7+t*.014)*i*u,(4-i*.23)*u,tone);
+      }
+    }
+  }
+  function burst(start,px,py,c,amount){
+    const p=phase(start,390);if(!p||p>=1)return;
+    const power=1-(1-p)**3;
+    ctx.save();
+    ctx.globalAlpha=1-p*p;
+    flash(px,py,(48-p*34)*u,c+'a3');
+    if(p<.46)star(px,py,(1-p*2)*17*u,'#fffbea');
+    for(let i=0;i<amount;i++){
+      const ang=2*Math.PI*i/amount+.21;
+      const r=(10+power*(22+(i*7)%30))*u;
+      const dx=Math.cos(ang)*r,dy=Math.sin(ang)*r*.78+12*p*p*u;
+      if(i%4===0)star(px+dx,py+dy,(4-2*p)*u,c);
+      else dot(px+dx,py+dy,(6-4*p)*u,i%2?c:'#fffadc');
+    }
+    ctx.restore();
+  }
+  // The actor, equipment, and shadow share the same moving origin.
+  shadow(x,19);ctx.save();ctx.translate(x,g-cast*4*u);ctx.scale(u,u);ctx.translate(0,-GY);
+  if(th==='dark')flash(0,GY-20,48,'#ffce716a');
+  const hurt=!win&&t>995&&t<1100;
+  drawSprite(cast>.26?PLAYER_B:PLAYER_A,hurt?{...PLAYER_PAL,c:'#ffe7bf',h:'#844b42'}:PLAYER_PAL,-15,GY-42,3,false);
+  if(th==='light'){
+    const got=Math.round(S.light/20);drawWorn(got,-15,GY-42);
+    if(got>=4)drawUmbrella(0,false);
+  }
+  if(cast>.12){pR(9,GY-24,6+cast*5,6,'#ed7941');pR(12+cast*6,GY-24,5,5,'#f7d29e')}
+  ctx.restore();
+  ctx.save();
+  const vanish=win&&t>0?phase(490,485):0;
+  ctx.globalAlpha=1-vanish;
+  shadow(y,30);
+  ctx.translate(y,g+bob-(win?0:attack*5*u)-vanish*15*u);ctx.scale(u,u);
+  const lit=t>=330&&t<438;
+  ctx.scale(1+.1*wave(330,165),1-.14*wave(330,165));
+  drawSprite(MON,lit?{m:'#ffde94',1:'#5b413a'}:palette,-30,-50,5,false);
+  ctx.restore();
+  if(!calm()&&a){
+    castLight(82,248,heroX+27*u,foeX-20*u,false);
+    burst(330,y-13*u,g-27*u,arm?'#b0ffcc':'#ffe285',win?23:14);
+    if(!win){
+      if(arm&&t>240&&t<1290){
+        ctx.save();ctx.globalAlpha=phase(240,140)*(1-phase(1040,250));
+        for(let i=0;i<=16;i++){
+          const rad=(i-8)*.149;
+          dot(x+Math.cos(rad)*29*u,g-22*u+Math.sin(rad)*31*u,5*u,i%2?'#edffd9':'#7cecc0');
+        }
+        ctx.restore();
+      }
+      castLight(782,213,foeX-33*u,heroX+(arm?29:8)*u,true);
+      burst(995,x+(arm?27:8)*u,g-22*u,arm?'#92ffd6':'#ffb293',11);
+    }else if(vanish>0){
+      for(let i=0;i<19;i++){
+        const ax=y+u*(i%2?-1:1)*(8+(i*7)%20+vanish*(i%7)*6);
+        const ay=g-u*(9+i%5*7+vanish*(25+(i*17)%41));
+        star(ax,ay,Math.max(0,3.8*(1-vanish))*u,'#fff7b8');
+      }
+    }
+  }
+  ctx.restore();
 }
 function endBattle(win){
   const T = ST(), c = CP();
@@ -684,7 +1039,13 @@ function endBattle(win){
   S.phase = "walk";
   battlePanel.style.display = 'none';
   S.defeated = true;
-  S.fadeMon = true; // 触发淡出动画
+  stage.classList.remove('duel');
+  const cut=stage.getBoundingClientRect().top-document.querySelector('nav.top').offsetHeight;
+  if(cut<0)window.scrollBy({top:cut,behavior:'instant'});
+  field.querySelectorAll('.points').forEach(el=>el.classList.remove('pop'));
+  S.strike=null;
+  S.monAlpha=0;
+  S.fadeMon = false; // 触发淡出动画
   S.light = Math.min(100, S.light + 20);
   S.meHp = Math.min(100, S.meHp + 25);
   S.kills = (S.kills || 0) + 1;
@@ -704,6 +1065,7 @@ function nextLevel(){
   lvlProgress.textContent = CP().walkGoal;
 }
 function showEnding(){
+  parent.echoGameAudio?.stop(document);
   S.phase = "ended";
   hideOverlay();
   povTag.textContent = "第三视角 · 你";
@@ -714,9 +1076,9 @@ function showEnding(){
   endTitle.textContent = c.endTitle;
   endBody.innerHTML = c.endBody;
   ending.classList.add('show');
-  ending.scrollIntoView({behavior:'smooth', block:'nearest'});
+  ending.scrollIntoView({behavior:calm()?'instant':'smooth', block:'nearest'});
 }
-document.getElementById('restartBtn').onclick = ()=>{ reset(); window.scrollTo({top:0,behavior:'smooth'}); };
+document.getElementById('restartBtn').onclick = ()=>{ reset(); window.scrollTo({top:0,behavior:calm()?'instant':'smooth'}); };
 
 /* ================= 绘制 ================= */
 function drawSprite(mat, pal, x, y, s, flip){
@@ -946,6 +1308,32 @@ function drawPot(pxx, stage, flip){
   pR(hx - 4, top + 12, 8, 3, '#e9c69c');
 }
 
+const forest=new Image();
+forest.src='media/woodland.png';
+const sprite=document.getElementById('walker').getContext('2d');
+PLAYER_A.forEach((line,y)=>Array.from(line).forEach((c,x)=>{
+  if(PLAYER_PAL[c]){sprite.fillStyle=PLAYER_PAL[c];sprite.fillRect(x,y,1,1)}
+}));
+function paintWood(cam,th){
+ if(!forest.naturalWidth)return false;
+ const night=th==='dark',level=S.level;
+ ctx.save();
+ ctx.imageSmoothingEnabled=false;
+ ctx.fillStyle='#183623';ctx.fillRect(0,0,W,H);
+ const w=1048;
+ ctx.drawImage(forest,-Math.round(cam*.20),0,w,Math.round(GY/.895));
+ let ground=ctx.createLinearGradient(0,GY,0,GY+42);
+ ground.addColorStop(0,'#112e2300');ground.addColorStop(1,'#183623');
+ ctx.fillStyle=ground;ctx.fillRect(0,GY,W,H-GY);
+ ctx.fillStyle=night?'rgba(7,37,48,'+(.55-level*.09)+')':'rgba(37,74,78,'+(.32-level*.073)+')';
+ ctx.fillRect(0,0,W,H);
+ for(let i=0;i<24;i++){
+   let t=calm()?0:S.t*.019;
+   ctx.fillStyle='rgba(255,248,174,'+(.6+.33*Math.sin(t+i*18))+')';
+   ctx.fillRect(Math.round((i*131+W-cam*.34)%W+4*Math.cos(t+i)),Math.round(60+(125*i)%260+9*Math.sin(t*.64+i)),i%2+2,i%2+2);
+ }
+ ctx.restore();return true;
+}
 function draw(){
   const th = curTheme();
   const SC = th === 'soft' ? SCENE_SOFT[S.level]
@@ -957,6 +1345,7 @@ function draw(){
   g.addColorStop(0, SC.sky[0]); g.addColorStop(1, SC.sky[1]);
   ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
 
+  if(!paintWood(cam,th)){
   if(th === 'light') drawClouds(cam);
   drawDeco(SC, S.level, cam, th);
 
@@ -967,6 +1356,7 @@ function draw(){
 
   if(th === 'soft') drawMeadow(cam, 16 + S.level*8);
 
+  }
   // 传送门
   if(S.defeated){
     const px0 = PORTAL - cam;
@@ -989,6 +1379,7 @@ function draw(){
     }
   }
 
+  if(S.phase!=='battle'){
   // 怪兽
   if(!S.defeated || S.monAlpha > 0){
     const mx = MX - cam;
@@ -1030,6 +1421,7 @@ function draw(){
     drawPot(pxx, got, S.dir < 0);
   }
 
+  }
   // 雨（浅色主题：雨量随关卡递减；最后一关胜利后雨停）
   if(th === 'light') drawRain((S.level === 4 && S.defeated) ? 0 : [1, .8, .6, .4, .16][S.level]);
 
@@ -1039,6 +1431,7 @@ function draw(){
     if(fog > 0.01){ ctx.fillStyle = `rgba(0,0,10,${fog.toFixed(3)})`; ctx.fillRect(0,0,W,H); }
   }
 
+  if(S.phase==="battle") drawFight();
   // 转场黑幕
   if(S.fade > 0.01){
     ctx.fillStyle = `rgba(0,0,0,${S.fade.toFixed(3)})`; ctx.fillRect(0,0,W,H);
@@ -1047,7 +1440,7 @@ function draw(){
 
 /* ================= 主循环 ================= */
 function loop(){
-  S.t++;
+  if(!calm())S.t++;
   if(S.fadeDir !== 0){
     S.fade += S.fadeDir * 0.05;
     if(S.fade >= 1){ S.fade = 1; const a = S.pending; S.pending = null; S.fadeDir = -1; if(a) a(); }
@@ -1089,13 +1482,15 @@ function loop(){
     // 怪兽淡出
     if(S.fadeMon && S.monAlpha > 0){ S.monAlpha = Math.max(0, S.monAlpha - 0.02); }
   }
-  draw();
+  if(S.phase==='battle' && S.strike)advanceStrike();
+  if(S.phase!=="choose" && S.phase!=="ended")draw();
   requestAnimationFrame(loop);
 }
 /* ================= 主题切换时刷新文案 ================= */
 function applyThemeText(){
+  if(S?.phase==="battle")layoutFight();
   const c = CP();
-  heroTitle.textContent = c.heroTitle;
+  heroTitle.textContent=c.heroTitle.replace('，','，\n');
   heroDesc.innerHTML = c.heroDesc;
   keyTips.innerHTML = c.tips.map(t=>`<span class="key-tip">${t}</span>`).join('');
   startTitle.textContent = c.startTitle;
@@ -1104,7 +1499,7 @@ function applyThemeText(){
     const pair = c.causes[b.dataset.cause];
     if(!pair) return;
     const t = b.querySelector('b'), s = b.querySelector('span');
-    if(t) t.textContent = pair[0];
+    if(t) t.textContent = pair[0].replace(/^\S+\s+/u,'');
     if(s) s.textContent = pair[1];
   });
   gameNote.textContent = c.note;
@@ -1123,5 +1518,120 @@ loop();
 </script>
 
 
-<p class="privacy-line">本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地，可随时清除。</p>
-</body></html>
+<footer class="canopy-end">
+ <div class="canopy-wrap">
+  <div class="canopy-title">
+    <small>走出回声　/　ECHO OUT</small>
+    <h2>PTSD 互动科普站</h2>
+    <p>本课程作品用于心理健康科普，不能替代专业诊断与治疗。</p>
+  </div>
+  <div class="canopy-contact">
+   <small>需要帮助时 · 中国大陆</small>
+   <p>心理援助　<a href="tel:12356">12356</a>（接听时间以当地为准）</p>
+   <p>遇到紧急危险，请联系急救 <a href="tel:120">120</a> 或报警 <a href="tel:110">110</a>，也可前往就近医院急诊。</p>
+  </div>
+  <p class="privacy">本站不上传答题内容或聊天输入。主题、动效与音乐偏好保存在本机浏览器中，可随时清除。</p>
+ </div>
+</footer>
+<script>
+(()=>{const bar=document.querySelector('nav.top');function pin(){bar.classList.toggle('pinned',scrollY>8)}pin();window.addEventListener('scroll',pin,{passive:true})})();
+
+</script><script>(()=>{
+  const dial=document.getElementById('gameMusic');
+  dial.addEventListener('click',()=>{
+    const on=parent.echoGameAudio.muteGame(document);
+    dial.setAttribute('aria-pressed',String(on));
+    dial.title=on?'暂停游戏音乐':'恢复游戏音乐';
+    dial.setAttribute('aria-label',dial.title);
+  });
+})();</script><dialog id="sourcesPanel" aria-labelledby="sourceTopic"><header><small>资料来源</small><h2 id="sourceTopic"></h2><button aria-label="关闭资料来源" type="button" autofocus>×</button></header><ol></ol></dialog><script>
+(()=>{
+ const db={"dsm": ["美国国家 PTSD 中心", "DSM-5 与 DSM-5-TR 的 PTSD 标准", "暴露途径、四组症状、时间、痛苦或功能损害、排除项及延迟表达", "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"], "who": ["世界卫生组织", "创伤后应激障碍（中文）", "常见表现、影响因素、支持与治疗", "https://www.who.int/zh/news-room/fact-sheets/detail/post-traumatic-stress-disorder"], "nimh": ["美国国家精神卫生研究所", "Post-Traumatic Stress Disorder", "症状、合并困难、儿童的表现与求助时机", "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"], "pfa": ["世界卫生组织等", "心理急救现场工作者指南", "先确认安全、尊重选择、倾听与实际帮助", "https://www.who.int/publications/i/item/9789241548205"], "nice": ["英国国家卫生与临床优化研究所", "PTSD 指南 NG116 · 建议", "早期支持与随访、避免强制性心理复盘、创伤聚焦治疗与用药", "https://www.nice.org.uk/guidance/NG116/chapter/recommendations"], "asd": ["美国国家 PTSD 中心", "急性应激障碍", "创伤后的早期反应与 3 天至 1 个月的时间范围", "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"], "ICD": ["世界卫生组织", "ICD-11 精神与行为障碍临床描述和诊断要求", "6B40 创伤后应激障碍、6B41 复杂性创伤后应激障碍", "https://www.who.int/publications/i/item/9789240077263"], "complex": ["美国国家 PTSD 中心", "复杂性 PTSD 的历史与定义", "ICD-11 与 DSM 的分类差异及自我组织方面的困难", "https://www.ptsd.va.gov/professional/treat/essentials/complex_ptsd.asp"], "children": ["美国国家 PTSD 中心", "儿童与青少年的创伤反应", "不同年龄的症状表达与评估", "https://ptsd.va.gov/professional/treat/specific/ptsd_child_teens.asp"], "sleep": ["美国国家 PTSD 中心", "睡眠问题与 PTSD", "噩梦、睡眠中断与日间影响", "https://www.ptsd.va.gov/understand/related/sleep_problems.asp"], "cog": ["Scott 等 · Psychological Bulletin · 2015", "PTSD 神经认知功能的定量荟萃分析", "注意、学习与记忆表现的群体研究", "https://pubmed.ncbi.nlm.nih.gov/25365762/"], "relate": ["美国国家 PTSD 中心", "PTSD 与家庭", "情感疏离、亲密关系及家庭支持", "https://www.ptsd.va.gov/professional/treat/specific/ptsd_family.asp"], "body": ["美国国家 PTSD 中心", "创伤、PTSD 与身体健康", "躯体健康与 PTSD 的关联及研究局限", "https://www.ptsd.va.gov/professional/treat/cooccurring/ptsd_physical_health.asp"], "pain": ["美国国家 PTSD 中心", "慢性疼痛与 PTSD", "两者共存与相互影响", "https://www.ptsd.va.gov/professional/treat/cooccurring/chronic_pain_guide.asp"], "harm": ["美国国家 PTSD 中心", "PTSD 与自杀风险", "风险因素与及时获得支持", "https://www.ptsd.va.gov/understand/related/suicide_ptsd.asp"], "safety": ["美国国家精神卫生研究所", "有关自杀的常见问题", "直接询问、安全陪伴与及时联系紧急服务", "https://www.nimh.nih.gov/health/publications/suicide-faq"], "family": ["美国国家 PTSD 中心", "如何支持患有 PTSD 的家人", "倾听、给对方空间、共同活动及照顾自己", "https://ptsd.va.gov/family/how_family_member.asp"], "help": ["美国国家 PTSD 中心", "如何应对创伤后的应激反应", "逐步恢复日常、社会支持、放松练习与求助", "https://www.ptsd.va.gov/gethelp/coping_stress_reactions.asp"], "ground": ["苏格兰国家医疗服务体系 · NHS inform", "感官着陆练习", "依次关注五种感官的 5-4-3-2-1 练习", "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/"], "breath": ["克利夫兰医学中心", "盒式呼吸的做法与注意事项", "四段缓慢计数的呼吸练习", "https://health.clevelandclinic.org/box-breathing-benefits"], "treat": ["美国国家 PTSD 中心", "认知加工治疗（CPT）", "留意创伤后的想法与自责，学习检视这些想法", "https://www.ptsd.va.gov/understand_tx/cognitive_processing.asp"], "avoid": ["美国国家 PTSD 中心", "回避与 PTSD", "短期回避与长期恢复的关系", "https://www.ptsd.va.gov/understand/what/avoidance.asp"], "vio": ["美国国家 PTSD 中心", "如何评估暴力风险", "不能仅凭 PTSD 诊断判断一个人是否危险", "https://www.ptsd.va.gov/professional/treat/cooccurring/assessing_risk_violence.asp"], "cn3": ["北京市人民政府 · 转引国家卫生健康委", "全国统一心理援助热线的服务安排", "中国大陆统一号码与各地服务安排", "https://www.beijing.gov.cn/ywdt/zybwdt/202412/t20241226_3973938.html"], "emergency": ["北京市通信管理局", "常用紧急救助及公益服务号码说明", "中国大陆报警及医疗急救服务", "https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html"], "psy": ["《中华人民共和国精神卫生法》", "第二十三条、第二十九条、第五十一条", "心理咨询、精神障碍诊断与心理治疗的职责边界", "https://www.jyg.gov.cn/yjj/zwxxgk/zc/zcfg/art/2023/art_117e685826354236bee728bbaed68e6e.html"], "whoTrauma": ["Kessler 等 · 2017", "世界精神卫生调查中的创伤与 PTSD", "不同情境的暴露和发病风险，供故事选材参考", "https://pubmed.ncbi.nlm.nih.gov/29075426/"], "prior": ["Kessler 等 · 1995", "美国全国共病调查中的 PTSD", "人群中创伤暴露及 PTSD 的流行病学研究", "https://pubmed.ncbi.nlm.nih.gov/7492257/"], "slow": ["Blue Mountain Center · 阿巴拉契亚州立大学收录", "4-8 Breath for Self-Calming", "按舒适的节奏延长呼气，计数长度可调整", "https://parent2parent.appstate.edu/sites/default/files/self-calming_breathing.pdf#page=1"], "pie": ["英国 NHS · Berkshire Healthcare", "Thoughts Workbook · 第 19 页", "用责任饼图梳理自责背后的不同因素", "https://www.berkshirehealthcare.nhs.uk/media/z24amemp/thoughts-workbook.pdf#page=19"]};
+ const dlg=document.getElementById('sourcesPanel'),list=dlg.querySelector('ol'),title=dlg.querySelector('h2');
+ const book='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+ const all=new Set();
+ function ref(el,keys,topic,mode='append',label='资料来源'){
+   if(!el)return;
+   const b=document.createElement('button');b.type='button';b.className='src-link';
+   b.innerHTML=book+'<span>'+label+'</span>';b.setAttribute('aria-haspopup','dialog');
+   b.setAttribute('aria-label',topic+' · '+label);
+   keys.split(' ').forEach(k=>all.add(k));
+   b.addEventListener('click',ev=>{
+     ev.stopPropagation();title.textContent=topic;list.replaceChildren();
+     for(const k of (keys==='*'?all:keys.split(' '))){
+       if(!db[k])continue;
+       const [org,documentTitle,about,url]=db[k],li=document.createElement('li');
+       const who=document.createElement('small'),a=document.createElement('a'),desc=document.createElement('p');
+       who.textContent=org;a.textContent=documentTitle;a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+       desc.textContent=about;li.append(who,a,desc);list.append(li);
+     }
+     dlg.querySelector('header small').textContent=keys==='*'?'参考文献 · '+list.children.length+' 项':'资料来源';
+     dlg.showModal();dlg.scrollTop=0;
+   });
+   el[mode](b);return b;
+ }
+ window.addCitation=ref;
+ dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+ window.addEventListener('keydown',e=>{if(dlg.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dlg.close()}},true);
+ const one=s=>document.querySelector(s);
+ const many=(s,cb)=>document.querySelectorAll(s).forEach(cb);
+ const put=(s,k,t,mode,label)=>ref(one(s),k,t,mode,label);
+ put('#reading .sub','dsm who nimh','认识创伤后应激障碍','after');
+ put('#gate','emergency cn3','紧急与心理支持','append','求助信息来源');
+ many('.quiz-item',(el,i)=>ref(el.querySelector('.q-fb'),QUESTIONS[i].refs,'第 '+(i+1)+' 题的解析'));
+ many('.sym-grid .flip',(el,i)=>{
+   const label=el.querySelector('h3').textContent;
+   const keys=['dsm','dsm nimh','dsm avoid','dsm treat','dsm sleep'][i];
+   ref(el.querySelector('.face.front .tag'),keys,label,'after');
+   ref(el.querySelector('.face.back .label'),keys,label+' · 专业说明','after')
+ });
+ put('#journey .note','dsm asd nimh','诊断标准与时间范围');
+ put('.formula .f-title','dsm','评估要点');
+ many('.diff-card',(el,i)=>ref(el,['asd dsm','ICD complex','children dsm nimh'][i],el.querySelector('h4').textContent));
+ put('.diff-foot','psy','专业诊断与处方');
+ const myths=['who nimh','dsm who nice','dsm who','vio','dsm nimh','family pfa','dsm','help who'];
+ const impact=['sleep nimh','cog dsm','relate avoid','body pain','nimh pain sleep harm safety','children nimh who'];
+ function adaptive(el,keys,getTitle){
+   if(!el)return()=>{};
+   let last=-1;
+   return i=>{
+     if(i===last&&el.querySelector('.src-link'))return;
+     last=i;
+     el.querySelector('.src-link')?.remove();ref(el,keys[i],getTitle(i));
+   }
+ }
+ if(one('#mythPool')){
+   [...myths,...impact].join(' ').split(' ').forEach(k=>all.add(k));
+   const lines=adaptive(one('#bmText'),myths,()=> '常见误解与解读');
+   document.addEventListener('echo-myth',ev=>lines(ev.detail));
+   const label=i=>one('#ig-copy-'+(i+1)+' h4').textContent;
+   const show=adaptive(one('.impact-head p'),impact,label);
+   const large=adaptive(one('.ig-dialog'),impact,label);
+   function refresh(){const i=Number(one('.ig-panel.is-open').dataset.id)-1;show(i);large(i)}
+   refresh();new MutationObserver(refresh).observe(one('.ig-gallery'),{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
+ }
+ put('#help-others .sec-head','pfa safety emergency','陪伴与安全边界');
+ const advice=['pfa help','family pfa','family help','family help','family nice','family','pfa family','pfa','help family','pfa safety','pfa family','nice pfa'];
+ many('.guidance details',(el,i)=>ref(el.querySelector('p'),advice[i],el.querySelector('summary').textContent.trim()));
+ many('.tool-panel',(el,i)=>ref(el.querySelector('.sub'),i?'breath help':'ground','自助练习 · '+(i?'盒式呼吸':'感官着陆')));
+ many('.tool-grid .tool',(el,i)=>ref(el,['pfa help','help nimh','treat','family help'][i],el.querySelector('h4').textContent));
+ put('#companion .disclaim','safety emergency cn3','演示与紧急求助');
+ many('.help-banner p',(el,i)=>ref(el,['dsm nice who nimh ground breath','psy pfa','safety emergency cn3'][i]||'nice safety','何时求助'));
+ if(one('#companion'))'dsm sleep help safety emergency cn3 treat avoid pfa family nimh nice ground breath slow relate psy'.split(' ').forEach(k=>all.add(k));
+ put('.trail-notes .ss-foot','whoTrauma prior dsm','故事选材');
+ put('.trail .game-note','help pfa nice treat who','关卡与复原主题','after');
+ put('#startSub','whoTrauma dsm','故事情境的选取','after');
+ put('.end-text p','help who','复原与支持','after');
+ if(one('#skillBox')){
+   const groups=['breath help pfa slow','ground slow help','avoid family help slow','treat pie help slow','cn3 nice psy family slow'];
+   groups.join(' ').split(' ').forEach(k=>all.add(k));
+   const info=adaptive(one('#battlePanel'),groups,i=>'第 '+(i+1)+' 关 · 应对卡的参考资料');
+   const dialogInfo=adaptive(one('#dlgBox'),groups,i=>'第 '+(i+1)+' 关 · 支持方法');
+   const monitor=()=>{const i=Math.max(0,Number((one('#lvlName').textContent.match(/第 (\d)/)||[])[1]||1)-1);info(i);dialogInfo(i)};
+   monitor();new MutationObserver(monitor).observe(one('#lvlName'),{childList:true,subtree:true,characterData:true});
+ }
+ put('.canopy-contact','emergency cn3 safety','求助信息','append','求助信息来源');
+ put('.canopy-title','*','本页资料来源','append','本页资料来源');
+})();
+</script></body></html>

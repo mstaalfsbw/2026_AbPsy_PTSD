@@ -3,14 +3,372 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>回声图鉴 · 走出回声</title>
+<script>
+if (window === window.top && location.pathname.endsWith('/src/pages/science.html')) {
+  window.stop();
+  location.replace('../../index.html#science.html');
+}
+</script>
 <!--@shared-css@-->
-</head>
+<style>
+/* 回声图鉴 · 真实影响 */
+.impact-sec{
+  --ig-ink:29,32,32; --ig-tint:105,92,70; --ig-light:#ffd3ad;
+  --ig-ease:cubic-bezier(.22,1,.36,1);
+  --ig-speed:.6s;
+  container-type:inline-size; scroll-margin-top:98px;
+  margin-top:clamp(78px,calc(50svh - 320px),165px);
+}
+html[data-theme="dark"] .impact-sec{--ig-ink:7,23,36;--ig-tint:56,86,91;--ig-light:#ffad87}
+.impact-sec .impact-head{margin-bottom:30px}
+.impact-sec .impact-kicker{
+  display:flex;align-items:center;justify-content:center;gap:15px;
+  font-size:.76rem;letter-spacing:.24em;color:var(--sym-c);
+}
+.impact-kicker svg{flex:none;opacity:.78}
+.impact-kicker svg:last-child{transform:scaleX(-1)}
+.impact-sec .impact-head h3{font-size:clamp(1.3rem,2.9cqw,1.9rem);letter-spacing:.035em;margin:11px auto 10px}
+.impact-sec .impact-head p{font-size:.96rem;color:color-mix(in srgb,var(--ink-soft),var(--ink) 16%)}
+.ig-gallery{
+  --ig-w:calc((100cqw - 50px)*.52);--ig-h:clamp(388px,min(45cqw,calc(100svh - 244px)),486px);
+  --ig-pad:clamp(20px,2.9cqw,32px);
+  display:flex;gap:10px;height:var(--ig-h);perspective:1400px;
+}
+.ig-panel{
+  --side:-1; --zoom:141%; --cy:46.7%; --dx:0px;
+  flex:1 1 0;position:relative;min-width:0;min-height:0;isolation:isolate;overflow:hidden;
+  background:linear-gradient(155deg,rgb(var(--ig-tint)),rgb(var(--ig-ink)) 87%);
+  box-shadow:0 10px 26px -15px rgba(var(--ig-ink),.55);
+  border-radius:var(--radius);color:#fff;
+  transform:rotateY(calc(var(--side)*7deg));
+  transition:transform var(--ig-speed) var(--ig-ease),flex-grow var(--ig-speed) var(--ig-ease);
+}
+.ig-panel.is-left{--side:1}
+.ig-panel.is-open{--side:0;flex-grow:5.416667}
+.ig-panel:has(:focus-visible){outline:3px solid var(--sym-c);outline-offset:3px}
+.ig-pick,.ig-view,.ig-dialog button{
+  appearance:none;border:0;margin:0;padding:0;font:inherit;cursor:pointer;color:inherit;
+  background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.ig-pick{
+  position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;
+  border-radius:inherit;outline-offset:-4px;
+}
+.ig-pick:focus-visible,.ig-view:focus-visible{outline:2px solid white;outline-offset:-4px}
+.ig-panel.is-open .ig-pick{cursor:default}
+.ig-stage,.ig-crop,.ig-crop img,.ig-pick::after{
+  position:absolute;display:block;user-select:none;pointer-events:none;
+}
+.ig-stage{
+  left:50%;top:50%;width:var(--ig-w);height:var(--ig-h);
+  transform:translate(calc(-50% + var(--dx) + var(--side)*10px),-50%);
+  filter:grayscale(.9) contrast(.94);opacity:.66;
+  transition:transform var(--ig-speed) var(--ig-ease),filter var(--ig-speed) var(--ig-ease),opacity var(--ig-speed) ease;
+}
+.ig-panel.is-open .ig-stage{transform:translate(-50%,-50%);filter:saturate(.84);opacity:1}
+.ig-crop{inset:0;overflow:hidden}
+.ig-crop img{
+  top:50%;left:50%;height:max(var(--zoom),calc(var(--ig-w)*1.25));width:auto;max-width:none;
+  transform:translate(-50%,calc(-1 * var(--cy)));
+}
+.ig-panel[data-id="1"]{--zoom:135%;--cy:48.8%;--dx:-10px}
+.ig-panel[data-id="2"]{--zoom:136%;--cy:48%;--dx:-4px}
+.ig-panel[data-id="3"]{--dx:-9%}
+.ig-panel[data-id="4"]{--cy:46.8%;--dx:20px}
+.ig-panel[data-id="5"]{--zoom:176%;--cy:53.5%;--dx:18%}
+.ig-panel[data-id="6"]{--zoom:284%;--cy:67.6%;--dx:0px;background:linear-gradient(#132630,#3c5355 45%,rgb(var(--ig-ink)) 71%)}
+.ig-panel[data-id="5"] .ig-crop,.ig-panel[data-id="6"] .ig-crop{
+  height:82%;mask-image:linear-gradient(#000 72%,transparent 100%);
+}
+.ig-panel[data-id="6"] .ig-crop{
+  top:10%;height:min(67%,calc(var(--ig-w)*.49));
+  mask-image:linear-gradient(transparent,#000 10%,#000 77%,transparent);
+  transition:transform var(--ig-speed) var(--ig-ease);
+}
+.ig-panel:not(.is-open)[data-id="6"] .ig-crop{transform:scale(1.54)}
+.ig-pick::after{
+  content:"";inset:0;
+  background:linear-gradient(to bottom,rgba(var(--ig-ink),.66),rgba(var(--ig-ink),.07) 28%,rgba(var(--ig-ink),.22) 45%,rgba(var(--ig-ink),.9) 100%),
+    rgba(var(--ig-tint),.23);
+  transition:opacity var(--ig-speed);
+}
+.ig-pick::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(var(--ig-ink),.46),transparent 25%,transparent 44%,rgba(var(--ig-ink),.14) 55%,rgba(var(--ig-ink),.83) 79%,rgba(var(--ig-ink),.99) 100%);
+  opacity:0;transition:opacity .36s ease;
+}
+.ig-panel.is-open .ig-pick::after{opacity:0}
+.ig-panel.is-open .ig-pick::before{opacity:1}
+.ig-no,.ig-spine{
+  position:absolute;left:50%;z-index:2;transform:translateX(-50%);color:#fff6e5;
+  text-shadow:0 1px 6px rgba(var(--ig-ink),.75);white-space:nowrap;
+  transition:opacity .25s,left var(--ig-speed) var(--ig-ease),transform var(--ig-speed) var(--ig-ease);
+}
+.ig-no{top:23px;font:italic 21px/1.3 Georgia,serif;letter-spacing:.045em}
+.ig-panel.is-open .ig-no{left:var(--ig-pad);transform:none}
+.ig-spine{
+  bottom:var(--ig-pad);font-size:clamp(.88rem,1.58cqw,1.08rem);font-weight:600;
+  line-height:1.2;letter-spacing:.19em;writing-mode:vertical-rl;
+}
+.ig-spine::before{
+  content:"";display:inline-block;vertical-align:middle;width:1px;height:24px;
+  background:var(--ig-light);margin-bottom:13px;opacity:.8;
+}
+.ig-panel.is-open .ig-spine{opacity:0;transform:translate(-50%,12px);transition:opacity .12s}
+.ig-view{
+  position:absolute;top:16px;right:18px;z-index:3;display:flex;gap:7px;
+  justify-content:center;align-items:center;height:40px;padding:0 14px;
+  background:rgba(var(--ig-ink),.61);border:1px solid #ffffff61;
+  border-radius:999px;font-size:.8rem;white-space:nowrap;
+  opacity:0;visibility:hidden;transition:opacity .2s,background .2s;
+}
+.ig-view:hover{background:rgba(var(--ig-ink),.92)}
+.ig-panel.is-open .ig-view{opacity:1;visibility:visible;transition:opacity .32s .16s,background .2s}
+.ig-copy{
+  position:absolute;z-index:2;bottom:0;left:0;width:var(--ig-w);
+  padding:0 var(--ig-pad) var(--ig-pad);color:#fff;pointer-events:none;
+  opacity:0;transform:translateX(-14px);transition:opacity .13s,transform .22s;
+}
+.ig-copy h4{
+  font-size:clamp(1.2rem,2.4cqw,1.65rem);letter-spacing:.045em;
+  display:flex;align-items:center;gap:13px;margin-bottom:10px;
+}
+.ig-copy h4::before{
+  content:"";width:3px;height:1em;flex:none;border-radius:3px;background:var(--ig-light);
+  box-shadow:0 0 12px rgba(174,223,255,.46);
+}
+.ig-copy p{
+  font-size:clamp(.9rem,1.48cqw,1rem);color:#f0f7fd;line-height:1.8;letter-spacing:.025em;
+  text-wrap:balance;text-shadow:0 1px 4px rgba(var(--ig-ink),.65);
+  opacity:0;transform:translateX(-7px);transition:opacity .1s,transform .15s;
+}
+.ig-copy p span{white-space:nowrap}
+@container(min-width:920px){
+  .ig-panel[data-id="3"] .ig-copy p span:nth-of-type(4)::before{content:"";display:block}
+}
+.ig-panel.is-open .ig-copy,.ig-panel.is-open .ig-copy p{
+  opacity:1;transform:none;transition:opacity .33s .13s,transform .46s var(--ig-ease) .13s;
+}
+.ig-panel.is-open .ig-copy p{transition-delay:.19s}
+.ig-dialog{
+  position:fixed;inset:0;margin:auto;padding:0;
+  width:min(94vw,760px,calc((100dvh - 88px)*.8));max-width:94vw;
+  max-height:96dvh;background:var(--panel);color:var(--ink);
+  box-shadow:0 22px 72px rgba(0,0,0,.38);border:0;border-radius:var(--radius);
+}
+.ig-dialog::backdrop{background:rgba(11,25,41,.78);backdrop-filter:blur(7px)}
+.ig-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 6px 20px;gap:8px}
+.ig-bar h4{font-size:1rem}
+.ig-bar button{display:grid;place-items:center;border-radius:50%;width:44px;height:44px;flex:none}
+.ig-bar button:hover{background:var(--sym-wash)}
+.ig-paper{overflow:auto;overscroll-behavior:contain}
+.ig-paper img{width:100%;height:auto;display:block;cursor:zoom-in}
+.ig-paper.zoom{max-height:calc(94dvh - 56px)}
+.ig-paper.zoom img{width:max(160%,800px);cursor:zoom-out}
+html:has(.ig-dialog[open]){overflow:hidden}
+@media(max-height:520px){
+  .ig-dialog{width:min(90vw,520px)}
+  .ig-paper{max-height:calc(94dvh - 56px)}
+}
+@container(max-width:800px){
+  .ig-gallery{--ig-w:calc((100cqw - 50px)*.56);--ig-pad:19px}
+  .ig-panel.is-open{flex-grow:6.363636}
+  .ig-pick::before{background:linear-gradient(rgba(var(--ig-ink),.5),transparent 30%,rgba(var(--ig-ink),.24) 45%,rgba(var(--ig-ink),.9) 72%,rgb(var(--ig-ink)))}
+  .ig-copy p{line-height:1.68;font-size:.875rem}
+}
+@container(max-width:660px){
+  .impact-sec .impact-head{margin-bottom:18px}
+  .impact-sec .impact-head p span{display:block}
+  .impact-sec .impact-kicker{gap:10px;font-size:.7rem}
+  .impact-kicker svg{width:49px}
+  .impact-sec .impact-head h3{margin:7px auto;font-size:clamp(1.14rem,5.75cqw,1.55rem);letter-spacing:.01em}
+  .impact-sec .impact-head p{font-size:.86rem;line-height:1.65;text-wrap:balance}
+  .ig-gallery{
+    --ig-w:100cqw;--ig-h:clamp(340px,86cqw,405px);--ig-pad:19px;
+    flex-direction:column;gap:7px;perspective:none;height:auto;
+  }
+  .ig-panel,.ig-panel.is-open{
+    transform:none;flex:0 0 auto;height:47px;border-radius:13px;
+    transition:height var(--ig-speed) var(--ig-ease);
+  }
+  .ig-panel.is-open{height:var(--ig-h)}
+  .ig-panel[data-id="1"]{--dy:-7%;--cy:51.5%}
+  .ig-panel[data-id="1"] .ig-crop{height:90%;mask-image:linear-gradient(#000 80%,transparent)}
+  .ig-panel[data-id="2"]{--dy:14%}
+  .ig-panel[data-id="4"]{--dy:26%}
+  .ig-panel[data-id="5"]{--dy:22%}
+  .ig-panel[data-id="6"]{--dy:26%}
+  .ig-stage{transform:translate(-50%,calc(-50% + var(--side)*6px + var(--dy,12%)))}
+  .ig-pick::after{background:linear-gradient(95deg,rgba(var(--ig-ink),.94),rgba(var(--ig-ink),.62) 40%,rgba(var(--ig-ink),.1) 84%,rgba(var(--ig-ink),.5))}
+  .ig-no{top:12px;left:var(--ig-pad);transform:none;font-size:17px;line-height:23px}
+  .ig-panel.is-open .ig-no{top:18px;font-size:19px}
+  .ig-spine{top:0;bottom:0;left:calc(var(--ig-pad) + 34px);display:flex;align-items:center;
+    transform:none;letter-spacing:.08em;writing-mode:horizontal-tb;font-size:.92rem}
+  .ig-spine::before{height:14px;margin:0 13px 0 0}
+  .ig-panel.is-open .ig-spine{transform:none}
+  .ig-panel:not(.is-open) .ig-pick{cursor:pointer}
+  .ig-view{height:44px;top:8px;right:9px;border:0;background:transparent;font-size:.76rem;padding:0 8px;text-shadow:0 1px 4px #16293a}
+  .ig-view::before{content:"";position:absolute;inset:5px -1px;z-index:-1;border-radius:999px;background:rgba(var(--ig-ink),.55);border:1px solid #ffffff57}
+  .ig-copy h4{font-size:1.24rem;margin-bottom:7px;gap:10px}
+  .ig-copy p{font-size:.89rem;line-height:1.7;letter-spacing:.012em}
+  .ig-panel[data-id="5"] .ig-crop{height:69%;top:4%;mask-image:linear-gradient(transparent,#000 10%,#000 70%,transparent)}
+  .ig-panel[data-id="6"] .ig-crop{top:12%;height:min(60%,calc(var(--ig-w)*.49))}
+  .ig-panel[data-id="5"] .ig-pick::before,.ig-panel[data-id="6"] .ig-pick::before{
+    background:linear-gradient(rgba(var(--ig-ink),.46),transparent 26%,rgba(var(--ig-ink),.28) 43%,rgba(var(--ig-ink),.95) 65%,rgb(var(--ig-ink)));
+  }
+}
+@container(max-width:326px){
+  .ig-gallery{--ig-h:350px;--ig-pad:16px}
+  .ig-copy p{font-size:.85rem}
+  .ig-copy h4{font-size:1.12rem}
+}
+@media(max-height:825px){
+  @container(min-width:330px) and (max-width:425px){
+    .ig-gallery{--ig-h:clamp(302px,calc(100svh - 474px),326px);gap:5px}
+    .ig-panel:not(.is-open){height:44px}
+    .ig-panel[data-id="5"] .ig-copy p{font-size:.856rem}
+    .impact-sec .impact-head{margin-bottom:14px}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .impact-sec *,.impact-sec *::before,.impact-sec *::after{transition:none!important;animation:none!important}
+}
+</style>
+<style>
+/* The paper wake */
+#journey{padding:0;max-width:1000px;background:none;box-shadow:none;border:0;border-radius:0;margin:clamp(72px,8.5vw,120px) auto 0}
+#journey>h3{font-size:clamp(23px,2.5vw,32px);margin-bottom:12px}
+.tl-track{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
+  padding:26px 0 34px;gap:0;align-items:center;
+  background:linear-gradient(105deg,#224738f5,#365d4ef5),url(media/fern.webp) center/cover;
+  border-radius:22px;box-shadow:0 10px 28px #153a2110;
+  --gap:clamp(68px,9vw,108px);--gold:#ffe1a8
+}
+html[data-theme=dark] .tl-track{background:linear-gradient(112deg,#193832f5,#284c40ee),url(media/fern.webp) center/cover;border:1px solid var(--line)}
+.channel{position:absolute;top:0;bottom:0;left:50%;width:calc(var(--gap)*1.75);transform:translateX(-50%);pointer-events:none}
+.channel .water{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px #0e31284d)}
+.current{animation:driftLine 10s linear infinite}
+.spark{animation:shimmer 4s ease-in-out alternate infinite}
+.boat{position:absolute;left:50%;top:12%;width:clamp(45px,5vw,61px);transform:translate(-50%,-50%);transition:top .85s cubic-bezier(.26,.77,.27,1)}
+.boat svg{display:block;filter:drop-shadow(-6px 7px 5px #0b251f77);animation:floatBoat 4s ease-in-out infinite alternate}
+.boat:before,.boat:after{content:"";position:absolute;inset:24% 0 2%;border-radius:50%;border:1px solid #e2f8e7b0;animation:ringBoat 3.4s ease-out infinite}
+.boat:after{animation-delay:-1.7s}
+@keyframes driftLine{to{stroke-dashoffset:-154}}
+@keyframes shimmer{to{opacity:.49}}
+@keyframes floatBoat{from{transform:translate(-1px,-2px) rotate(-4deg)}to{transform:translate(2px,3px) rotate(4deg)}}
+@keyframes ringBoat{0%{opacity:0;transform:scale(.58,.75)}30%{opacity:.67}100%{opacity:0;transform:scale(1.95,1.5)}}
+.tl-track .tl-step{width:100%;max-width:365px;margin:0;position:relative;padding:14px 28px;min-height:120px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;text-align:right;justify-self:end;margin-right:var(--gap);width:calc(100% - var(--gap));color:#f3f4e7}
+.tl-track .tl-step:nth-of-type(2){grid-row:1;grid-column:1}
+.tl-track .tl-step:nth-of-type(3){grid-row:2;grid-column:2}
+.tl-track .tl-step:nth-of-type(4){grid-row:3;grid-column:1}
+.tl-track .tl-step:nth-of-type(5){grid-row:4;grid-column:2}
+.tl-track .tl-step:nth-of-type(odd){text-align:left;justify-self:start;margin-right:0;margin-left:var(--gap)}
+.tl-track .tl-step::before,.tl-track .tl-step::after{display:none}
+.tl-track .t,.tl-track .warn .t{display:flex;align-items:center;color:inherit;font-weight:500;justify-content:flex-end;gap:6px}
+.tl-step:nth-of-type(odd) .t{justify-content:flex-start}
+.tl-track .tl-step p{line-height:1.74;margin:3px 0 0;color:#d4e4d6;font-size:14px;text-wrap:pretty}
+.stop{display:flex;align-items:center;gap:13px;background:none;border:0;padding:3px 0;color:inherit;
+  font:600 clamp(17px,1.7vw,22px)/1.6 var(--serif);cursor:pointer;transition:color .3s}
+.stop small{font:italic 18px Georgia,serif;color:#d2dec5;transition:color .3s}
+.stop:focus-visible,.tl-step .tl-i:focus-visible{outline:2px solid #fff2d0;outline-offset:3px}
+.tl-track .chosen .stop,.tl-track .chosen small{color:var(--gold)}
+.tl-track .chosen p{color:#fffef3}
+.tl-track .tl-i{opacity:1;flex:none;margin:0;color:#fff}
+.tl-track .tl-pop{left:auto;right:-20px;bottom:calc(100% + 10px);background:var(--panel);color:var(--ink);transform:none;text-align:left;max-width:68vw}
+.tl-track .tl-pop:after{border-top-color:var(--panel);left:auto;right:22px}
+.tl-track .tl-i:is(:focus,:hover) .tl-pop{transform:none;opacity:1;visibility:visible}
+.tl-track .tl-step:has(.tl-i:hover){z-index:5}
+@media(max-width:880px){
+ .tl-track .tl-step{padding-inline:18px}
+ .tl-track{--gap:68px}
+ .tl-track .stop{gap:7px;font-size:16px}
+ .tl-track .tl-step p{font-size:13px}
+}
+@media(max-width:720px){
+ .tl-track{display:flex;flex-direction:column;gap:0;padding:18px 15px 18px clamp(70px,20vw,103px);border-radius:16px}
+ .channel{left:clamp(37px,10.6vw,57px);width:clamp(58px,16vw,86px)}
+ .boat{width:36px}
+ .tl-track .tl-step,.tl-track .tl-step:nth-of-type(odd){max-width:none;margin:0;text-align:left;width:100%;min-height:115px;padding:12px 0 12px 6px}
+ .tl-track .tl-step .t{justify-content:flex-start}
+ .tl-track .tl-pop{max-width:72vw;right:auto;left:0}
+ .tl-track .tl-pop:after{display:none}
+ .tl-track .tl-i{position:static;display:inline-flex;width:18px;height:18px}
+ .tl-track .t{position:relative}
+ .tl-track .stop{gap:8px;font-size:clamp(14px,4.3vw,17px)}
+ .tl-track .stop small{font-size:14px}
+}
+@media(max-width:370px){.tl-track .tl-pop{left:-25px}}
+/* A full-colour illustrated accordion with a single six-cell art sheet */
+#impact{--ig-ink:26,47,27;--ig-tint:90,111,63;--ig-light:#ffe7aa}
+#impact .ig-panel{transform:none;background:var(--panel);box-shadow:0 5px 15px #1938210d}
+#impact .ig-stage,#impact .is-open .ig-stage{inset:0 auto auto 50%;transform:translateX(-50%);opacity:1;filter:none;width:max(var(--ig-w),var(--ig-h));height:auto;aspect-ratio:1}
+#impact .ig-crop{inset:0;width:100%;height:100%;mask:none;transform:none;overflow:hidden}
+#impact .tile{display:block;position:relative;overflow:hidden;aspect-ratio:1;width:100%;height:auto}
+#impact .tile img{display:block;position:absolute;max-width:none;left:0;top:0;width:300%;height:200%;margin:0;transform-origin:var(--px,16.67%) var(--py,25%);transform:translate(var(--x,0%),var(--y,0%)) scale(1.012)}
+.tile-2,.tile-5{--x:-33.333333%;--px:50%}
+.tile-3,.tile-6{--x:-66.666667%;--px:83.33333%}
+.tile-4,.tile-5,.tile-6{--y:-50%;--py:75%}
+#impact .ig-panel:not(.is-open) .ig-pick::after{background:linear-gradient(180deg,#24331b54,transparent 29%,#20341c11 44%,#142e1cca 94%)}
+#impact .ig-pick::before{background:linear-gradient(180deg,#2034141a,transparent 12%,transparent 40%,#24381325 52%,#172c16cb 81%,#172d1ae8)}
+#impact .ig-panel.is-open .ig-pick{background:none}
+#impact .ig-panel.is-open .ig-no{color:white}
+#impact .ig-view{background:#142e1c9c;backdrop-filter:blur(10px);color:#fff}
+#impact .ig-view:hover{background:#243f27}
+#impact .ig-copy h4{font-family:var(--serif);font-size:clamp(20px,2.4cqw,27px)}
+#impact .ig-copy p{color:#fffef8}
+#impact .ig-view:before{background:none;border:0}
+#impact .ig-copy h4:before{box-shadow:none}
+#impact .ig-no{font-family:Georgia,serif;font-weight:400}
+#impact .ig-dialog{width:min(94vw,520px,calc(100dvh - 178px));max-height:94svh;overflow:auto}
+#impact .ig-dialog .ig-paper{width:100%;aspect-ratio:1;overflow:auto}
+#impact .ig-caption{margin:0;padding:15px 20px 19px;color:var(--ink);font-size:.92rem;line-height:1.8}
+#impact .ig-dialog .zoom .zoom-frame{width:165%}
+#impact .ig-panel[data-id="3"]:not(.is-open) .ig-stage{margin-left:min(12cqw,120px)}
+#impact .ig-panel[data-id="5"]:not(.is-open) .ig-stage{margin-left:min(12cqw,120px)}
+#impact .ig-panel:not(.is-open) .ig-stage{transition:margin .5s,filter .5s}
+#impact .ig-panel.is-open .ig-stage{transition:margin .55s}
+@container(max-width:800px){
+ #impact .ig-panel.is-open .ig-pick::before{background:linear-gradient(transparent 27%,#25422122 40%,#132c18e8 79%,#132c18)}
+ #impact .ig-copy p{font-size:.83rem}
+}
+@container(max-width:660px){
+ #impact .ig-stage,#impact .is-open .ig-stage{top:0}
+ #impact .ig-panel:not(.is-open) .ig-stage{margin-left:0;top:-24cqw}
+ #impact .ig-panel:not(.is-open) .ig-pick::after{background:linear-gradient(100deg,#182f1ee0,#182f1e90 44%,#182f1e05 95%)}
+ #impact .ig-panel.is-open .ig-pick::before{background:linear-gradient(transparent 26%,#273d2112 39%,#162c14bf 70%,#142511ef)}
+ #impact .ig-view{background:#132913aa;top:10px;right:12px;padding:0 13px;height:34px;line-height:1;border:1px solid #fff6}
+ #impact .ig-copy h4{font-size:1.2rem}
+ #impact .ig-copy p{font-size:clamp(12px,3.6cqw,15px)}
+}
+@media(max-height:530px){#impact .ig-dialog{width:min(82vw,440px)}}
+
+.tl-track .tl-i .tl-pop{bottom:auto;top:calc(100% + 10px);white-space:normal;max-height:42svh;overflow:auto;font:400 13px/1.72 "Microsoft YaHei",sans-serif;pointer-events:auto}
+.tl-track .tl-pop:after{display:none}
+#impact .ig-panel.is-open .ig-pick:before{background:linear-gradient(transparent 22%,rgba(27,48,18,.02) 35%,rgba(23,42,21,.45) 57%,rgba(16,39,21,.88) 80%,#122b19ee)}
+#impact .ig-panel[data-id="1"]:not(.is-open) .ig-stage{margin-left:min(5cqw,47px)}
+@container(max-width:660px){#impact .ig-panel[data-id="1"]:not(.is-open) .ig-stage{margin-left:0}}
+
+/* One small ink drawing appears when each scene opens. */
+#impact .ink-sketch{opacity:0;position:absolute;left:47%;top:22%;width:7%;height:auto;pointer-events:none;color:#fffbe7;filter:drop-shadow(0 1px 2px #554f2ca3);stroke-width:1.6}
+#impact .tile-1 .ink-sketch{left:27%;top:28%}
+#impact .tile-2 .ink-sketch{left:54%;top:29%}
+#impact .tile-4 .ink-sketch{left:56%;top:33%}
+#impact .tile-6 .ink-sketch{top:19%}
+html:not(.no-motion) #impact .is-open .ink-sketch{animation:sketch-in 1.75s .32s ease both}
+@keyframes sketch-in{
+ 0%{opacity:0;transform:translate(-2px,9px) rotate(-8deg) scale(.74)}
+ 23%,58%{opacity:1}
+ 45%{transform:translate(2px,-4px) rotate(7deg) scale(1)}
+ 100%{opacity:0;transform:translate(0,-17px) rotate(-3deg) scale(.9)}
+}
+</style></head>
 <body>
 
-<nav class="top">
-  <a class="logo" href="index.html">走出回声 · ECHO OUT</a>
-  <a class="link homebtn" href="index.html">⌂ 主页</a>
-  <a class="link active" href="science.html">回声图鉴</a>
+<nav class="top" aria-label="网站导航">
+  <a class="logo" href="index.html"><svg viewBox="-40 -40 80 80" class="brand-flower" aria-hidden="true"><path fill="var(--petal)" d="M-8-24Q-5-37 12-34C29-36 27-22 34-16S33-3 36 6Q36 21 14 24C8 24 3 37-7 34Q-29 34-30 20C-40 15-36-1-36-8Q-33-23-20-22Q-15-27-8-24"/><g transform="rotate(0)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(24)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(48)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(72)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(96)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(120)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(144)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(168)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(192)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(216)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(240)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(264)"><path d="M0 -12 Q-2 -19 -1 -25.8" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(288)"><path d="M0 -12 Q-2 -19 -1 -21" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(312)"><path d="M0 -12 Q-2 -19 -1 -22.6" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><g transform="rotate(336)"><path d="M0 -12 Q-2 -19 -1 -24.2" fill="none" stroke="#ffeacb" stroke-linecap="round" stroke-width="1.85"/><circle cx="0" cy="-10" r="1.55" fill="#201b17"/></g><ellipse rx="8.6" ry="7.6" fill="#201b17"/><circle r="3" fill="var(--stem)"/></svg><strong>走出回声</strong><small>PTSD 互动科普</small></a>
+  <a class="link homebtn" href="index.html">首页</a>
+  <a class="link active" aria-current="page" href="science.html">回声图鉴</a>
   <a class="link" href="manual.html">助人自助手册</a>
   <a class="link hot" href="game.html">闯关体验</a>
 </nav>
@@ -27,12 +385,12 @@
       <div class="flip-inner">
         <div class="face front">
           <h3>创伤暴露</h3>
-          <p>PTSD 的前提不是"想太多"，而是实际经历、在场目睹，或得知亲密家人/朋友遭遇暴力或意外死亡；也包括救援、警务等工作中的反复、极端接触。</p>
+          <p>创伤暴露涉及实际或受到威胁的死亡、严重伤害或性暴力。可能是亲历、现场目睹、得知亲近的人遭遇创伤，或反复、极端地接触事件细节。</p>
           <span class="tag">DSM-5-TR 诊断标准 A</span>
           <span class="hint">点击翻面 → 什么算，什么不算</span>
         </div>
         <div class="face back"><span class="label">诊断标准 A · 边界</span>
-          <p><strong>算：</strong>直接经历；在场亲眼目睹；得知亲密家人或朋友遭遇暴力、意外死亡；救援、警务等工作中的反复或极端间接接触。</p>
+          <p><strong>算：</strong>直接经历；在场亲眼目睹；得知亲密家人或朋友经历创伤（涉及死亡或死亡威胁时须为暴力或意外事件）；救援、警务等工作中的反复或极端间接接触。</p>
           <p><strong>不算：</strong>通过电视、网络、影视、新闻图片得知（非工作性重复接触）。</p>
           <div class="note">"目击"指在场亲眼看到，不是看视频。是否达到诊断标准，仍需专业人员综合评估。</div>
         </div>
@@ -56,7 +414,7 @@
             </video>
             <button class="clip-hide" type="button" aria-controls="vid-b" aria-expanded="true">收起视频</button>
           </div>
-          <p>感恩节中场秀上，烟花与礼炮接连炸响，比利在球场与伊拉克战场之间被来回拉扯；战场画面像重播一样闯入当下。这不是“想起”，而是身体被拉回现场。</p>
+          <p>感恩节中场秀上，烟花与礼炮接连炸响，比利在球场与伊拉克战场之间被来回拉扯；战场画面像重播一样闯入当下。这可以帮助理解某些人仿佛重回现场的体验。</p>
           <div class="note">同类呈现：《漫长的季节》王响反复“回到”儿子离开的那个秋天。影视为艺术化呈现，个体表现存在差异。</div>
         </div>
       </div>
@@ -133,29 +491,45 @@
   </div>
   <p class="sym-note reveal">👆 点击卡片翻面：可观看真实影视作品中对PTSD发作的展现片段(艺术化呈现，仅供对照理解，不构成诊断示例)。</p>
 
-  <div class="timeline reveal">
+  <div class="timeline reveal" id="journey">
     <h3>诊断标准 · 时间轴视角</h3>
-    <p class="note">不是所有痛苦经历都等于 PTSD，诊断有清晰的时间与功能标准（依据 DSM-5-TR 简化整理）</p>
-    <div class="tl-track">
-      <div class="tl-step">
-        <div class="t">暴露于创伤事件<span class="f-i tl-i" tabindex="0" role="button" aria-label="查看创伤暴露的边界说明">i<span class="f-pop tl-pop">创伤暴露包括：① 直接经历；② 在场亲眼目睹；③ 得知亲密家人或朋友遭遇暴力、意外死亡；④ 救援、警务等工作中的反复或极端间接接触。通过电视、网络、影视、新闻图片得知不算（工作性重复接触除外）。"目击"指在场亲眼看到，不是看视频。</span></span></div>
+    <p class="note">依据 DSM-5-TR 简化整理。需要帮助时，无须等满一个月。</p>
+    <div class="tl-track" role="group" aria-label="诊断标准时间轴，选择节点移动纸船"><div class="channel" aria-hidden="true">
+    <svg class="water" viewBox="0 0 200 600" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="stream" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#75b4bc"/><stop offset=".63" stop-color="#a8ced0"/><stop offset="1" stop-color="#d0e2cd"/></linearGradient>
+      <filter id="rag"><feTurbulence baseFrequency=".097" numOctaves="3" type="fractalNoise" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
+    </defs>
+    <g filter="url(#rag)"><path fill="#f8edce" d="M1.0 0 7.9 3 9.7 6 5.5 9 2.8 12 10.2 15 12.9 18 6.6 21 1.0 24 13.2 27 8.5 30 9.8 33 1.6 36 9.7 39 3.7 42 11.9 45 7.5 48 15.6 51 13.0 54 4.0 57 8.7 60 20.5 63 13.1 66 12.9 69 16.6 72 7.4 75 12.7 78 12.3 81 19.5 84 21.6 87 7.2 90 13.2 93 13.7 96 19.1 99 17.6 102 12.4 105 13.1 108 15.3 111 19.1 114 22.5 117 13.5 120 26.8 123 16.1 126 16.4 129 13.9 132 23.1 135 17.1 138 21.3 141 20.0 144 18.3 147 22.3 150 15.7 153 21.6 156 22.9 159 21.1 162 23.6 165 24.8 168 27.9 171 26.1 174 22.6 177 26.7 180 33.0 183 25.4 186 19.5 189 29.9 192 24.1 195 33.2 198 22.6 201 24.8 204 28.0 207 30.9 210 34.6 213 28.9 216 27.1 219 34.3 222 30.8 225 33.0 228 31.6 231 34.5 234 31.2 237 34.4 240 37.9 243 34.9 246 33.6 249 41.9 252 33.3 255 36.9 258 33.9 261 31.9 264 32.9 267 34.2 270 41.4 273 33.9 276 40.9 279 40.8 282 41.4 285 34.9 288 40.3 291 38.1 294 39.5 297 40.8 300 48.5 303 42.7 306 42.9 309 45.6 312 42.2 315 38.7 318 48.7 321 46.7 324 50.2 327 44.9 330 42.9 333 48.9 336 51.2 339 45.6 342 45.9 345 50.2 348 43.2 351 47.6 354 47.8 357 50.0 360 53.3 363 51.8 366 52.6 369 53.6 372 54.5 375 52.1 378 51.8 381 50.7 384 55.1 387 57.9 390 51.2 393 58.9 396 55.1 399 56.3 402 52.7 405 57.8 408 61.0 411 57.8 414 60.4 417 56.4 420 60.5 423 59.8 426 57.6 429 57.3 432 57.9 435 58.3 438 58.4 441 63.7 444 66.1 447 61.4 450 68.4 453 61.2 456 65.1 459 64.8 462 67.7 465 71.7 468 69.4 471 64.3 474 68.0 477 65.7 480 65.5 483 67.3 486 70.0 489 64.6 492 70.0 495 67.5 498 70.4 501 67.1 504 66.6 507 70.6 510 65.1 513 70.9 516 75.2 519 77.1 522 73.5 525 76.4 528 73.1 531 73.9 534 73.4 537 73.2 540 77.3 543 78.6 546 75.2 549 76.1 552 71.7 555 75.3 558 71.0 561 75.8 564 78.0 567 80.6 570 84.3 573 84.6 576 74.5 579 74.2 582 74.3 585 77.8 588 83.6 591 84.0 594 79.8 597 79.7 600 117.6 600 114.6 597 116.5 594 119.4 591 115.6 588 122.9 585 117.3 582 124.7 579 123.6 576 116.3 573 117.7 570 117.4 567 122.3 564 127.5 561 126.0 558 126.6 555 124.9 552 122.5 549 125.3 546 121.8 543 129.5 540 125.7 537 123.3 534 123.1 531 128.6 528 132.0 525 128.6 522 128.1 519 122.2 516 133.3 513 131.7 510 129.6 507 131.1 504 130.7 501 130.8 498 129.0 495 129.5 492 135.9 489 130.2 486 136.8 483 133.0 480 132.3 477 135.0 474 134.0 471 132.1 468 136.9 465 135.3 462 134.8 459 130.6 456 136.9 453 135.4 450 134.7 447 140.3 444 144.0 441 139.4 438 141.8 435 137.0 432 142.0 429 145.1 426 141.2 423 141.0 420 141.8 417 141.3 414 146.5 411 143.9 408 144.9 405 150.5 402 138.4 399 141.8 396 148.8 393 144.3 390 143.7 387 153.3 384 147.6 381 148.6 378 149.8 375 146.8 372 143.2 369 152.7 366 152.7 363 150.5 360 150.2 357 157.2 354 148.5 351 142.2 348 154.6 345 156.8 342 150.2 339 156.6 336 153.5 333 157.8 330 159.3 327 148.5 324 152.9 321 155.7 318 161.6 315 155.8 312 161.6 309 159.5 306 164.5 303 156.2 300 156.0 297 158.1 294 161.5 291 156.5 288 164.4 285 157.5 282 153.4 279 159.2 276 165.6 273 161.7 270 159.3 267 155.3 264 167.1 261 161.3 258 163.1 255 161.4 252 160.9 249 163.8 246 169.7 243 163.0 240 172.8 237 169.6 234 167.9 231 163.9 228 161.5 225 173.6 222 166.4 219 165.1 216 175.3 213 166.3 210 163.3 207 176.5 204 161.5 201 177.9 198 173.5 195 179.1 192 176.6 189 178.9 186 168.3 183 177.6 180 172.2 177 169.2 174 176.1 171 173.6 168 180.3 165 173.0 162 180.1 159 178.2 156 178.0 153 172.1 150 181.5 147 187.2 144 171.7 141 182.8 138 185.4 135 182.0 132 180.0 129 175.7 126 182.4 123 182.5 120 183.2 117 177.7 114 186.9 111 184.5 108 182.4 105 189.3 102 194.5 99 192.9 96 186.3 93 180.1 90 192.1 87 176.5 84 182.7 81 188.0 78 192.7 75 181.4 72 176.7 69 191.0 66 197.0 63 192.0 60 186.0 57 199.0 54 191.9 51 199.0 48 192.7 45 197.4 42 192.4 39 197.2 36 197.5 33 194.4 30 189.6 27 199.0 24 190.7 21 188.4 18 198.0 15 188.4 12 192.0 9 199.0 6 198.5 3 196.8 0Z"/><path fill="#fffdf0" d="M2.7 0 12.0 3 11.3 6 8.3 9 3.4 12 11.4 15 12.4 18 8.2 21 1.9 24 14.0 27 10.9 30 11.9 33 1.8 36 10.5 39 6.3 42 13.3 45 13.5 48 17.4 51 15.8 54 5.0 57 10.4 60 23.2 63 16.6 66 14.1 69 18.9 72 13.3 75 16.3 78 14.8 81 19.7 84 23.8 87 12.4 90 18.4 93 15.3 96 19.1 99 19.5 102 13.9 105 16.5 108 15.1 111 20.3 114 25.7 117 17.5 120 30.0 123 18.9 126 19.9 129 20.3 132 21.6 135 24.0 138 23.2 141 24.7 144 18.8 147 24.3 150 21.9 153 25.1 156 28.4 159 25.3 162 26.1 165 26.8 168 31.6 171 32.3 174 26.3 177 28.5 180 33.4 183 31.0 186 26.0 189 30.0 192 30.5 195 34.3 198 25.8 201 29.4 204 28.9 207 31.5 210 35.7 213 31.7 216 33.9 219 34.6 222 34.4 225 34.5 228 31.1 231 36.9 234 35.9 237 34.9 240 43.0 243 40.5 246 39.5 249 42.7 252 33.6 255 38.0 258 36.3 261 38.5 264 35.9 267 40.0 270 47.1 273 37.2 276 42.6 279 42.4 282 43.7 285 40.1 288 43.3 291 38.2 294 38.7 297 46.1 300 52.0 303 45.2 306 45.8 309 46.7 312 41.7 315 43.4 318 50.3 321 53.8 324 50.4 327 46.6 330 48.9 333 54.2 336 54.6 339 49.6 342 51.9 345 54.9 348 47.4 351 50.5 354 52.7 357 49.4 360 55.7 363 55.2 366 58.0 369 54.9 372 58.8 375 54.4 378 56.8 381 52.0 384 55.9 387 59.0 390 50.6 393 61.3 396 58.3 399 60.6 402 58.0 405 59.2 408 63.2 411 59.5 414 62.0 417 63.3 420 64.6 423 60.3 426 59.7 429 64.1 432 62.7 435 62.7 438 60.0 441 65.1 444 68.3 447 68.0 450 68.2 453 67.0 456 69.5 459 65.4 462 67.9 465 73.3 468 69.1 471 68.0 474 69.5 477 67.6 480 70.9 483 71.3 486 70.1 489 71.2 492 73.5 495 70.5 498 76.5 501 71.7 504 72.8 507 69.3 510 72.1 513 74.2 516 74.2 519 78.4 522 75.1 525 78.6 528 78.5 531 76.6 534 79.5 537 76.3 540 79.9 543 78.5 546 76.5 549 80.1 552 76.1 555 80.9 558 77.0 561 83.3 564 80.7 567 80.1 570 84.7 573 85.7 576 80.1 579 80.5 582 81.3 585 83.1 588 85.9 591 84.6 594 80.4 597 82.2 600 116.1 600 113.5 597 113.8 594 117.6 591 116.3 588 116.9 585 117.5 582 117.8 579 117.7 576 114.8 573 115.2 570 116.9 567 123.1 564 124.1 561 123.9 558 121.7 555 120.8 552 123.0 549 122.0 546 120.6 543 125.2 540 123.0 537 121.6 534 122.1 531 121.3 528 125.6 525 125.9 522 126.1 519 120.8 516 126.8 513 126.2 510 124.0 507 125.5 504 128.9 501 128.5 498 129.4 495 127.3 492 133.3 489 127.9 486 129.6 483 125.8 480 133.4 477 129.8 474 130.8 471 130.6 468 132.8 465 135.4 462 135.3 459 128.9 456 132.0 453 136.5 450 133.7 447 139.5 444 138.4 441 136.5 438 138.5 435 134.6 432 135.7 429 140.7 426 141.1 423 141.0 420 139.9 417 137.2 414 139.8 411 141.2 408 142.5 405 144.0 402 138.3 399 140.4 396 141.3 393 144.1 390 141.1 387 149.3 384 148.8 381 146.1 378 144.9 375 141.2 372 142.3 369 145.5 366 151.6 363 148.0 360 144.1 357 154.4 354 145.0 351 141.4 348 151.7 345 155.1 342 149.1 339 152.3 336 149.2 333 150.8 330 153.5 327 147.6 324 148.2 321 154.3 318 154.1 315 153.2 312 155.9 309 158.1 306 159.7 303 155.9 300 154.3 297 157.1 294 161.6 291 152.8 288 157.6 285 155.5 282 153.1 279 155.6 276 159.5 273 158.6 270 154.6 267 154.6 264 165.5 261 159.9 258 157.2 255 160.1 252 160.2 249 163.2 246 164.7 243 156.8 240 170.9 237 166.6 234 166.4 231 161.2 228 155.5 225 171.7 222 163.2 219 161.8 216 172.0 213 166.1 210 160.8 207 169.9 204 158.7 201 174.6 198 169.3 195 176.1 192 175.2 189 171.8 186 163.6 183 172.5 180 168.2 177 166.8 174 175.1 171 171.9 168 178.9 165 171.8 162 177.6 159 176.7 156 175.6 153 167.3 150 180.0 147 182.1 144 166.4 141 176.9 138 178.7 135 179.5 132 178.9 129 171.1 126 182.8 123 182.0 120 181.0 117 174.1 114 185.6 111 179.9 108 182.6 105 188.6 102 189.0 99 186.5 96 183.7 93 178.9 90 189.5 87 174.1 84 179.7 81 188.6 78 189.5 75 181.5 72 178.2 69 190.3 66 192.0 63 189.6 60 186.4 57 196.9 54 189.2 51 198.5 48 190.7 45 194.8 42 191.3 39 198.4 36 197.6 33 192.0 30 186.0 27 199.0 24 187.7 21 188.0 18 190.3 15 186.1 12 188.5 9 196.5 6 196.5 3 193.0 0Z"/>
+    <path fill="url(#stream)" d="M5.0 0 13.8 3 12.8 6 12.8 9 7.5 12 13.8 15 17.0 18 10.4 21 3.4 24 17.1 27 13.9 30 14.0 33 5.5 36 14.5 39 10.9 42 16.8 45 16.3 48 20.6 51 20.2 54 8.8 57 14.7 60 25.0 63 18.3 66 18.5 69 20.6 72 16.6 75 19.9 78 18.6 81 22.4 84 26.3 87 16.2 90 22.0 93 19.5 96 21.9 99 21.2 102 16.1 105 19.0 108 19.3 111 22.0 114 28.5 117 18.8 120 32.2 123 21.3 126 22.6 129 23.1 132 25.8 135 25.8 138 25.5 141 26.9 144 21.6 147 26.5 150 23.9 153 28.7 156 31.4 159 29.8 162 29.7 165 31.4 168 34.0 171 34.3 174 28.1 177 32.0 180 36.6 183 33.5 186 27.7 189 33.4 192 32.9 195 38.5 198 30.1 201 34.0 204 33.1 207 34.1 210 40.2 213 36.1 216 36.3 219 39.1 222 37.4 225 36.4 228 35.4 231 38.6 234 39.7 237 39.3 240 45.9 243 42.5 246 42.8 249 44.9 252 36.6 255 42.0 258 38.5 261 40.7 264 38.6 267 42.8 270 48.6 273 41.2 276 45.3 279 44.6 282 45.1 285 43.0 288 45.1 291 42.4 294 43.3 297 50.0 300 53.9 303 47.8 306 49.8 309 48.6 312 45.7 315 47.3 318 52.7 321 55.8 324 53.2 327 48.5 330 50.9 333 57.9 336 56.1 339 52.4 342 54.4 345 59.4 348 51.2 351 54.1 354 56.5 357 53.6 360 57.5 363 57.2 366 60.2 369 56.5 372 61.9 375 55.9 378 60.4 381 56.4 384 60.3 387 62.3 390 55.0 393 64.7 396 62.7 399 62.5 402 59.9 405 62.5 408 66.1 411 63.7 414 65.0 417 65.7 420 67.2 423 64.7 426 63.6 429 66.0 432 64.3 435 67.3 438 63.5 441 67.4 444 70.9 447 69.5 450 71.3 453 70.4 456 72.2 459 69.2 462 70.6 465 74.8 468 72.9 471 70.4 474 73.3 477 71.6 480 74.7 483 74.1 486 73.4 489 73.0 492 76.1 495 74.1 498 78.6 501 75.9 504 74.3 507 73.6 510 74.3 513 78.4 516 78.0 519 80.5 522 76.8 525 80.2 528 80.4 531 79.9 534 82.2 537 79.7 540 82.8 543 82.7 546 80.7 549 83.3 552 79.6 555 82.3 558 80.2 561 84.8 564 82.8 567 83.4 570 87.7 573 87.5 576 82.9 579 82.2 582 82.8 585 86.8 588 88.5 591 87.6 594 84.4 597 85.7 600 114.5 600 110.6 597 110.4 594 115.4 591 111.7 588 114.3 585 114.2 582 116.4 579 114.7 576 112.8 573 113.0 570 114.4 567 119.3 564 120.2 561 119.9 558 119.0 555 116.6 552 119.8 549 119.5 546 116.3 543 122.2 540 120.3 537 120.0 534 119.5 531 119.9 528 124.0 525 122.1 522 121.6 519 119.1 516 124.6 513 124.8 510 121.3 507 123.0 504 124.4 501 124.7 498 126.1 495 125.0 492 129.1 489 125.7 486 128.0 483 123.8 480 129.1 477 127.8 474 128.1 471 126.4 468 128.8 465 132.4 462 131.8 459 126.5 456 128.2 453 132.5 450 129.3 447 135.5 444 135.8 441 134.9 438 135.2 435 132.8 432 134.2 429 137.6 426 136.9 423 137.3 420 137.6 417 134.2 414 137.4 411 139.5 408 140.8 405 142.2 402 134.1 399 136.6 396 139.5 393 141.0 390 138.8 387 145.6 384 144.6 381 142.5 378 141.7 375 139.3 372 138.1 369 143.9 366 149.2 363 146.3 360 142.7 357 150.5 354 141.8 351 138.4 348 150.1 345 150.9 342 145.6 339 147.8 336 145.8 333 149.2 330 150.3 327 143.5 324 144.4 321 151.1 318 152.7 315 149.0 312 152.6 309 154.5 306 156.2 303 152.4 300 149.7 297 155.2 294 158.7 291 148.7 288 155.7 285 151.6 282 148.4 279 152.3 276 156.7 273 154.5 270 153.1 267 150.2 264 161.1 261 158.5 258 155.8 255 157.5 252 157.6 249 159.5 246 162.6 243 154.6 240 166.3 237 163.3 234 161.9 231 159.0 228 153.0 225 168.0 222 160.1 219 159.4 216 167.6 213 162.7 210 159.3 207 167.5 204 156.1 201 171.4 198 166.5 195 174.6 192 171.3 189 170.0 186 159.4 183 168.8 180 166.5 177 164.9 174 171.6 171 168.1 168 174.6 165 169.4 162 174.6 159 174.2 156 172.9 153 165.8 150 176.4 147 179.0 144 162.8 141 175.0 138 176.7 135 175.0 132 175.8 129 169.5 126 179.6 123 178.0 120 178.2 117 171.1 114 181.6 111 177.1 108 179.1 105 185.8 102 187.1 99 184.2 96 180.6 93 177.1 90 186.8 87 170.6 84 177.1 81 185.0 78 186.3 75 177.8 72 173.6 69 187.7 66 188.7 63 185.7 60 183.1 57 193.4 54 186.2 51 194.0 48 186.4 45 191.7 42 187.7 39 194.5 36 193.0 33 188.6 30 182.3 27 195.4 24 183.3 21 184.3 18 188.9 15 183.3 12 186.4 9 193.3 6 193.4 3 188.9 0Z"/></g>
+    <g class="spark"><circle cx="98.4" cy="512" r="2.7" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="96.6" cy="309" r="2.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="126.4" cy="298" r="1.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="82.9" cy="240" r="1.8" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="62.2" cy="134" r="2.7" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="127.7" cy="126" r="2.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="94.6" cy="520" r="2.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="103.5" cy="162" r="3.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(74.7 330)rotate(-27)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="71.6" cy="316" r="1.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="91.3" cy="476" r="3.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="123.1" cy="86" r="3.4" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="127.7" cy="9" r="1.8" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="94.4" cy="450" r="1.6" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="60.6" cy="36" r="3.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="92.6" cy="418" r="1.6" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="107.2" cy="540" r="1.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="63.8" cy="264" r="1.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="106.2" cy="142" r="1.7" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="112.4" cy="415" r="3.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="104.5" cy="206" r="3.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="107.6" cy="373" r="1.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="94.2" cy="483" r="3.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="129.8" cy="81" r="1.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(115.7 460)rotate(3)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="128.0" cy="208" r="2.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="95.0" cy="293" r="2.8" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="81.6" cy="425" r="2.4" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="101.1" cy="563" r="3.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="95.7" cy="33" r="1.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="136.8" cy="123" r="2.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="58.7" cy="55" r="1.6" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(58.9 39)rotate(3)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="97.8" cy="394" r="2.6" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="139.7" cy="42" r="1.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="125.9" cy="156" r="1.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="108.2" cy="354" r="3.4" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="109.6" cy="141" r="2.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="149.6" cy="98" r="2.8" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="97.0" cy="193" r="3.6" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(96.0 288)rotate(-18)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="149.5" cy="50" r="1.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="130.1" cy="77" r="2.4" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="92.4" cy="251" r="2.8" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="128.9" cy="286" r="1.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="99.6" cy="565" r="2.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="109.8" cy="422" r="1.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="97.0" cy="293" r="1.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(94.1 212)rotate(-19)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="107.3" cy="389" r="1.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="119.0" cy="292" r="2.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="130.3" cy="179" r="2.7" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="105.7" cy="369" r="2.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="95.6" cy="455" r="2.7" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="103.5" cy="409" r="1.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="101.0" cy="528" r="3.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(42.6 70)rotate(6)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="90.6" cy="270" r="3.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="91.4" cy="297" r="3.7" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="104.4" cy="132" r="1.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="82.9" cy="376" r="2.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="88.1" cy="388" r="2.1" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="61.8" cy="132" r="3.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="91.2" cy="321" r="2.8" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><path transform="translate(121.6 345)rotate(31)" d="M0-6 1.4-1 6 0 1.2 1 0 6-1.6 1-6 0-1.3-1Z" fill="#fff7cb"/><circle cx="130.0" cy="135" r="3.0" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="138.1" cy="75" r="2.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="119.1" cy="377" r="2.9" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="69.6" cy="310" r="3.6" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="73.3" cy="239" r="3.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="106.2" cy="466" r="3.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="105.8" cy="477" r="2.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="100.8" cy="539" r="1.3" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="115.4" cy="153" r="3.2" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="107.0" cy="519" r="2.5" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/><circle cx="114.0" cy="20" r="2.4" fill="none" stroke="#ffffe8" stroke-width="1.1" opacity=".65"/></g>
+    <path class="current" fill="none" d="M74 0Q97 51 71 103T82 195T77 310T94 442L98 592M137 0Q106 70 132 142T119 292T108 453L100 588" stroke="#fbffe7" opacity=".58" stroke-width="1.4" stroke-dasharray="6 14 33 24"/>
+    </svg>
+    <div class="boat"><svg viewBox="0 0 72 112" fill="none">
+      <path d="M36 2 63 41 56 84 36 110 15 85 8 41Z" fill="#fff8dd"/>
+      <path d="m36 2-6 77L15 85 8 41Z" fill="#e1d2ac"/><path d="M36 2 48 78 56 84 63 41Z" fill="#fffdf0"/>
+      <path d="m36 14-18 32 1 28 17 25 16-25 2-28Z" fill="#b9ae91"/><path d="m36 14-1 68-16-8L18 46Z" fill="#f4eccc"/>
+      <path d="M35 82 36 14 54 46 52 74Z" fill="#d6c7a6"/>
+      <path d="m18 46 36 0-3 12H20Z" fill="#fffced"/><path d="m20 58 31 0v4H20Z" fill="#aa9978"/>
+      <path d="m36 110 20-26-20-12-21 13Z" fill="#fff8df"/><path d="m36 110 20-26-20-12Z" fill="#ebdab8"/>
+      <path d="m36 14-18 32-10-5L36 2Z" fill="#fffdf4"/>
+    </svg></div></div>
+      <div class="tl-step"><div class="t"><button type="button" class="stop" aria-pressed="true"><small>01</small>暴露于创伤事件</button><span class="f-i tl-i" tabindex="0" role="button" aria-label="查看创伤暴露的边界说明">i<span class="f-pop tl-pop">创伤暴露包括：① 直接经历；② 在场亲眼目睹；③ 得知亲密家人或朋友经历创伤（涉及死亡或死亡威胁时须为暴力或意外事件）；④ 救援、警务等工作中的反复或极端间接接触。通过电视、网络、影视、新闻图片得知不算（工作性重复接触除外）。"目击"指在场亲眼看到，不是看视频。</span></span></div>
         <p>亲历、在场目睹，或得知亲密家人/朋友遭遇暴力或意外死亡</p>
       </div>
-      <div class="tl-step">
-        <div class="t">最初 1 个月内</div>
+      <div class="tl-step"><div class="t"><button type="button" class="stop" aria-pressed="false"><small>02</small>最初 1 个月内</button></div>
         <p>出现应激反应属常见现象，多数人会随时间自然缓解</p>
       </div>
-      <div class="tl-step warn">
-        <div class="t">持续超过 1 个月</div>
-        <p>四类症状持续存在，并带来显著痛苦、影响工作/学习/人际功能</p>
+      <div class="tl-step warn"><div class="t"><button type="button" class="stop" aria-pressed="false"><small>03</small>持续超过 1 个月</button></div>
+        <p>四组症状达到相应标准，并带来明显痛苦或影响学习、工作、人际关系</p>
       </div>
-      <div class="tl-step warn">
-        <div class="t">考虑 PTSD 评估</div>
-        <p>需排除物质或躯体疾病所致，也不能更好地用其他精神障碍解释；6 个月后出现者称"延迟表达"，同样真实</p>
+      <div class="tl-step warn"><div class="t"><button type="button" class="stop" aria-pressed="false"><small>04</small>考虑 PTSD 评估</button></div>
+        <p>需排除物质或躯体疾病所致，也需评估其他可能的原因；6 个月后出现者称"延迟表达"，同样真实</p>
       </div>
     </div>
     <div class="formula reveal">
-      <div class="f-title">PTSD 公式</div>
+      <div class="f-title">PTSD 评估要点</div>
       <div class="f-row">
         <span class="f-block">创伤暴露</span>
         <span class="f-op">+</span>
@@ -163,7 +537,7 @@
         <span class="f-op">+</span>
         <span class="f-block">持续超过 1 个月</span>
         <span class="f-op">+</span>
-        <span class="f-block">显著功能损害</span>
+        <span class="f-block">明显痛苦或功能损害</span>
         <span class="f-break"></span>
         <span class="f-op">=</span>
         <span class="f-block result">需考虑 PTSD 的专业评估与诊断</span>
@@ -193,19 +567,19 @@
         <article class="diff-card reveal">
           <span class="diff-tag">01 · 时间</span>
           <h4>急性应激障碍（ASD）</h4>
-          <p>创伤后 3 天–1 个月出现的侵入、回避、解离、警觉等反应。多数会随时间缓解；<br>若满 1 个月仍持续并影响功能，再评估 PTSD。</p>
+          <p>创伤后可能出现侵入、回避、解离等反应。急性应激障碍的症状持续 3 天至 1 个月，并造成明显痛苦或功能损害。</p>
           <div class="diff-key">关键：不是"马上贴标签"，也不是"忍一忍就好"。</div>
         </article>
         <article class="diff-card reveal">
           <span class="diff-tag">02 · 创伤类型</span>
-          <h4>复杂性创伤（CPTSD，ICD-11）</h4>
+          <h4>复杂性 PTSD（ICD-11）</h4>
           <p>长期、反复的创伤（童年虐待、家暴、长期控制）后，除 PTSD 三簇外，还可能有情绪调节困难、负性自我概念、人际关系障碍。DSM-5-TR 未单列，ICD-11 有独立诊断。</p>
-          <div class="diff-key">关键：需要更长期的稳定化、关系修复与专业支持。</div>
+          <div class="diff-key">关键：评估还需关注情绪调节、自我看法和人际关系。</div>
         </article>
         <article class="diff-card reveal">
           <span class="diff-tag">03 · 年龄</span>
           <h4>儿童与青少年</h4>
-          <p>可能表现为游戏性重演、退行、分离焦虑、易怒或冒险、成绩下降，容易被误认为"叛逆"或"不听话"。<br>6 岁以下 DSM-5-TR 有单独标准。</p>
+          <p>可能表现为游戏性重演、退行、分离焦虑、易怒或冒险、成绩下降，容易被误认为"叛逆"或"不听话"。<br>DSM-5-TR 对 6 岁及以下儿童另设标准。</p>
           <div class="diff-key">关键：让家长/学校参与评估，但不要把孩子的反应当成羞耻。</div>
         </article>
       </div>
@@ -224,86 +598,108 @@
     </div>
   </div>
 
-<div class="impact-sec">
-    <div class="impact-head reveal">
-      <span class="impact-kicker">IMPACT · 真实影响</span>
-      <h3>症状之外，生活被改变的部分</h3>
-      <p>PTSD 不只发生在回忆里，它会一点点渗进睡眠、专注、关系与身体。</p>
+<div class="impact-sec" id="impact" role="region" aria-labelledby="impact-title">
+<div class="impact-head reveal">
+      <span class="impact-kicker"><svg aria-hidden="true" viewBox="0 0 72 20" width="72" height="20" stroke="currentColor" fill="none" stroke-linecap="round"><path opacity=".47" d="M1 10h27"/><path stroke-width="1.6" d="M34 9v2m5-4v6m5-10v14m5-11v8m5-13v18m5-14v10m5-8v6m5-4v2"/></svg>IMPACT · 真实影响<svg aria-hidden="true" viewBox="0 0 72 20" width="72" height="20" stroke="currentColor" fill="none" stroke-linecap="round"><path opacity=".47" d="M1 10h27"/><path stroke-width="1.6" d="M34 9v2m5-4v6m5-10v14m5-11v8m5-13v18m5-14v10m5-8v6m5-4v2"/></svg></span>
+      <h3 id="impact-title">症状之外，生活被改变的部分</h3>
+      <p>PTSD 不只发生在回忆里，<span>它会一点点渗进睡眠、专注、关系与身体。</span></p>
     </div>
-    <div class="impact-grid">
-      <div class="impact-card reveal">
-        <span class="impact-no">01</span>
-        <h4>睡眠被 "劫持"</h4>
-        <p>噩梦反复出现、入睡困难、夜里频繁惊醒——长期睡眠剥夺又反过来放大焦虑与易怒，形成恶性循环。</p>
-      </div>
-      <div class="impact-card reveal">
-        <span class="impact-no">02</span>
-        <h4>注意力与工作学习</h4>
-        <p>持续警觉消耗大量认知资源，难以专注、记忆下降，原本熟练的任务变得吃力。</p>
-      </div>
-      <div class="impact-card reveal">
-        <span class="impact-no">03</span>
-        <h4>亲密关系与信任</h4>
-        <p>情感麻木与疏离让人"明明想靠近，却推开了所有人"；回避社交让支持系统进一步缩小。</p>
-      </div>
-      <div class="impact-card reveal">
-        <span class="impact-no">04</span>
-        <h4>身体健康</h4>
-        <p>长期应激状态与头痛、肠胃不适、心血管负担等躯体症状相关——心理的创伤，从来都写在身体上。</p>
-      </div>
-    </div>
-
-    <div class="extra-notes reveal">
-      <div class="en-card">
-        <h4>常一起出现</h4>
-        <p>PTSD 常与抑郁、焦虑、物质使用、慢性疼痛和睡眠障碍共存，自杀风险也会升高。主动询问"有没有想伤害自己"不会诱发自杀，反而能打开求助的门。</p>
-      </div>
-      <div class="en-card">
-        <h4>不同人群，不同样子</h4>
-        <p>儿童可能用游戏重演、退行、分离焦虑表达；青少年可能易怒、冒险、成绩下滑；老年人、孕产期女性和救援人员也各有特点。文化背景会影响人如何描述痛苦。</p>
-      </div>
-    </div>
-
-  </div>
-</section><section class="sm-sec">
-  <div class="sm-head">
-    <h2>站点地图 · 从看懂，到陪伴，再到复原</h2>
-    <span class="sm-hint">点击站点进入</span>
-  </div>
+<div class="ig-gallery" role="group" aria-label="六种真实影响">
+<article class="ig-panel is-left" data-id="1">
+  <button class="ig-pick" type="button" aria-label="01 睡眠被“劫持”" aria-expanded="false" aria-controls="ig-copy-1">
+    <span class="ig-stage"><span class="ig-crop"><span class="tile tile-1"><img src="media/moments.png" width="1536" height="1024" alt="女孩醒着攥住被角，枕边的白猫睡着了" draggable="false"><svg class="ink-sketch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M16 3A9 9 0 1 0 21 16 9 9 0 0 1 16 3ZM6 2v4M4 4h4M19 7v4m-2-2h4"/></svg></span></span></span>
+    <span class="ig-no" aria-hidden="true">01</span><span class="ig-spine" aria-hidden="true">睡眠</span>
+  </button>
+  <div id="ig-copy-1" class="ig-copy" aria-hidden="true"><h4>睡眠被“劫持”</h4><p><span>噩梦反复出现、</span><wbr><span>入睡困难、</span><wbr><span>夜里频繁惊醒——</span><wbr><span>长期睡眠剥夺</span><wbr><span>又反过来放大</span><wbr><span>焦虑与易怒，</span><wbr><span>形成恶性循环。</span></p></div>
+  <button type="button" class="ig-view" aria-label="查看完整插画 · 睡眠被“劫持”" aria-haspopup="dialog" disabled><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>看大图</span></button>
+</article>
+<article class="ig-panel is-left" data-id="2">
+  <button class="ig-pick" type="button" aria-label="02 注意力与工作学习" aria-expanded="false" aria-controls="ig-copy-2">
+    <span class="ig-stage"><span class="ig-crop"><span class="tile tile-2"><img src="media/moments.png" width="1536" height="1024" alt="女孩在书桌前停下笔，侧头把手放在耳边" draggable="false"><svg class="ink-sketch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 10 22 3l-6 18-5-7-5 4 1-6ZM7 12 22 3 11 14"/></svg></span></span></span>
+    <span class="ig-no" aria-hidden="true">02</span><span class="ig-spine" aria-hidden="true">工作与学习</span>
+  </button>
+  <div id="ig-copy-2" class="ig-copy" aria-hidden="true"><h4>注意力与工作学习</h4><p><span>警觉时，总有一点声音</span><wbr><span>把注意力带走。</span><wbr><span>有些人发现，</span><wbr><span>记住刚读过的内容、</span><wbr><span>完成熟悉的任务</span><wbr><span>也比以前吃力了。</span></p></div>
+  <button type="button" class="ig-view" aria-label="查看完整插画 · 注意力与工作学习" aria-haspopup="dialog" disabled><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>看大图</span></button>
+</article>
+<article class="ig-panel is-open" data-id="3">
+  <button class="ig-pick" type="button" aria-label="03 亲密关系与信任" aria-expanded="true" aria-controls="ig-copy-3" aria-describedby="ig-copy-3">
+    <span class="ig-stage"><span class="ig-crop"><span class="tile tile-3"><img src="media/moments.png" width="1536" height="1024" alt="长椅上的朋友伸出手，女孩低头捏着衣袖，没有马上回应" draggable="false"><svg class="ink-sketch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 21C-6 9 6-1 12 7 18-1 30 9 12 21Z"/></svg></span></span></span>
+    <span class="ig-no" aria-hidden="true">03</span><span class="ig-spine" aria-hidden="true">亲密关系</span>
+  </button>
+  <div id="ig-copy-3" class="ig-copy" aria-hidden="false"><h4>亲密关系与信任</h4><p><span>“我也想靠近她，</span><wbr><span>可她伸手时，</span><wbr><span>我一下子不知道</span><wbr><span>该怎么回应。”</span><wbr><span>情感麻木和疏离，</span><wbr><span>有时像这样藏在迟疑里。</span></p></div>
+  <button type="button" class="ig-view" aria-label="查看完整插画 · 亲密关系与信任" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>看大图</span></button>
+</article>
+<article class="ig-panel " data-id="4">
+  <button class="ig-pick" type="button" aria-label="04 身体健康" aria-expanded="false" aria-controls="ig-copy-4">
+    <span class="ig-stage"><span class="ig-crop"><span class="tile tile-4"><img src="media/moments.png" width="1536" height="1024" alt="女孩身体前倾，皱眉按住太阳穴，热茶放在桌上" draggable="false"><svg class="ink-sketch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 10h15v4q0 7-7 7h-1q-7 0-7-7ZM18 11h2c4 0 2 6-2 6M8 7q1-1 0-2t0-2m5 4q1-1 0-2t0-2"/></svg></span></span></span>
+    <span class="ig-no" aria-hidden="true">04</span><span class="ig-spine" aria-hidden="true">身体健康</span>
+  </button>
+  <div id="ig-copy-4" class="ig-copy" aria-hidden="true"><h4>身体健康</h4><p><span>有些人也会感到疼痛</span><wbr><span>或肠胃不适。</span><wbr><span>PTSD 与一些身体健康问题相关，</span><wbr><span>持续不适时，</span><wbr><span>也要请医生查明原因。</span></p></div>
+  <button type="button" class="ig-view" aria-label="查看完整插画 · 身体健康" aria-haspopup="dialog" disabled><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>看大图</span></button>
+</article>
+<article class="ig-panel " data-id="5">
+  <button class="ig-pick" type="button" aria-label="05 常一起出现" aria-expanded="false" aria-controls="ig-copy-5">
+    <span class="ig-stage"><span class="ig-crop"><span class="tile tile-5"><img src="media/moments.png" width="1536" height="1024" alt="女孩交握双手，试着向对面的人开口" draggable="false"><svg class="ink-sketch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 4h14q3 0 3 3v7q0 3-3 3h-7l-6 4v-4H5q-3 0-3-3V7q0-3 3-3ZM7 11h.5m4.25 0h.5m4.25 0h.5"/></svg></span></span></span>
+    <span class="ig-no" aria-hidden="true">05</span><span class="ig-spine" aria-hidden="true">共存症状</span>
+  </button>
+  <div id="ig-copy-5" class="ig-copy" aria-hidden="true"><h4>常一起出现</h4><p><span>PTSD 可能和抑郁、焦虑、</span><wbr><span>慢性疼痛等同时出现，</span><wbr><span>自杀风险也会升高。</span><wbr><span>直接询问有没有自杀的想法，</span><wbr><span>不会因此增加这种风险。</span></p></div>
+  <button type="button" class="ig-view" aria-label="查看完整插画 · 常一起出现" aria-haspopup="dialog" disabled><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>看大图</span></button>
+</article>
+<article class="ig-panel " data-id="6">
+  <button class="ig-pick" type="button" aria-label="06 不同人群，不同样子" aria-expanded="false" aria-controls="ig-copy-6">
+    <span class="ig-stage"><span class="ig-crop"><span class="tile tile-6"><img src="media/moments.png" width="1536" height="1024" alt="男孩把纸船放进溪水，女孩抱着手臂，目光望向别处" draggable="false"><svg class="ink-sketch" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 12h20l-5 7H7ZM6 12l7-9 4 9M13 3v9M3 22q2-2 4 0t5 0q3-2 5 0t4 0"/></svg></span></span></span>
+    <span class="ig-no" aria-hidden="true">06</span><span class="ig-spine" aria-hidden="true">不同人群</span>
+  </button>
+  <div id="ig-copy-6" class="ig-copy" aria-hidden="true"><h4>不同人群，不同样子</h4><p><span>孩子可能在游戏里重演经历，</span><wbr><span>也可能变得怕分离。</span><wbr><span>青少年有时更容易发火、</span><wbr><span>冒险或难以专注。</span><wbr><span>表达痛苦的方式因人而异。</span></p></div>
+  <button type="button" class="ig-view" aria-label="查看完整插画 · 不同人群，不同样子" aria-haspopup="dialog" disabled><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg><span>看大图</span></button>
+</article>
+</div>
+<dialog class="ig-dialog" aria-labelledby="ig-title"><div class="ig-bar"><h4 id="ig-title"></h4><button type="button" aria-label="关闭插画"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div><div class="ig-paper"><div class="zoom-frame"><span class="tile"><img alt=""></span></div></div><p class="ig-caption"></p></dialog>
+</div>
+</section><section class="sm-sec" data-next="manual.html" aria-label="站点地图">
+  <div class="sm-head"><h2>站点地图<span class="map-tagline"> · 从看懂，到陪伴，再到复原</span></h2><span class="map-sources"></span></div>
   <div class="map">
-    <span class="map-stamp" aria-hidden="true">ECHO / 01—03</span>
+    <span class="map-stamp" aria-hidden="true">ECHO / 00—03</span>
     <svg class="map-bg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
-      <path class="contour" d="M-20 60C90 30 170 70 250 46S420 4 520 30"/>
-      <path class="contour" d="M-20 96C100 66 180 104 262 82S430 44 540 66"/>
-      <path class="contour" d="M700 392C790 360 880 392 960 366S1110 330 1220 356"/>
-      <path class="contour" d="M660 420C760 388 860 418 950 392S1120 356 1230 380"/>
-      <path class="route" d="M40 300C120 292 176 266 216 252C300 226 430 214 500 190C556 172 568 152 600 144C642 133 722 162 790 196C842 222 882 242 912 252C1000 272 1082 292 1160 300"/>
-      <path class="route-end" d="M1152 294l10 6-10 6z"/>
+      <path class="contour" d="M-20 60C80 30 108 87 200 54S248 24 308 26"/>
+      <path class="contour" d="M-20 96C90 68 126 115 219 81S266 57 314 63"/>
+      <path class="contour" d="M905 383C1010 343 1090 394 1220 330"/>
+      <path class="contour" d="M887 418C1034 365 1120 425 1220 365"/>
+      <path class="route" d="M25 201Q80 214 150 214C275 214 321 177 450 177S614 223 750 223S926 186 1050 186Q1125 186 1175 201"/>
+      <path class="route-end" d="M1168 192l12 10-15 5z"/>
     </svg>
-    <a class="spot" href="science.html" style="--x:18%;--y:63%">
+    <div class="spot" style="--x:12.5%;--y:53.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">01</span>
+      <div class="spot-card">
+        <span class="no">PART 00</span>
+        <span class="name">出发 · 互动小测</span>
+        <ul class="items"><li>把自己放进四个情境</li><li>试试会怎样回应朋友</li></ul>
+      </div>
+    </div>
+    <div aria-current="step" class="spot here up" style="--x:37.5%;--y:44.25%">
+      <span class="pin" aria-hidden="true"></span>
+      <div class="spot-card">
+        <span class="no">PART 01<em>你在这里</em></span>
         <span class="name">看懂 · 回声图鉴</span>
-        <ul class="items"><li>诊断标准 A + 四大症状簇</li><li>诊断标准时间轴</li><li>常见误解 · 瓶中的真相</li><li>对生活的真实影响</li></ul>
-      </span>
-    </a>
-    <a class="spot up" href="manual.html" style="--x:50%;--y:36%">
+        <ul class="items"><li>诊断标准与时间轴</li><li>常见误解与真实影响</li></ul>
+      </div>
+    </div>
+    <div class="spot" style="--x:62.5%;--y:55.75%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">02</span>
+      <div class="spot-card">
+        <span class="no">PART 02</span>
         <span class="name">陪伴 · 助人自助手册</span>
-        <ul class="items"><li>「助人篇」如何陪伴身边的人</li><li>「自助篇」安抚自己的小技巧</li></ul>
-      </span>
-    </a>
-    <a class="spot right" href="game.html" style="--x:76%;--y:63%">
+        <ul class="items"><li>如何陪伴身边的人</li><li>安抚自己的小技巧</li></ul>
+      </div>
+    </div>
+    <div class="spot up" style="--x:87.5%;--y:46.5%">
       <span class="pin" aria-hidden="true"></span>
-      <span class="spot-card">
-        <span class="no">03</span>
-        <span class="name">复原 · 像素闯关</span>
-        <ul class="items"><li>在游戏闯关中学习</li><li>一个创伤源起点</li><li>真实的应对方法</li><li>复原不是遗忘</li></ul>
-      </span>
-    </a>
+      <div class="spot-card">
+        <span class="no">PART 03</span>
+        <span class="name">复原 · 闯关体验</span>
+        <ul class="items"><li>选择故事，走过五关</li><li>练习不同的应对方法</li></ul>
+      </div>
+    </div>
     <svg class="map-compass" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
       <circle cx="20" cy="19" r="14"/>
       <path d="M20 8l3.4 12.4L20 18l-3.4 2.4z" fill="currentColor" stroke="none"/>
@@ -311,19 +707,16 @@
     </svg>
     <span class="map-legend" aria-hidden="true"><span class="lg-route"></span>路线<span class="lg-pin"></span>站点</span>
   </div>
+  <div class="down-route" role="status" aria-atomic="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 6 6 6-6m-12 7 6 6 6-6"/></svg>
+    <div><strong>Part 02 · 助人自助手册</strong><span>下滑到底，自动进入下一站</span></div>
+    <i aria-hidden="true"></i>
+  </div>
 </section>
 
 <a class="float-home" href="index.html" title="返回主页">⌂</a>
 
-<footer>
-  <div class="inner">
-    <div><b>走出回声 · ECHO OUT</b> —— PTSD 互动科普站（课程作品）</div>
-    <div>内容依据 DSM-5-TR、ICD-11 等公开资料整理，仅作科普用途，不能替代专业诊断与治疗。</div>
-    <div>心理援助热线：<span class="hotline">12356</span>（全国统一心理援助热线，24 小时）· 如遇紧急情况请立即拨打 120 / 110 或前往最近医院。</div>
-  
-    <div>本站不收集个人数据；答题记录与主题偏好只保存在你的浏览器本地（localStorage），可随时清除。</div>
-  </div>
-</footer>
+
 
 <script>
 const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -356,11 +749,11 @@ document.querySelectorAll('.flip').forEach(function(card){
   const txt = document.getElementById('bmText');
   const closeBtn = document.getElementById('bmClose');
   const MYTHS = [
-    {q:'"得 PTSD 的人太脆弱、太玻璃心。"', a:'PTSD 与"坚强与否"无关。它是大脑应激系统在极端事件后的正常保护机制被"卡住"，任何人——包括心理素质极强的人——都可能经历。'},
+    {q:'"得 PTSD 的人太脆弱、太玻璃心。"', a:'经历创伤后，任何人都可能出现 PTSD。症状的出现不能用来判断一个人是否坚强。'},
     {q:'"时间会冲淡一切，不用管它。"', a:'对多数人是这样，但 PTSD 若不干预可能慢性化，甚至多年后以"延迟表达"出现。及时的心理支持与治疗能显著改善预后。'},
-    {q:'"只有上过战场的人才会得 PTSD。"', a:'车祸、自然灾害、暴力侵害、性侵、突发丧失、长期照护危重病人……任何严重威胁生命或安全感的事件都可能成为诱因。'},
-    {q:'"PTSD 患者情绪不稳定，很危险。"', a:'研究显示 PTSD 患者更多表现为退缩、回避与自我保护，他们更常是痛苦的承受者，而非危险的制造者。污名化只会让人更不敢求助。'},
-    {q:'"TA 没哭没闹，看起来好好的，应该没事。"', a:'麻木、疏离、"像个没事人"本身就是症状之一。表面的平静之下，可能是长期紧绷的警觉和不敢触碰的记忆。'},
+    {q:'"只有上过战场的人才会得 PTSD。"', a:'严重车祸、灾害中的生命威胁、性暴力等也可能带来创伤。是否符合诊断所说的创伤暴露，还要看事件性质和接触方式。'},
+    {q:'"PTSD 患者情绪不稳定，很危险。"', a:'大多数 PTSD 患者没有暴力行为。判断现实风险要看具体行为和处境，单凭诊断无法判断一个人是否危险。'},
+    {q:'"TA 没哭没闹，看起来好好的，应该没事。"', a:'有些人会感到麻木、难以亲近他人。单看有没有哭，很难判断一个人的感受。表面的平静之下，可能是长期紧绷的警觉和不敢触碰的记忆。'},
     {q:'"提起那件事会伤害 TA，所以最好别提。"', a:'强行追问不合适，但完全回避会让 TA 感到"这件事是羞耻的"。恰当的做法是：表达愿意倾听，把节奏交还给对方。'},
     {q:'"过了很久才出现，就不可能是 PTSD 了。"', a:'症状可能在 6 个月甚至更久后才达到完整诊断标准，称为"延迟表达"；早期也可能被麻木、回避掩盖。时间久不等于不是 PTSD，仍值得评估。'},
     {q:'"创伤后一定会变得更强大，走不出来就是不够努力。"', a:'创伤后成长不是必然，也不是义务。复原没有标准时间表，没有"变强"也不代表失败；能维持日常、愿意求助，本身就是一种恢复。'}
@@ -491,6 +884,7 @@ document.querySelectorAll('.flip').forEach(function(card){
     active = b;
     b.el.classList.add('picked');
     txt.textContent = MYTHS[i].a;
+    document.dispatchEvent(new CustomEvent('echo-myth',{detail:i}));
     modal.hidden = false;
     circle.classList.remove('in');
     void circle.offsetWidth;
@@ -516,7 +910,11 @@ document.querySelectorAll('.flip').forEach(function(card){
     modal.addEventListener('click', e => { if (e.target.dataset && e.target.dataset.close === '1') close(); });
     modal.addEventListener('keydown', e => {
       if (e.key === 'Escape') { e.preventDefault(); close(); }
-      if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }
+      if(e.key==='Tab'){
+        e.preventDefault();
+        const source=txt.querySelector('.src-link');
+        (document.activeElement===closeBtn&&source?source:closeBtn).focus();
+      }
     });
   }
 
@@ -568,4 +966,249 @@ document.querySelectorAll('.flip').forEach(function (card) {
   }
 });
 </script>
-</body></html>
+<script>
+/* 原生手风琴，适用于原站的 srcdoc 与独立预览。 */
+(function(){
+  const root=document.getElementById('impact');
+  const gallery=root.querySelector('.ig-gallery');
+  const cards=Array.from(gallery.querySelectorAll('.ig-panel'));
+  const dialog=root.querySelector('.ig-dialog');
+  const paper=dialog.querySelector('.ig-paper');
+  const poster=paper.querySelector('img');
+  const close=dialog.querySelector('button');
+  const fine=matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  let current=cards.findIndex(card=>card.classList.contains('is-open'));
+  let previous, hoverTimer, lastX, lastY;
+
+  function select(i){
+    clearTimeout(hoverTimer);hoverTimer=null;
+    if(i===current || dialog.open) return;
+    current=i;
+    cards.forEach((card,n)=>{
+      const on=n===i, toggle=card.querySelector('.ig-pick'), caption=card.querySelector('.ig-copy');
+      card.classList.toggle('is-open',on);
+      card.classList.toggle('is-left',n<i);
+      toggle.setAttribute('aria-expanded',String(on));
+      if(on)toggle.setAttribute('aria-describedby',caption.id);
+      else toggle.removeAttribute('aria-describedby');
+      caption.setAttribute('aria-hidden',String(!on));
+      card.querySelector('.ig-view').disabled=!on;
+    });
+    if(getComputedStyle(gallery).flexDirection==='column' && !cards[i].getAnimations().length)keepVisible(cards[i]);
+  }
+  function keepVisible(card){
+    const safeTop=(document.querySelector('nav.top')?.offsetHeight||0)+10;
+    const rect=card.getBoundingClientRect();
+    const adjust=rect.top<safeTop ? rect.top-safeTop : Math.max(0,rect.bottom-innerHeight+12);
+    if(adjust && rect.height<innerHeight-safeTop-12)scrollBy({top:adjust,behavior:'instant'});
+  }
+  cards.forEach((card,i)=>{
+    const toggle=card.querySelector('.ig-pick');
+    const view=card.querySelector('.ig-view');
+    const image=card.querySelector('img');
+    const title=card.querySelector('h4').textContent;
+    const label=view.querySelector('span');
+    function mark(broken){
+      image.hidden=broken;
+      image.style.visibility=broken?'hidden':'';
+      view.querySelector('svg').style.display=broken?'none':'';
+      label.textContent=broken?'插画未加载，重试':'看大图';
+      view.setAttribute('aria-label',label.textContent+' · '+title);
+    }
+    image.addEventListener('error',()=>mark(true));
+    image.addEventListener('load',()=>mark(false));
+    if(image.complete&&!image.naturalWidth)mark(true);
+    toggle.addEventListener('focus',()=>select(i));
+    toggle.addEventListener('click',()=>select(i));
+    card.addEventListener('pointermove',e=>{
+      if(!fine.matches || e.pointerType!=='mouse' || e.buttons || (lastX===e.clientX && lastY===e.clientY))return;
+      lastX=e.clientX;lastY=e.clientY;
+      if(i!==current && getComputedStyle(gallery).flexDirection==='row' && !hoverTimer){
+        hoverTimer=setTimeout(()=>{hoverTimer=null;select(i)},55);
+      }
+    });
+    card.addEventListener('pointerleave',()=>{clearTimeout(hoverTimer);hoverTimer=null});
+    card.addEventListener('transitionend',e=>{
+      if(e.target===card && e.propertyName==='height' && i===current)keepVisible(card);
+    });
+    card.addEventListener('keydown',e=>{
+      let to;
+      switch(e.key){
+        case 'ArrowRight':case 'ArrowDown':to=(i+1)%cards.length;break;
+        case 'ArrowLeft':case 'ArrowUp':to=(i+cards.length-1)%cards.length;break;
+        case 'Home':to=0;break;
+        case 'End':to=cards.length-1;break;
+        default:return;
+      }
+      e.preventDefault();
+      select(to);
+      cards[to].querySelector('.ig-pick').focus({preventScroll:true});
+      if(!cards[to].getAnimations().length)keepVisible(cards[to]);
+    });
+    view.addEventListener('click',()=>{
+      if(image.hidden){image.src=image.getAttribute('src');return}
+      previous=view;
+      poster.parentNode.className='tile tile-'+(i+1);
+      dialog.querySelector('.ig-caption').textContent=card.querySelector('p').textContent;
+      poster.src=image.currentSrc||image.src;
+      poster.alt=image.alt+'。'+card.querySelector('p').textContent;
+      dialog.querySelector('h4').textContent=title;
+      dialog.showModal();
+      paper.scrollTo(0,0);
+    });
+  });
+  poster.addEventListener('click',e=>{
+    const r=poster.parentNode.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    if(paper.classList.toggle('zoom')){
+      paper.scrollTo(poster.parentNode.offsetWidth*x-paper.clientWidth/2,poster.parentNode.offsetHeight*y-paper.clientHeight/2);
+    }else paper.scrollTo(0,0);
+  });
+  close.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{
+    if(e.target===dialog)dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    paper.classList.remove('zoom');
+    poster.removeAttribute('src');
+    if(previous)previous.focus({preventScroll:true});
+  });
+})();
+</script>
+<script>
+(()=>{const bar=document.querySelector('nav.top');function pin(){bar.classList.toggle('pinned',scrollY>8)}pin();window.addEventListener('scroll',pin,{passive:true})})();
+(()=>{
+  const track=document.querySelector('.tl-track'),steps=[...track.querySelectorAll('.tl-step')];
+  const boat=track.querySelector('.boat'),buttons=steps.map(n=>n.querySelector('button'));
+  let current=0,controlled=false,queued=false;
+  const set=(index,user=false)=>{
+    controlled=user;
+    current=index;
+    steps.forEach((el,i)=>{
+      el.classList.toggle('chosen',i===index);
+      buttons[i].setAttribute('aria-pressed',String(i===index));
+    });
+    const button=buttons[index].getBoundingClientRect(),frame=track.getBoundingClientRect();
+    boat.style.top=100*(button.top-frame.top+button.height/2)/frame.height+'%';
+  };
+  steps.forEach((el,i)=>{
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(i,true)});
+    el.addEventListener('click',()=>set(i,true));
+    buttons[i].addEventListener('focus',()=>set(i,true));
+    buttons[i].addEventListener('keydown',e=>{
+      const to={ArrowDown:(i+1)%4,ArrowRight:(i+1)%4,ArrowUp:(i+3)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key];
+      if(to==null)return;
+      e.preventDefault();buttons[to].focus();set(to,true);
+    });
+  });
+  function follow(){
+    queued=false;
+    if(controlled||document.documentElement.classList.contains('no-motion'))return;
+    const r=track.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    const mid=(innerHeight+document.querySelector('nav').offsetHeight)/2;
+    const distances=buttons.map(b=>Math.abs(b.getBoundingClientRect().top+18-mid));
+    const index=distances.indexOf(Math.min(...distances));if(index!==current)set(index);
+  }
+  window.addEventListener('scroll',()=>{
+    if(!buttons.includes(document.activeElement))controlled=false;
+    if(!queued){queued=true;requestAnimationFrame(follow)}
+  },{passive:true});
+  track.addEventListener('pointerleave',()=>{controlled=false});
+  new ResizeObserver(()=>set(current,controlled)).observe(track);
+  set(0);
+  const hint=track.querySelector('.tl-i');
+  hint.addEventListener('click',e=>{e.stopPropagation();hint.focus()});
+  hint.addEventListener('keydown',e=>{if(e.key==='Escape')hint.blur()});
+  hint.addEventListener('blur',()=>hint.closest('.tl-step').style.zIndex='');
+  hint.addEventListener('focus',()=>hint.closest('.tl-step').style.zIndex='5');
+})();
+</script><dialog id="sourcesPanel" aria-labelledby="sourceTopic"><header><small>资料来源</small><h2 id="sourceTopic"></h2><button aria-label="关闭资料来源" type="button" autofocus>×</button></header><ol></ol></dialog><script>
+(()=>{
+ const db={"dsm": ["美国国家 PTSD 中心", "DSM-5 与 DSM-5-TR 的 PTSD 标准", "暴露途径、四组症状、时间、痛苦或功能损害、排除项及延迟表达", "https://www.ptsd.va.gov/professional/treat/essentials/dsm5_ptsd.asp"], "who": ["世界卫生组织", "创伤后应激障碍（中文）", "常见表现、影响因素、支持与治疗", "https://www.who.int/zh/news-room/fact-sheets/detail/post-traumatic-stress-disorder"], "nimh": ["美国国家精神卫生研究所", "Post-Traumatic Stress Disorder", "症状、合并困难、儿童的表现与求助时机", "https://www.nimh.nih.gov/health/publications/post-traumatic-stress-disorder-ptsd"], "pfa": ["世界卫生组织等", "心理急救现场工作者指南", "先确认安全、尊重选择、倾听与实际帮助", "https://www.who.int/publications/i/item/9789241548205"], "nice": ["英国国家卫生与临床优化研究所", "PTSD 指南 NG116 · 建议", "早期支持与随访、避免强制性心理复盘、创伤聚焦治疗与用药", "https://www.nice.org.uk/guidance/NG116/chapter/recommendations"], "asd": ["美国国家 PTSD 中心", "急性应激障碍", "创伤后的早期反应与 3 天至 1 个月的时间范围", "https://www.ptsd.va.gov/professional/treat/essentials/acute_stress_disorder.asp"], "ICD": ["世界卫生组织", "ICD-11 精神与行为障碍临床描述和诊断要求", "6B40 创伤后应激障碍、6B41 复杂性创伤后应激障碍", "https://www.who.int/publications/i/item/9789240077263"], "complex": ["美国国家 PTSD 中心", "复杂性 PTSD 的历史与定义", "ICD-11 与 DSM 的分类差异及自我组织方面的困难", "https://www.ptsd.va.gov/professional/treat/essentials/complex_ptsd.asp"], "children": ["美国国家 PTSD 中心", "儿童与青少年的创伤反应", "不同年龄的症状表达与评估", "https://ptsd.va.gov/professional/treat/specific/ptsd_child_teens.asp"], "sleep": ["美国国家 PTSD 中心", "睡眠问题与 PTSD", "噩梦、睡眠中断与日间影响", "https://www.ptsd.va.gov/understand/related/sleep_problems.asp"], "cog": ["Scott 等 · Psychological Bulletin · 2015", "PTSD 神经认知功能的定量荟萃分析", "注意、学习与记忆表现的群体研究", "https://pubmed.ncbi.nlm.nih.gov/25365762/"], "relate": ["美国国家 PTSD 中心", "PTSD 与家庭", "情感疏离、亲密关系及家庭支持", "https://www.ptsd.va.gov/professional/treat/specific/ptsd_family.asp"], "body": ["美国国家 PTSD 中心", "创伤、PTSD 与身体健康", "躯体健康与 PTSD 的关联及研究局限", "https://www.ptsd.va.gov/professional/treat/cooccurring/ptsd_physical_health.asp"], "pain": ["美国国家 PTSD 中心", "慢性疼痛与 PTSD", "两者共存与相互影响", "https://www.ptsd.va.gov/professional/treat/cooccurring/chronic_pain_guide.asp"], "harm": ["美国国家 PTSD 中心", "PTSD 与自杀风险", "风险因素与及时获得支持", "https://www.ptsd.va.gov/understand/related/suicide_ptsd.asp"], "safety": ["美国国家精神卫生研究所", "有关自杀的常见问题", "直接询问、安全陪伴与及时联系紧急服务", "https://www.nimh.nih.gov/health/publications/suicide-faq"], "family": ["美国国家 PTSD 中心", "如何支持患有 PTSD 的家人", "倾听、给对方空间、共同活动及照顾自己", "https://ptsd.va.gov/family/how_family_member.asp"], "help": ["美国国家 PTSD 中心", "如何应对创伤后的应激反应", "逐步恢复日常、社会支持、放松练习与求助", "https://www.ptsd.va.gov/gethelp/coping_stress_reactions.asp"], "ground": ["苏格兰国家医疗服务体系 · NHS inform", "感官着陆练习", "依次关注五种感官的 5-4-3-2-1 练习", "https://www.nhsinform.scot/healthy-living/mental-wellbeing/breathing-and-relaxation-exercises/grounding-exercises/"], "breath": ["克利夫兰医学中心", "盒式呼吸的做法与注意事项", "四段缓慢计数的呼吸练习", "https://health.clevelandclinic.org/box-breathing-benefits"], "treat": ["美国国家 PTSD 中心", "认知加工治疗（CPT）", "留意创伤后的想法与自责，学习检视这些想法", "https://www.ptsd.va.gov/understand_tx/cognitive_processing.asp"], "avoid": ["美国国家 PTSD 中心", "回避与 PTSD", "短期回避与长期恢复的关系", "https://www.ptsd.va.gov/understand/what/avoidance.asp"], "vio": ["美国国家 PTSD 中心", "如何评估暴力风险", "不能仅凭 PTSD 诊断判断一个人是否危险", "https://www.ptsd.va.gov/professional/treat/cooccurring/assessing_risk_violence.asp"], "cn3": ["北京市人民政府 · 转引国家卫生健康委", "全国统一心理援助热线的服务安排", "中国大陆统一号码与各地服务安排", "https://www.beijing.gov.cn/ywdt/zybwdt/202412/t20241226_3973938.html"], "emergency": ["北京市通信管理局", "常用紧急救助及公益服务号码说明", "中国大陆报警及医疗急救服务", "https://bjca.miit.gov.cn/zwgk/tzgg/art/2022/art_8d4eb93ee3424f30826c97ee400e8937.html"], "psy": ["《中华人民共和国精神卫生法》", "第二十三条、第二十九条、第五十一条", "心理咨询、精神障碍诊断与心理治疗的职责边界", "https://www.jyg.gov.cn/yjj/zwxxgk/zc/zcfg/art/2023/art_117e685826354236bee728bbaed68e6e.html"], "whoTrauma": ["Kessler 等 · 2017", "世界精神卫生调查中的创伤与 PTSD", "不同情境的暴露和发病风险，供故事选材参考", "https://pubmed.ncbi.nlm.nih.gov/29075426/"], "prior": ["Kessler 等 · 1995", "美国全国共病调查中的 PTSD", "人群中创伤暴露及 PTSD 的流行病学研究", "https://pubmed.ncbi.nlm.nih.gov/7492257/"], "slow": ["Blue Mountain Center · 阿巴拉契亚州立大学收录", "4-8 Breath for Self-Calming", "按舒适的节奏延长呼气，计数长度可调整", "https://parent2parent.appstate.edu/sites/default/files/self-calming_breathing.pdf#page=1"], "pie": ["英国 NHS · Berkshire Healthcare", "Thoughts Workbook · 第 19 页", "用责任饼图梳理自责背后的不同因素", "https://www.berkshirehealthcare.nhs.uk/media/z24amemp/thoughts-workbook.pdf#page=19"]};
+ const dlg=document.getElementById('sourcesPanel'),list=dlg.querySelector('ol'),title=dlg.querySelector('h2');
+ const book='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+ const all=new Set();
+ function ref(el,keys,topic,mode='append',label='资料来源'){
+   if(!el)return;
+   const b=document.createElement('button');b.type='button';b.className='src-link';
+   b.innerHTML=book+'<span>'+label+'</span>';b.setAttribute('aria-haspopup','dialog');
+   b.setAttribute('aria-label',topic+' · '+label);
+   keys.split(' ').forEach(k=>all.add(k));
+   b.addEventListener('click',ev=>{
+     ev.stopPropagation();title.textContent=topic;list.replaceChildren();
+     for(const k of (keys==='*'?all:keys.split(' '))){
+       if(!db[k])continue;
+       const [org,documentTitle,about,url]=db[k],li=document.createElement('li');
+       const who=document.createElement('small'),a=document.createElement('a'),desc=document.createElement('p');
+       who.textContent=org;a.textContent=documentTitle;a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+       desc.textContent=about;li.append(who,a,desc);list.append(li);
+     }
+     dlg.querySelector('header small').textContent=keys==='*'?'参考文献 · '+list.children.length+' 项':'资料来源';
+     dlg.showModal();dlg.scrollTop=0;
+   });
+   el[mode](b);return b;
+ }
+ window.addCitation=ref;
+ dlg.querySelector('button').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}});
+ window.addEventListener('keydown',e=>{if(dlg.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();dlg.close()}},true);
+ const one=s=>document.querySelector(s);
+ const many=(s,cb)=>document.querySelectorAll(s).forEach(cb);
+ const put=(s,k,t,mode,label)=>ref(one(s),k,t,mode,label);
+ put('#reading .sub','dsm who nimh','认识创伤后应激障碍','after');
+ put('#gate','emergency cn3','紧急与心理支持','append','求助信息来源');
+ many('.quiz-item',(el,i)=>ref(el.querySelector('.q-fb'),QUESTIONS[i].refs,'第 '+(i+1)+' 题的解析'));
+ many('.sym-grid .flip',(el,i)=>{
+   const label=el.querySelector('h3').textContent;
+   const keys=['dsm','dsm nimh','dsm avoid','dsm treat','dsm sleep'][i];
+   ref(el.querySelector('.face.front .tag'),keys,label,'after');
+   ref(el.querySelector('.face.back .label'),keys,label+' · 专业说明','after')
+ });
+ put('#journey .note','dsm asd nimh','诊断标准与时间范围');
+ put('.formula .f-title','dsm','评估要点');
+ many('.diff-card',(el,i)=>ref(el,['asd dsm','ICD complex','children dsm nimh'][i],el.querySelector('h4').textContent));
+ put('.diff-foot','psy','专业诊断与处方');
+ const myths=['who nimh','dsm who nice','dsm who','vio','dsm nimh','family pfa','dsm','help who'];
+ const impact=['sleep nimh','cog dsm','relate avoid','body pain','nimh pain sleep harm safety','children nimh who'];
+ function adaptive(el,keys,getTitle){
+   if(!el)return()=>{};
+   let last=-1;
+   return i=>{
+     if(i===last&&el.querySelector('.src-link'))return;
+     last=i;
+     el.querySelector('.src-link')?.remove();ref(el,keys[i],getTitle(i));
+   }
+ }
+ if(one('#mythPool')){
+   [...myths,...impact].join(' ').split(' ').forEach(k=>all.add(k));
+   const lines=adaptive(one('#bmText'),myths,()=> '常见误解与解读');
+   document.addEventListener('echo-myth',ev=>lines(ev.detail));
+   const label=i=>one('#ig-copy-'+(i+1)+' h4').textContent;
+   const show=adaptive(one('.impact-head p'),impact,label);
+   const large=adaptive(one('.ig-dialog'),impact,label);
+   function refresh(){const i=Number(one('.ig-panel.is-open').dataset.id)-1;show(i);large(i)}
+   refresh();new MutationObserver(refresh).observe(one('.ig-gallery'),{subtree:true,attributes:true,attributeFilter:['aria-expanded']});
+ }
+ put('#help-others .sec-head','pfa safety emergency','陪伴与安全边界');
+ const advice=['pfa help','family pfa','family help','family help','family nice','family','pfa family','pfa','help family','pfa safety','pfa family','nice pfa'];
+ many('.guidance details',(el,i)=>ref(el.querySelector('p'),advice[i],el.querySelector('summary').textContent.trim()));
+ many('.tool-panel',(el,i)=>ref(el.querySelector('.sub'),i?'breath help':'ground','自助练习 · '+(i?'盒式呼吸':'感官着陆')));
+ many('.tool-grid .tool',(el,i)=>ref(el,['pfa help','help nimh','treat','family help'][i],el.querySelector('h4').textContent));
+ put('#companion .disclaim','safety emergency cn3','演示与紧急求助');
+ many('.help-banner p',(el,i)=>ref(el,['dsm nice who nimh ground breath','psy pfa','safety emergency cn3'][i]||'nice safety','何时求助'));
+ if(one('#companion'))'dsm sleep help safety emergency cn3 treat avoid pfa family nimh nice ground breath slow relate psy'.split(' ').forEach(k=>all.add(k));
+ put('.trail-notes .ss-foot','whoTrauma prior dsm','故事选材');
+ put('.trail .game-note','help pfa nice treat who','关卡与复原主题','after');
+ put('#startSub','whoTrauma dsm','故事情境的选取','after');
+ put('.end-text p','help who','复原与支持','after');
+ if(one('#skillBox')){
+   const groups=['breath help pfa slow','ground slow help','avoid family help slow','treat pie help slow','cn3 nice psy family slow'];
+   groups.join(' ').split(' ').forEach(k=>all.add(k));
+   const info=adaptive(one('#battlePanel'),groups,i=>'第 '+(i+1)+' 关 · 应对卡的参考资料');
+   const dialogInfo=adaptive(one('#dlgBox'),groups,i=>'第 '+(i+1)+' 关 · 支持方法');
+   const monitor=()=>{const i=Math.max(0,Number((one('#lvlName').textContent.match(/第 (\d)/)||[])[1]||1)-1);info(i);dialogInfo(i)};
+   monitor();new MutationObserver(monitor).observe(one('#lvlName'),{childList:true,subtree:true,characterData:true});
+ }
+ put('.canopy-contact','emergency cn3 safety','求助信息','append','求助信息来源');
+ put('.map-sources','*','本页资料来源','append','本页资料来源');
+})();
+</script></body></html>
